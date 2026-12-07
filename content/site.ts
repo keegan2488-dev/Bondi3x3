@@ -275,9 +275,9 @@ export const players: Player[] = [
         source: "australiabasket.com; Spartans Instagram announcement.",
       },
     ],
-    photo: "/media/players/griffin-biwer-u23.jpg",
+    photo: "/media/players/griffin-biwer-standing.jpg",
     photoCredit:
-      "FIBA 3x3 U23 World Cup 2026, Player and Team photos, image rsbzdl3r8k2qsryjcqsh. Full-length, ball in hand. The album has no front-facing standing solo of jersey 3, so this is the official full-body frame.",
+      "FIBA 3x3 U23 World Cup 2026, Games 17 Sep, image szza4ke0jtciaurk6ipb. Jersey 3, standing, ball in frame. No front-facing studio portrait with the ball on his hip was found.",
     actionPhoto: "/media/action-griffin-dunk.jpg",
     actionAlt:
       "Griffin Biwer, jersey 3, hangs on the rim after a dunk at the FIBA 3x3 U23 World Cup in Wuhan, with the crowd on its feet.",

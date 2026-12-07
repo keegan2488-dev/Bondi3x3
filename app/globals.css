@@ -23,8 +23,8 @@ html {
 
 body {
   margin: 0;
-  background: #f4f1ec;
-  color: #2c3036;
+  background: #070b10;
+  color: #f4f1ec;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
@@ -107,7 +107,7 @@ body {
   line-height: 0.88;
   font-size: clamp(2.5rem, 6.2vw, 4.6rem);
   margin: 0;
-  color: #0a2e4d;
+  color: #f4f1ec;
   text-wrap: balance;
 }
 
@@ -275,7 +275,7 @@ body {
   flex-wrap: wrap;
   gap: 0.55rem 0.85rem;
   padding: 0.65rem 1.1rem;
-  background: rgb(10 46 77 / 0.92);
+  background: #071018;
   color: #f4f1ec;
   border-bottom: 1px solid rgb(255 255 255 / 0.16);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
@@ -1616,5 +1616,205 @@ body {
 @media (min-width: 800px) {
   .footer-grid {
     grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+/* Dark ground. Clips live in their own frame. */
+.section,
+.clip-split,
+.site-footer {
+  background: #070b10;
+  color: #f4f1ec;
+}
+
+.display,
+.rule h3,
+.card-name,
+.road h3,
+.split h3,
+.event-card h3,
+.event-tier,
+.calendar-links a,
+.month-rail button {
+  color: #f4f1ec;
+}
+
+.rule .figure,
+.stat .figure,
+.money-chip .figure,
+.score-row .figure {
+  color: #f4f1ec;
+}
+
+.lede,
+.circuit-note,
+.road p,
+.who {
+  color: #d9d4cc;
+}
+
+.clip-split {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 4.75rem;
+}
+
+.clip-copy {
+  padding: 2.4rem 1.15rem 2.8rem;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.clip-frame {
+  position: relative;
+  order: -1;
+  height: min(78vw, 560px);
+  background: #05080c;
+  overflow: hidden;
+}
+
+.clip-frame img,
+.clip-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.hero .clip-copy {
+  padding-top: 5.6rem;
+}
+
+.clip-copy .stat-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.serbia-row {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0.4rem;
+}
+
+.serbia-row img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: 16px;
+  display: block;
+}
+
+.partner-copy {
+  margin-bottom: 1.2rem;
+}
+
+.form-panel .form input,
+.form-panel .form select,
+.form-panel .form textarea,
+.form input,
+.form select,
+.form textarea {
+  background: #10161d;
+  color: #f4f1ec;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 12px;
+}
+
+.event-card {
+  background: #141a22;
+  color: #f4f1ec;
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.tier-opener,
+.tier-final {
+  background: #0a2e4d;
+}
+
+.month-rail button {
+  border-color: rgb(255 255 255 / 0.22);
+  background: transparent;
+}
+
+.month-rail button[aria-selected="true"] {
+  background: #7ec4d9;
+  color: #071018;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.16);
+  color: #f4f1ec;
+}
+
+.dialog {
+  background: rgb(12 16 22 / 0.94);
+  color: #f4f1ec;
+}
+
+.portrait .action {
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.circuit {
+  background: #070b10;
+}
+
+.circuit-bg {
+  display: none;
+}
+
+.jersey-notes {
+  margin-top: 0.8rem;
+}
+
+.jersey-notes h3 {
+  color: #f4f1ec;
+}
+
+.jersey-notes p,
+.jersey-notes li {
+  color: #d9d4cc;
+}
+
+@media (min-width: 960px) {
+  .clip-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: stretch;
+    min-height: 78vh;
+  }
+
+  .clip-copy {
+    padding: 5.5rem 3rem 4rem 6vw;
+    margin: 0;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .clip-frame {
+    order: 0;
+    height: auto;
+    min-height: 78vh;
+  }
+
+  .serbia-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero.clip-split,
+  .hero .clip-frame {
+    min-height: 100svh;
+  }
+
+  .hero .clip-copy {
+    padding-top: 6rem;
   }
 }

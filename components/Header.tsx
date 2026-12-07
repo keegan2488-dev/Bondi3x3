@@ -7,6 +7,7 @@ const links = [
   ["#achieved", "Bronze"],
   ["#team", "The four"],
   ["#game", "The game"],
+  ["#jersey", "Jersey"],
   ["#circuit", "Circuit"],
   ["#calendar", "Calendar"],
   ["#road", "LA28"],

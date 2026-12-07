@@ -33,10 +33,40 @@ export const bronzeWatch = {
 };
 
 export const underdog = {
-  line: "World Cup bronze. Not one training session together.",
-  move: "All four of us are moving to Perth. The right support is how this becomes a pro team.",
-  ask: "Four of us. Perth. The support behind the run.",
+  proud: "We knocked off sides who train together in academies. We just met up. The sky is the limit.",
+  line: "Not one training session together. All four of us are moving to Perth.",
+  move: "The backing we want is the Pro Circuit. World Tour and Challengers. Not only the national-team window.",
+  ask: "Back us to play the FIBA 3x3 Pro Circuit.",
 };
+
+/**
+ * N3XT / Camaleonic, FIBA 3x3 World Tour Uniform Sponsorship Valuation, season 2025.
+ * YouTube logo exposure on three teams, then a 10× digital multiplier from Two Circles
+ * (YouTube was about 10% of digital views). Television is excluded.
+ * Front-jersey benchmark slide: €480,000–€630,000 all-digital for a top-10 team.
+ * Per-game YouTube rate card: front jersey €5,200 on the World Tour.
+ * Handbook art. 13.5: signage income is kept by the team. Reserved categories stay with FIBA.
+ */
+export const jersey = {
+  line: "On the Pro Circuit the logo lives on the uniform, in front of the broadcast.",
+  figures: [
+    { figure: "€5,200", label: "Front jersey, one World Tour game, YouTube" },
+    { figure: "€480–630k", label: "Top-10 front jersey, a season, all digital" },
+    { figure: "€30–40k", label: "That front jersey, per event" },
+  ],
+  places: ["Front of the jersey", "Back of the jersey", "The shorts"],
+  reach:
+    "With the right support we grow the socials and the profile. The reach we are chasing runs through Basketball Australia, FIBA and the Olympic channels tagging and reposting the crew.",
+  caveat:
+    "A circuit benchmark, not a Bondi return. Measured on YouTube, then scaled across digital. Television is not in the number. Signage income stays with the team. Athletic apparel, footwear, energy drinks, hard alcohol, online casino and basketballs stay with FIBA.",
+};
+
+/** FIBA, 12 Mar 2026, and the Paris 2024 note. */
+export const viewership = [
+  { figure: "1.5bn", label: "Impressions, 2025" },
+  { figure: "118m", label: "Engagements, 2025" },
+  { figure: "10m+", label: "Social followers, up 20%" },
+];
 
 /** Annex 2, 12 Mar 2026. USD, team cheque for first place. */
 export const prizes = [
@@ -69,7 +99,7 @@ export const circuit = {
     who: "Where we are going",
     items: ["World Tour", "Challengers", "Prize money"],
   },
-  point: "We are the Australian group. The next step is a pro team on the private circuit.",
+  point: "We are the Australian group. The ask is backing to play the private circuit as a pro team.",
   points:
     "Pro Circuit results pay individual ranking points. The best nine events in twelve months build the ranking. The federation table on 1 December 2027 sets five Olympic places.",
   pointsSource:

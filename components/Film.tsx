@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+/**
+ * Vertical clip in its own frame. Copy sits on the solid ground beside it,
+ * never underneath the picture.
+ */
 export function Film({
   id,
   poster,
@@ -31,8 +35,8 @@ export function Film({
     const node = band.current;
     if (!node) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.4),
-      { threshold: [0, 0.4, 0.75] },
+      ([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.35),
+      { threshold: [0, 0.35, 0.7] },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -41,28 +45,20 @@ export function Film({
   useEffect(() => {
     const node = video.current;
     if (!node || !motion) return;
-    if (visible) {
-      node.play().catch(() => setReady(false));
-    } else {
-      node.pause();
-    }
+    if (visible) node.play().catch(() => setReady(false));
+    else node.pause();
   }, [visible, motion, ready]);
 
   const live = motion && !broken;
 
   return (
-    <section
-      ref={band}
-      id={anchor}
-      className={`film-band ${live ? "is-live" : ""} ${className}`}
-      aria-labelledby={labelledBy}
-    >
-      <div className="film-media" aria-hidden="true">
-        <img className="film-fill" src={poster} alt="" />
+    <section ref={band} id={anchor} className={`clip-split ${className}`} aria-labelledby={labelledBy}>
+      <div className="clip-copy">{children}</div>
+      <div className="clip-frame" aria-hidden="true">
+        <img src={poster} alt="" />
         {live ? (
           <video
             ref={video}
-            className="film-stage"
             muted
             loop
             playsInline
@@ -76,8 +72,6 @@ export function Film({
           </video>
         ) : null}
       </div>
-      <div className="film-shade" />
-      <div className="film-content on-navy">{children}</div>
     </section>
   );
 }
