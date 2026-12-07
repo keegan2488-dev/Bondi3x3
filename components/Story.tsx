@@ -2,6 +2,7 @@ import {
   circuitNotes,
   growthStats,
   penang,
+  moments,
   rankings,
   reservedCategories,
   roadmap,
@@ -78,7 +79,7 @@ export function Opportunity() {
           Get in early.
         </h2>
         <p className="lede">
-          This is not a logo slot on a board that already has twelve names. It is a seat with four players at the start of their pro run. The prices are still open. The access is not.
+          This is not a logo on a board that already has twelve names. It is a seat next to four players at the start of the run. The prices are still open. The door is open.
         </p>
         <div className="plaque-wall" style={{ margin: "1.6rem 0" }}>
           {["01", "02", "03"].map((number) => (
@@ -170,13 +171,18 @@ export function Rankings() {
 export function Achieved() {
   return (
     <section className="section" id="achieved" aria-labelledby="achieved-title">
+      <figure className="bleed">
+        <img src={moments.bronze.src} alt={moments.bronze.alt} />
+      </figure>
       <div className="wrap">
-        <p className="eyebrow">What we&apos;ve done</p>
+        <p className="eyebrow" style={{ marginTop: "1.4rem" }}>
+          What we&apos;ve done
+        </p>
         <h2 className="display" id="achieved-title">
           19th seed. Bronze.
         </h2>
         <p className="lede">
-          {worldCup.event}, {worldCup.place}, {worldCup.dates}. They walked in as the {worldCup.seed} and walked out with bronze, {worldCup.record}, including a 22–20 overtime win over Serbia.
+          {worldCup.event}, {worldCup.place}, {worldCup.dates}. They walked in as the {worldCup.seed} and walked out with bronze. {worldCup.record}. The place felt it.
         </p>
         <div className="rule-grid" style={{ marginTop: "1.2rem" }}>
           <article className="rule">
@@ -198,7 +204,7 @@ export function Achieved() {
           With the group
         </h3>
         <p>
-          The frames that show Biwer and Craig are from Wuhan, names on the singlets, seen from behind. The podium is Singapore. The rest of the roll is the owner&apos;s photography from the same trips, including the Australian women&apos;s U23 side. Captions say which is which. Nobody&apos;s face is guessed.
+          The first two frames are the crew: Phillips and Biwer after 21–18 against Poland, and Craig in the huddle. The bronze sits above. The studio lineup sits with the four. The rest of the roll is the team&apos;s own photography from the same trips, including the Australian women&apos;s U23 side. Captions say which is which.
         </p>
         <Gallery />
         <p className="gap-note">{worldCup.viewership}</p>
@@ -293,7 +299,7 @@ export function Partner() {
             Join the crew.
           </h2>
           <p className="lede">
-            Tell us who you are and how you want in. Founding partner, official partner, supporter, or just first in the door. A person reads it.
+            Tell us who you are and how you want in. Founding partner, official partner, supporter, or first through the door. A person reads it.
           </p>
         </div>
         <PartnerForm />

@@ -113,7 +113,7 @@ export function Hero() {
           Australia&apos;s four highest-ranked men.
         </h1>
         <p className="lede" style={{ color: "#F4F1EC" }}>
-          One coast-to-court mission. Four mates on an Olympic sport, from this coast out into the world. The crew is still small enough to join.
+          Four mates. One run from this coast into the world. The crew is still small enough that you can actually be in it.
         </p>
         <div className="hero-actions">
           <a className="btn btn-ocean" href="#partner">

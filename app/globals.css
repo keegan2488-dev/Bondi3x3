@@ -511,6 +511,63 @@ body {
   margin: 0;
 }
 
+.stat .figure span {
+  display: inline-block;
+  transform-origin: left center;
+}
+
+.stat .figure span.pop {
+  animation: count-pop 0.72s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+}
+
+@keyframes count-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  62% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat .figure span.pop {
+    animation: none;
+  }
+}
+
+.bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.bleed img {
+  display: block;
+  width: 100%;
+  height: min(78vh, 820px);
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.team-shot {
+  margin: 1.5rem 0 0;
+}
+
+.team-shot img {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.team-shot figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+}
+
 .player-card {
   display: flex;
   flex-direction: column;

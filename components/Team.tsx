@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { players } from "@/content/site";
+import { moments, players } from "@/content/site";
 import { Dialog } from "./Dialog";
 import { PlayerView } from "./PlayerView";
 
@@ -17,8 +17,12 @@ export function Team() {
           Four mates. The top four.
         </h2>
         <p className="lede">
-          Griffin Biwer, Will Mahoney, Keegan Phillips, Devan Craig. Australia&apos;s first four men on the FIBA list, updated 6 December 2026. This is the group a partner actually joins.
+          Griffin Biwer, Will Mahoney, Keegan Phillips, Devan Craig. Australia&apos;s first four men on the FIBA list, updated 6 December 2026. This is who you stand with.
         </p>
+        <figure className="team-shot">
+          <img src={moments.team.src} alt={moments.team.alt} />
+          <figcaption className="mono">{moments.team.caption}</figcaption>
+        </figure>
         <div className="card-grid" style={{ marginTop: "1.6rem" }}>
           {players.map((player) => (
             <a

@@ -123,7 +123,7 @@ A second official upload of the Latvia semi exists at https://www.youtube.com/wa
 
 Not used, on purpose: Asia Cup and senior games, women's games, Day 4 highlight reels whose Australia minutes were not checked, and any non-FIBA re-upload.
 
-Film is embedded, not downloaded or re-hosted. The footer line is "Photos and footage courtesy of FIBA." The stills are the owner's own photographs, not a FIBA media drop. The footer says so.
+Film is embedded, not downloaded or re-hosted. The footer line is "Photos and footage courtesy of FIBA." Headshots are FIBA. The four action stills are Basketball Australia's gallery. The podium, studio, celebration and huddle frames are the team's own photographs.
 
 ## Photographs
 
@@ -138,7 +138,25 @@ Headshots are each player's official FIBA profile photo (`profile.original.png` 
 | `players/keegan-phillips.png` | Keegan Phillips | `.../b5843a08-9cd4-4cde-bd72-82c88d1c1f41/profile.original.png` |
 | `players/devan-craig.png` | Devan Craig | `.../d3f0b036-9604-4dfa-828e-46bceaa93053/profile.original.png` |
 
-Action stills are used only where the Wuhan frame identifies the player. Griffin's card hover and profile use `wuhan-biwer-shot.jpg` (name BIWER on the singlet, from behind). Devan's use `wuhan-biwer-craig-supporters.jpg` (name CRAIG and number 1, from behind). Keegan (jersey 10) and Will (jersey 7) have no matching Wuhan still. Their action slot is a TODO. Faces in the women's-side frames were not assigned to them.
+Action stills are one frame each, from the [Basketball Australia U23 World Cup gallery](https://www.australia.basketball/gallery/4584146/2026-fiba-u23-3x3-world-cup). Women's frames in that gallery were not assigned to the men. Identity uses jersey number, the name on the singlet, and the studio lineup (left to right: Mahoney 7, Biwer 3, Phillips 10, Craig 1) plus the FIBA headshots.
+
+| File | Player | Why it is him | Source |
+| --- | --- | --- | --- |
+| `action-griffin-dunk.jpg` | Griffin Biwer | Jersey 3 on the rim, buzz cut | [direct file](https://resources.basketball-australia.pulselive.com/photo-resources/2026/09/30/50b96782-acf0-45c5-a8f0-899afd6851ec/vejvhxi23epqutems9x6_eb8c942e-b15c-11f1-b541-d688c2d5a3a4.jpg) |
+| `action-will-drive.jpg` | Will Mahoney | Jersey 7 driving, wavy hair, bright orange shoes matching the studio #7 | [direct file](https://resources.basketball-australia.pulselive.com/photo-resources/2026/09/30/462d4b19-0b49-424d-a869-d8c405e9f04f/lrzs05zvloslxpiuq3jo_b9d275a2-b15c-11f1-a4db-d61b046c3e46.jpg) |
+| `action-keegan-overtime.jpg` | Keegan Phillips | Jersey 10, dark curls, fists clenched in overtime | [direct file](https://resources.basketball-australia.pulselive.com/photo-resources/2026/09/30/fdde2aa4-f0ab-465a-9fcc-d1d1e5f73f3b/cfjzhstuke4svp9illnv_e8c20d5a-b15c-11f1-9408-da166b4da9d4.jpg) |
+| `action-devan-drive.jpg` | Devan Craig | Jersey 1 driving at the rim against France. Thin moustache and left-calf tattoo match the studio lineup, far right | [direct file](https://resources.basketball-australia.pulselive.com/photo-resources/2026/09/30/0a4967e5-dbf2-4fd6-908e-85a8459c6cba/w7goifvifdtbelie9pvg_e8b84fae-b15c-11f1-b22c-0a3134137cf3.jpg) |
+
+Team and crew frames, from the owner:
+
+| File | Where | What it is |
+| --- | --- | --- |
+| `wuhan-podium-bronze.jpg` | Full-bleed above bronze | The four with medals, Wuhan 2026 backdrop |
+| `wuhan-studio-team.jpg` | Meet the crew | Studio. Left to right 7, 3, 10, 1 |
+| `wuhan-phillips-biwer-poland.jpg` | Gallery | PHILLIPS 10 and Biwer after Australia 21, Poland 18 |
+| `wuhan-huddle-craig.jpg` | Gallery | Black-and-white huddle, CRAIG 1 |
+
+The older from-behind stills (`wuhan-biwer-shot.jpg`, `wuhan-biwer-craig-supporters.jpg`) stay in the gallery. They are not the action shots.
 
 | File | Original | What it is |
 | --- | --- | --- |
@@ -201,7 +219,6 @@ Brand colours, type and the wordmark follow the approved Brand Guide v1 supplied
 - Confirmed SuperLeague start. Interest is lodged. Flights were not to be booked until a place was confirmed.
 - U23 World Cup and Youth Nations League attendance, broadcast hours and views.
 - Australia men's FIBA 3x3 federation ranking, with its updated date.
-- Wuhan action still of Keegan Phillips (jersey 10) and of Will Mahoney (jersey 7).
 - A Short titled for Keegan Phillips or Devan Craig alone.
 - Timestamps for Australian scores and dunks inside the full games.
 - Whether FIBA will accept the name Bondi. This group has competed as Perth.

@@ -236,11 +236,11 @@ export const players: Player[] = [
     ],
     photo: "/media/players/griffin-biwer.png",
     photoCredit: "Photo: FIBA",
-    actionPhoto: "/media/wuhan-biwer-shot.jpg",
+    actionPhoto: "/media/action-griffin-dunk.jpg",
     actionAlt:
-      "Griffin Biwer shoots in front of Australian supporters at the FIBA 3x3 U23 World Cup in Wuhan. The name BIWER is on his singlet. He is seen from behind.",
+      "Griffin Biwer, jersey 3, hangs on the rim after a dunk at the FIBA 3x3 U23 World Cup in Wuhan, with the crowd on its feet.",
     actionNote:
-      "Wuhan frame 044. Identity is the name on the singlet, matching jersey 3 at this event. His face is not in the frame, so this is not a face match to the FIBA headshot.",
+      "Basketball Australia gallery, 2026 FIBA U23 3x3 World Cup. Jersey 3 and the buzz cut match the studio lineup and his FIBA headshot. Photo: Basketball Australia.",
     withheld: [],
   },
   {
@@ -327,10 +327,11 @@ export const players: Player[] = [
     ],
     photo: "/media/players/will-mahoney.png",
     photoCredit: "Photo: FIBA",
-    actionPhoto: null,
-    actionAlt: null,
+    actionPhoto: "/media/action-will-drive.jpg",
+    actionAlt:
+      "Will Mahoney, jersey 7, drives at the rim against Poland at the FIBA 3x3 U23 World Cup in Wuhan.",
     actionNote:
-      "TODO: no supplied Wuhan still shows jersey 7 or a face that matches his FIBA headshot. Women's-side frames from the same folder are not used.",
+      "Basketball Australia gallery. Jersey 7, wavy hair and the bright orange shoes match the studio lineup, left to right number 7. Photo: Basketball Australia.",
     withheld: [],
   },
   {
@@ -430,10 +431,11 @@ export const players: Player[] = [
     ],
     photo: "/media/players/keegan-phillips.png",
     photoCredit: "Photo: FIBA",
-    actionPhoto: null,
-    actionAlt: null,
+    actionPhoto: "/media/action-keegan-overtime.jpg",
+    actionAlt:
+      "Keegan Phillips, jersey 10, screams with his fists clenched in overtime at the FIBA 3x3 U23 World Cup in Wuhan, as Griffin Biwer celebrates beside him.",
     actionNote:
-      "TODO: no supplied Wuhan still shows jersey 10 on a readable singlet or a face that matches his FIBA headshot. The Singapore podium shows a gold number 10, which is a different event and is not used as his Wuhan action shot.",
+      "Basketball Australia gallery. Jersey 10 and the dark curls match the studio lineup and his FIBA headshot. The board behind them reads overtime. Photo: Basketball Australia.",
     withheld: [notPublished.captain, notPublished.redBullSerbia, notPublished.wildcats],
   },
   {
@@ -511,11 +513,11 @@ export const players: Player[] = [
     ],
     photo: "/media/players/devan-craig.png",
     photoCredit: "Photo: FIBA",
-    actionPhoto: "/media/wuhan-biwer-craig-supporters.jpg",
+    actionPhoto: "/media/action-devan-drive.jpg",
     actionAlt:
-      "Devan Craig, name CRAIG and number 1 on his singlet, stands with Griffin Biwer in front of Australian supporters at the U23 World Cup in Wuhan. Both are seen from behind.",
+      "Devan Craig, jersey 1, drives at the rim against France at the FIBA 3x3 U23 World Cup in Wuhan. The thin moustache and left-calf tattoo match his studio portrait.",
     actionNote:
-      "Wuhan frame 043. Identity is the name CRAIG and number 1, his Wuhan number. His face is not visible, so this is not a face match to the FIBA headshot. Biwer is also in the frame.",
+      "Basketball Australia gallery. The singlet reads 1, his Wuhan number. The moustache and left-calf tattoo match the studio lineup, far right. Photo: Basketball Australia.",
     withheld: [],
   },
 ];
@@ -1012,7 +1014,34 @@ export type Photo = {
   original: string;
 };
 
+export const moments = {
+  bronze: {
+    src: "/media/wuhan-podium-bronze.jpg",
+    alt: "Griffin Biwer, Keegan Phillips, Devan Craig and Will Mahoney stand with bronze medals in front of the FIBA 3x3 U23 World Cup Wuhan 2026 backdrop.",
+    caption: "Wuhan. Bronze. The four, medals on.",
+  },
+  team: {
+    src: "/media/wuhan-studio-team.jpg",
+    alt: "Studio portrait of the four in green Australia singlets. Left to right: Will Mahoney 7, Griffin Biwer 3, Keegan Phillips 10, Devan Craig 1.",
+    caption: "The crew. 7, 3, 10, 1.",
+  },
+} as const;
+
 export const photos: Photo[] = [
+  {
+    src: "/media/wuhan-phillips-biwer-poland.jpg",
+    alt: "Keegan Phillips, name PHILLIPS and number 10 on his singlet, hugs Griffin Biwer after Australia beat Poland 21–18 at the U23 World Cup in Wuhan.",
+    caption: "Part of the crew. Phillips and Biwer, 21–18 Poland.",
+    crew: true,
+    original: "b_celebration_vs_poland",
+  },
+  {
+    src: "/media/wuhan-huddle-craig.jpg",
+    alt: "Black-and-white celebration huddle at Wuhan. Devan Craig’s singlet reads CRAIG 1. Keegan Phillips, curly hair, is on the right of the group.",
+    caption: "Part of the crew. Craig in the huddle.",
+    crew: true,
+    original: "c_bw_huddle_craig",
+  },
   {
     src: "/media/wuhan-biwer-craig-supporters.jpg",
     alt: "Griffin Biwer and Devan Craig, names on their singlets, stand in front of Australian supporters at the FIBA 3x3 U23 World Cup in Wuhan. Both are seen from behind.",
@@ -1203,8 +1232,6 @@ export const dataNeeded: string[] = [
   "Confirmed SuperLeague start. Interest is lodged; flights were not to be booked until confirmed.",
   "U23 World Cup and Youth Nations League attendance, broadcast hours and views.",
   "Australia men's FIBA 3x3 federation ranking, with the official updated date.",
-  "Wuhan action still of Keegan Phillips. No supplied frame shows jersey 10 or a face matching his FIBA headshot.",
-  "Wuhan action still of Will Mahoney. No supplied frame shows jersey 7 or a face matching his FIBA headshot.",
   "A Short titled for Keegan Phillips or Devan Craig alone. Their film in the hero is the two group celebrations.",
   "In-points for Australian scoring and dunks inside the full games (bronze, semi, quarter-final, pool). Left as TODO.",
   "Whether FIBA will accept the team name Bondi for this group. They have competed as Perth.",
@@ -1249,6 +1276,11 @@ export const sources = [
     title: "Basketball Australia, Wuhan roster",
     url: "https://www.australia.basketball/news/4576456/australias-3x3-young-guns-chase-world-cup-glory",
     usedFor: "The four and coach Shane McDonald. 19th seed. No captain named.",
+  },
+  {
+    title: "Basketball Australia, 2026 FIBA U23 3x3 World Cup gallery",
+    url: "https://www.australia.basketball/gallery/4584146/2026-fiba-u23-3x3-world-cup",
+    usedFor: "Action stills of Biwer, Mahoney, Phillips and Craig. Women's frames in the same gallery are not assigned to the men.",
   },
   {
     title: "Youth Nations League qualification",
