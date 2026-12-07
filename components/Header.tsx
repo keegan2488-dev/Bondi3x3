@@ -1,0 +1,56 @@
+"use client";
+
+import { useState } from "react";
+import { Wordmark } from "./Logo";
+
+const links = [
+  ["#game", "The game"],
+  ["#opportunity", "Opportunity"],
+  ["#team", "The crew"],
+  ["#rankings", "Rankings"],
+  ["#achieved", "Results"],
+  ["#malaysia", "Penang"],
+];
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="site-header on-navy">
+      <a href="#top" aria-label="BONDI 3x3, back to top">
+        <Wordmark tone="dark" />
+      </a>
+      <nav className="site-nav" aria-label="Page">
+        {links.map(([href, label]) => (
+          <a key={href} href={href}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a className="btn btn-ocean header-cta" href="#partner">
+        Partner with us
+      </a>
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-expanded={open}
+        aria-controls="mobile-nav"
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? "Close" : "Menu"}
+      </button>
+      {open ? (
+        <nav id="mobile-nav" className="mobile-panel" aria-label="Page">
+          {links.map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+          <a href="#partner" onClick={() => setOpen(false)}>
+            Partner with us
+          </a>
+        </nav>
+      ) : null}
+    </header>
+  );
+}
