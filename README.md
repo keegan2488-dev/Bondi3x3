@@ -129,14 +129,15 @@ Film is embedded, not downloaded or re-hosted. The footer line is "Photos and fo
 
 Resized into `public/media/` by `scripts/optimize-media.py`. Originals were the owner's Singapore (`sg_`) and Wuhan (`wh_`) files.
 
-Headshots are each player's official FIBA profile photo (`profile.original.png` from the play.fiba3x3.com player API), saved in `public/media/players/`. Credit on the page is "Photo: FIBA".
+Headshots for Will, Keegan and Devan are the official FIBA U23 World Cup Wuhan 2026 standing portraits from the event album "Player and Team photos" on fiba3x3.com/2026/u23worldcup. All three files are 1600×2400. Griffin's matching standing portrait is not in that album. His card keeps the FIBA profile photo. The Meet the Team image is the official FIBA photograph of the four, left to right 7, 3, 10, 1. Credit is FIBA.
 
-| File | Player | FIBA source |
+| File | Player | What it is |
 | --- | --- | --- |
-| `players/griffin-biwer.png` | Griffin Biwer | `.../ad9afc0a-3e83-4798-98ab-913c0a5eeb33/profile.original.png` |
-| `players/will-mahoney.png` | Will Mahoney | `.../8a8c6b7d-8f16-4549-ba0a-ec20351f1041/profile.original.png` |
-| `players/keegan-phillips.png` | Keegan Phillips | `.../b5843a08-9cd4-4cde-bd72-82c88d1c1f41/profile.original.png` |
-| `players/devan-craig.png` | Devan Craig | `.../d3f0b036-9604-4dfa-828e-46bceaa93053/profile.original.png` |
+| `players/griffin-biwer.png` | Griffin Biwer | FIBA profile photo. Kept. No matching Wuhan standing portrait in the event album. |
+| `players/will-mahoney-u23.jpg` | Will Mahoney | FIBA Wuhan portrait, jersey 7. Image `lccl6k2m7ajnzbhwkrq4`. |
+| `players/keegan-phillips-u23.jpg` | Keegan Phillips | FIBA Wuhan portrait, jersey 10. Image `l08wnxswstw3ox7v2q9c`. |
+| `players/devan-craig-u23.jpg` | Devan Craig | FIBA Wuhan portrait, jersey 1. Image `pr0hjhytdgpctrkdxljp`. |
+| `wuhan-fiba-team.jpg` | The four | Official FIBA team photograph, left to right 7, 3, 10, 1. Image `co8wz79szg6j6b5ghidn`. |
 
 Action stills are one frame each, from the [Basketball Australia U23 World Cup gallery](https://www.australia.basketball/gallery/4584146/2026-fiba-u23-3x3-world-cup). Women's frames in that gallery were not assigned to the men. Identity uses jersey number, the name on the singlet, and the studio lineup (left to right: Mahoney 7, Biwer 3, Phillips 10, Craig 1) plus the FIBA headshots.
 

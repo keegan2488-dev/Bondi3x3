@@ -125,6 +125,9 @@ export type Player = {
     youthMenWorld: number;
   };
   summary: string;
+  /** How he plays. Verified from event stats and published reports, not a scouting invention. */
+  style: string;
+  facts: { label: string; value: string }[];
   bio: string[];
   worldCup: { label: string; value: string }[];
   timeline: TimelineItem[];
@@ -167,10 +170,20 @@ export const players: Player[] = [
       youthMenWorld: 21,
     },
     summary: "Australia's top-ranked man. Leading rebounder at the U23 World Cup.",
+    style:
+      "He plays above the rim and on the glass. In Wuhan he led the field in rebounds and finished second in player value.",
+    facts: [
+      { label: "Hometown", value: "Brisbane, Queensland" },
+      { label: "Height", value: "207 cm, FIBA" },
+      { label: "Age on FIBA", value: "23, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Centre, Southern Districts Spartans, NBL1" },
+      { label: "3x3 clubs", value: "Utsunomiya BREX.EXE, then Melbourne Magic.EXE" },
+      { label: "FIBA games", value: "158 on his profile" },
+    ],
     bio: [
       "Brisbane, 207 cm, and the highest-ranked Australian man on the FIBA men's list.",
-      "In Wuhan he was the tournament's leading rebounder — 48 boards, 6.9 a game — and finished second in player value on the way to bronze.",
-      "He already plays the pro game: Utsunomiya BREX.EXE in Japan's 3x3.EXE, and NBL1 with the Southern Districts Spartans.",
+      "In Wuhan he was the tournament's leading rebounder — 48 boards, 6.9 a game — and finished second in player value on the way to bronze. On day one he had 8 points and 10 rebounds in the 21–18 win over Poland, then 10 points, 9 rebounds and the free throw that beat France 22–21 in overtime.",
+      "Basketball Australia's preview of the Singapore campaign pointed to his time playing professionally in Japan with Utsunomiya BREX.EXE. He has since been on Melbourne Magic.EXE. In NBL1 he signed with the Southern Districts Spartans for 2026.",
     ],
     worldCup: [
       { label: "Points", value: "43" },
@@ -205,10 +218,26 @@ export const players: Player[] = [
         source: "FIBA activity. FIBA Aichi wrap names the event winner as Liman.",
       },
       {
+        year: "Aug 2025",
+        event: "3x3.EXE Premier, Japan Round 8",
+        location: "Hachinohe",
+        result:
+          "1st with Utsunomiya BREX.EXE. The league recap credits him in the paint. The round MVP was teammate Solomon Coulibaly, not Biwer.",
+        source: "3x3exe.com recap.",
+      },
+      {
+        year: "2025",
+        event: "3x3.EXE Premier playoffs",
+        location: "Osaka",
+        result:
+          "4th with Utsunomiya. The league recap credits his composure, and a finish at the rim, in a 20–18 win over Shinagawa City.EXE.",
+        source: "3x3exe.com playoffs recap; FIBA activity.",
+      },
+      {
         year: "2025–26",
-        event: "3x3.EXE Super Premier, Singapore Final",
-        location: "Singapore",
-        result: "2nd, Utsunomiya BREX.EXE.",
+        event: "3x3.EXE Super Premier",
+        location: "Sendai and Singapore",
+        result: "3rd at Sendai Stop 1. 2nd at the Singapore Final, with Utsunomiya BREX.EXE.",
         source: "FIBA activity.",
       },
       {
@@ -219,12 +248,11 @@ export const players: Player[] = [
         source: "FIBA activity.",
       },
       {
-        year: "Aug 2025",
-        event: "3x3.EXE Premier, Japan Round 8",
-        location: "Hachinohe",
-        result:
-          "1st with Utsunomiya BREX.EXE. The league recap credits him in the paint. The round MVP was teammate Solomon Coulibaly, not Biwer.",
-        source: "3x3exe.com recap.",
+        year: "2026",
+        event: "3x3.EXE, Australia",
+        location: "Melbourne",
+        result: "1st in Australia men, rounds 1 and 2, with Melbourne Magic.EXE.",
+        source: "FIBA activity.",
       },
       {
         year: "2026",
@@ -235,7 +263,8 @@ export const players: Player[] = [
       },
     ],
     photo: "/media/players/griffin-biwer.png",
-    photoCredit: "Photo: FIBA",
+    photoCredit:
+      "Photo: FIBA profile. The Wuhan event album has him in the team photograph and in action, not in a standing portrait that matches the other three, so this one stays.",
     actionPhoto: "/media/action-griffin-dunk.jpg",
     actionAlt:
       "Griffin Biwer, jersey 3, hangs on the rim after a dunk at the FIBA 3x3 U23 World Cup in Wuhan, with the crowd on its feet.",
@@ -268,10 +297,20 @@ export const players: Player[] = [
       youthMenWorld: 24,
     },
     summary: "Second among Australian men. Second in scoring at the U23 World Cup.",
+    style:
+      "A combo guard who scores in traffic. Wuhan had him second in the field, 62 points, and FIBA's Top 10 Plays package kept one of his drives from the bronze game.",
+    facts: [
+      { label: "Hometown", value: "Brisbane, Queensland" },
+      { label: "Height", value: "190 cm, FIBA" },
+      { label: "Age on FIBA", value: "22, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Guard, Ipswich Force, NBL1 North" },
+      { label: "Path", value: "Southern Districts junior, North Gold Coast Seahawks, then Ipswich" },
+      { label: "FIBA games", value: "53 on his profile" },
+    ],
     bio: [
       "Brisbane guard, 190 cm, second on the Australian men's ranking.",
-      "In Wuhan he scored 62 points, 8.9 a game, second in the field, in the side that took bronze.",
-      "He has World Tour stops behind him with Brisbane, in Macau and Shenzhen, and plays NBL1 North for the Ipswich Force.",
+      "In Wuhan he scored 62 points, 8.9 a game, second in the field behind Serbia's Vuk Vukićević, in the side that took bronze.",
+      "He came through Southern Districts as a junior, then North Gold Coast Seahawks, and now the Ipswich Force under Colby Stefanovic. Local coverage calls him a defensive-minded combo guard. On the 3x3 circuit he has already played World Tour stops for Brisbane in Macau and Shenzhen.",
     ],
     worldCup: [
       { label: "Points", value: "62" },
@@ -318,15 +357,30 @@ export const players: Player[] = [
         source: "Herald Sun recap; Play FIBA 3x3 event.",
       },
       {
+        year: "2025",
+        event: "PLAYGRND Showdown",
+        location: "Brisbane",
+        result: "4th with MEANJIN, on the qualifying path toward the Macau World Tour.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "2025",
+        event: "3x3.EXE Premier, Brisbane conference",
+        location: "Brisbane",
+        result: "1st in rounds 5 and 6 with BRISBANE.EXE.",
+        source: "FIBA activity.",
+      },
+      {
         year: "2026",
         event: "NBL1 North",
         location: "Ipswich",
-        result: "Ipswich Force guard, re-signed for 2026.",
-        source: "Ipswich Basketball; localipswichnews.com.au, Feb 2026.",
+        result:
+          "Ipswich Force guard, re-signed for 2026. The club tied the call-up to the Force's grand-final run. A summer-league MVP mentioned in a social comment was not confirmed on a competition site.",
+        source: "Ipswich Basketball; Ipswich West Moreton Today, 29 Aug 2026; localipswichnews.com.au, Feb 2026.",
       },
     ],
-    photo: "/media/players/will-mahoney.png",
-    photoCredit: "Photo: FIBA",
+    photo: "/media/players/will-mahoney-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
     actionPhoto: "/media/action-will-drive.jpg",
     actionAlt:
       "Will Mahoney, jersey 7, drives at the rim against Poland at the FIBA 3x3 U23 World Cup in Wuhan.",
@@ -360,10 +414,19 @@ export const players: Player[] = [
       youthMenWorld: 26,
     },
     summary: "Third among Australian men. Ballarat champion. Bronze in Wuhan.",
+    style:
+      "A big who can pass it and finish it. In Wuhan he had 25 points and 18 rebounds in seven games, 12 of those rebounds on the offensive glass.",
+    facts: [
+      { label: "Hometown", value: "Perth, Western Australia" },
+      { label: "Height", value: "203 cm, FIBA. A later sheet says 205 cm. The site uses FIBA." },
+      { label: "Age on FIBA", value: "23, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Forward. Perry Lakes Hawks, and earlier the Cockburn Cougars, NBL1 West" },
+      { label: "FIBA games", value: "57 on his profile" },
+    ],
     bio: [
       "Perth, 203 cm, third among Australian men.",
-      "He won the inaugural Basketball Australia 3x3CHAMPS Under-23 title with Hoopwithem, played the Shibuya Challenger for Perth, and was on the bronze side in Wuhan.",
-      "NBL1 West with the Perry Lakes Hawks and, earlier, the Cockburn Cougars. Red Bull Half Court took him to the New York World Final in 2024.",
+      "He won the inaugural Basketball Australia 3x3CHAMPS Under-23 title with Hoopwithem, played the Shibuya Challenger for Perth, and was on the bronze side in Wuhan. Before that, Hongcheon Challenger 2024 was his biggest single ranking haul, ninth with Nunawading.",
+      "NBL1 West with the Perry Lakes Hawks and, earlier, the Cockburn Cougars. In April 2025 he had 12 points, 5 rebounds and 4 assists in the Hawks' 88–87 overtime win over Lakeside. Red Bull Half Court took him to the New York World Final in 2024. A finishing place there was not in the sources.",
     ],
     worldCup: [
       { label: "Points", value: "25" },
@@ -420,17 +483,31 @@ export const players: Player[] = [
         source: "FIBA activity.",
       },
       {
+        year: "2024",
+        event: "Hongcheon Challenger",
+        location: "Hongcheon",
+        result: "9th with Nunawading. His largest single-event ranking haul before the 2026 U23 window.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "Oct 2024",
+        event: "HoopsFest 3x3Hustle",
+        location: "Perth",
+        result: "1st with Hoopwithem.",
+        source: "FIBA activity.",
+      },
+      {
         year: "2022–25",
         event: "NBL1 West",
         location: "Perth",
         result:
-          "Cockburn Cougars in 2022 (19 games) and 2023 (18 games). Perry Lakes Hawks in 2024 (21 games) and 2025 (11 games, limited by a knee injury).",
+          "Cockburn Cougars in 2022 (19 games) and 2023 (18 games). Perry Lakes Hawks in 2024 (21 games) and 2025 (11 games, limited by a knee injury). A secondary database also lists a later stint with the Warwick Senators.",
         source:
-          "Personal history sheet, 5 May 2026, corroborated for the 2025 Hawks stint by basketball.com.au. Cockburn years are first-party plus 2026 transfer paperwork.",
+          "Personal history sheet, 5 May 2026, corroborated for the 2025 Hawks stint by basketball.com.au, 4 Apr 2025. Cockburn years are first-party plus 2026 transfer paperwork. Warwick: australiabasket.com.",
       },
     ],
-    photo: "/media/players/keegan-phillips.png",
-    photoCredit: "Photo: FIBA",
+    photo: "/media/players/keegan-phillips-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
     actionPhoto: "/media/action-keegan-overtime.jpg",
     actionAlt:
       "Keegan Phillips, jersey 10, screams with his fists clenched in overtime at the FIBA 3x3 U23 World Cup in Wuhan, as Griffin Biwer celebrates beside him.",
@@ -462,10 +539,19 @@ export const players: Player[] = [
       youthMenWorld: 29,
     },
     summary: "Fourth among Australian men. Bronze in Wuhan. Ballarat champion.",
+    style:
+      "A swingman who makes the noisy plays. Wuhan had him ninth in the field for highlights, 18 of them, beside 16 points and 12 rebounds.",
+    facts: [
+      { label: "Hometown", value: "Bunbury, Western Australia" },
+      { label: "Height", value: "195 cm, FIBA" },
+      { label: "Age on FIBA", value: "23, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Swingman, South West Slammers, NBL1 West" },
+      { label: "FIBA games", value: "33 on his profile, across 9 events" },
+    ],
     bio: [
       "Bunbury, 195 cm, fourth among Australian men.",
-      "Bronze in Wuhan, with 18 highlights, ninth in the field. He won the inaugural Under-23 3x3CHAMPS title with Hoopwithem and played the Shibuya Challenger with Perth.",
-      "NBL1 West with the South West Slammers.",
+      "Bronze in Wuhan, with 18 highlights, ninth in the field. He won the inaugural Under-23 3x3CHAMPS title with Hoopwithem and played the Shibuya Challenger with Perth. Those two, plus Singapore and Wuhan, are the events on his FIBA activity list.",
+      "NBL1 West with the South West Slammers. At Ballarat the Herald Sun called him the Slammers' guard on the Hoopwithem side. A later social post called him sixth in Australia. That figure matches an older combined list, not the men's ranking, so it is not used here.",
     ],
     worldCup: [
       { label: "Points", value: "16" },
@@ -511,8 +597,8 @@ export const players: Player[] = [
         source: "eurobasket.com; Herald Sun at Ballarat.",
       },
     ],
-    photo: "/media/players/devan-craig.png",
-    photoCredit: "Photo: FIBA",
+    photo: "/media/players/devan-craig-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
     actionPhoto: "/media/action-devan-drive.jpg",
     actionAlt:
       "Devan Craig, jersey 1, drives at the rim against France at the FIBA 3x3 U23 World Cup in Wuhan. The thin moustache and left-calf tattoo match his studio portrait.",
@@ -1021,9 +1107,9 @@ export const moments = {
     caption: "Wuhan. Bronze. The four, medals on.",
   },
   team: {
-    src: "/media/wuhan-studio-team.jpg",
-    alt: "Studio portrait of the four in green Australia singlets. Left to right: Will Mahoney 7, Griffin Biwer 3, Keegan Phillips 10, Devan Craig 1.",
-    caption: "The crew. 7, 3, 10, 1.",
+    src: "/media/wuhan-fiba-team.jpg",
+    alt: "Official FIBA team photograph of the four at the U23 World Cup in Wuhan. Left to right: Will Mahoney 7, Griffin Biwer 3, Keegan Phillips 10, Devan Craig 1.",
+    caption: "FIBA, Wuhan. The crew. 7, 3, 10, 1.",
   },
 } as const;
 
@@ -1276,6 +1362,11 @@ export const sources = [
     title: "Basketball Australia, Wuhan roster",
     url: "https://www.australia.basketball/news/4576456/australias-3x3-young-guns-chase-world-cup-glory",
     usedFor: "The four and coach Shane McDonald. 19th seed. No captain named.",
+  },
+  {
+    title: "FIBA 3x3 U23 World Cup 2026, player and team photos",
+    url: "https://fiba3x3.com/2026/u23worldcup/photos/Events%2F2026%2F3x3+Events%2F3x3+Cups%2F2026.09.15+-+U23+World+Cup+-+Wuhan+Shi%2C+Hubei+(01294141-C635-46C3-A536-8C73E22ADE04)%2FContent+day%2FPlayer+and+Team+photos",
+    usedFor: "Event portraits of Mahoney 7, Phillips 10 and Craig 1, and the official team photograph. Biwer's matching standing portrait was not in the album.",
   },
   {
     title: "Basketball Australia, 2026 FIBA U23 3x3 World Cup gallery",

@@ -34,11 +34,24 @@ export function PlayerView({ player, compact = false }: { player: Player; compac
       <p className="mono" style={{ fontSize: "0.75rem" }}>
         {player.photoCredit}. Jersey {player.number} is the Wuhan number.
       </p>
+      <p style={{ maxWidth: "40rem" }}>{player.style}</p>
       {player.bio.map((paragraph) => (
         <p key={paragraph} style={{ maxWidth: "40rem" }}>
           {paragraph}
         </p>
       ))}
+      {!compact ? (
+        <dl className="stat-grid">
+          {player.facts.map((fact) => (
+            <div key={fact.label} className="stat">
+              <dt className="mono" style={{ fontSize: "0.75rem" }}>
+                {fact.label}
+              </dt>
+              <dd style={{ margin: "0.25rem 0 0" }}>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       <h3 className="eyebrow" style={{ marginTop: "1.4rem" }}>
         Wuhan, seven games
       </h3>
