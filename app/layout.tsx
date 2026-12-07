@@ -32,7 +32,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 const description =
-  "Australia's four highest-ranked 3x3 men. Bronze at the U23 World Cup. Join the crew for the run from this coast to Penang.";
+  "Australia's four highest-ranked 3x3 men. World Cup bronze. Hunting LA 2028 and a home Games in Brisbane 2032.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -63,6 +63,7 @@ export const metadata: Metadata = {
     description,
     images: ["/og.jpg"],
   },
+  icons: { icon: "/icon.svg", apple: "/icon.svg" },
   robots: { index: true, follow: true },
 };
 

@@ -1,12 +1,12 @@
-import type { Player } from "@/content/site";
+import { rankings, type Player } from "@/content/site";
 
 export function PlayerView({ player, compact = false }: { player: Player; compact?: boolean }) {
-  const portrait = player.actionPhoto ?? player.photo;
+  const portrait = player.photo;
 
   return (
     <article className={compact ? "profile profile-compact" : "profile"}>
       <figure className="profile-hero">
-        <img src={portrait} alt={player.actionAlt ?? `${player.name}. ${player.photoCredit}.`} />
+        <img src={portrait} alt={`${player.name}. ${player.photoCredit}.`} />
       </figure>
       <div className="profile-copy">
         <p className="eyebrow">
@@ -19,30 +19,21 @@ export function PlayerView({ player, compact = false }: { player: Player; compac
         <p className="mono">
           #{player.number} · {player.role} · {player.hometown} · {player.heightCm} cm
         </p>
-        <p className="lede">{player.style}</p>
+        <p>{player.profile}</p>
         <h3 className="eyebrow">3x3</h3>
         <ul className="achievements">
-          {player.timeline.map((item) => (
-            <li key={`${item.year}-${item.event}`}>
-              <span className="mono">{item.year}</span>
-              <strong>{item.event}</strong>
-              <span>{item.result.split(". ").slice(0, 2).join(". ")}</span>
+          {player.experience.map((item) => (
+            <li key={item.line}>
+              <span className="mark" aria-hidden="true">
+                {item.mark}
+              </span>
+              <span>{item.line}</span>
             </li>
           ))}
         </ul>
-        {!compact ? (
-          <>
-            {player.bio.slice(0, 2).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <p className="mono" style={{ fontSize: "0.75rem" }}>
-              {player.photoCredit} {player.actionNote}
-            </p>
-            <p>
-              <a href={player.fibaUrl}>FIBA profile</a>
-            </p>
-          </>
-        ) : null}
+        <p className="mono" style={{ fontSize: "0.75rem" }}>
+          Australian men #{player.rankings.australianMen} of 4. FIBA men&apos;s list, updated {rankings.updated}.
+        </p>
       </div>
     </article>
   );

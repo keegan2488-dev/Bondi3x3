@@ -127,6 +127,9 @@ export type Player = {
   summary: string;
   /** How he plays. Verified from event stats and published reports, not a scouting invention. */
   style: string;
+  /** Two or three sentences on the profile. */
+  profile: string;
+  experience: { mark: string; line: string }[];
   facts: { label: string; value: string }[];
   bio: string[];
   worldCup: { label: string; value: string }[];
@@ -172,6 +175,16 @@ export const players: Player[] = [
     summary: "Australia's top-ranked man. Leading rebounder at the U23 World Cup.",
     style:
       "He plays above the rim and on the glass. In Wuhan he led the field in rebounds and finished second in player value.",
+    profile:
+      "At 6'10\", Griffin is an athletic big who can run the floor, finish at the rim, and be felt on both ends. He has played NBL1 North with the Southern Districts Spartans and taken his game to Japan with Utsunomiya BREX.EXE, then Melbourne Magic through the 3x3.EXE series and the Osaka playoffs. With the Gangurrus U23 he helped Australia qualify for Wuhan and left with bronze as one of the side's standouts.",
+    experience: [
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze, Wuhan 2026" },
+      { mark: "🇯🇵", line: "Utsunomiya BREX.EXE — pro 3x3, Japan" },
+      { mark: "🇯🇵", line: "3x3.EXE Playoffs — Osaka 2026, Melbourne Magic" },
+      { mark: "🇦🇺", line: "3x3.EXE series — Melbourne Magic" },
+      { mark: "🌏", line: "Gangurrus U23 — World Cup qualification" },
+      { mark: "🏀", line: "NBL1 North — Southern Districts Spartans" },
+    ],
     facts: [
       { label: "Hometown", value: "Brisbane, Queensland" },
       { label: "Height", value: "207 cm, FIBA" },
@@ -299,6 +312,14 @@ export const players: Player[] = [
     summary: "Second among Australian men. Second in scoring at the U23 World Cup.",
     style:
       "A combo guard who scores in traffic. Wuhan had him second in the field, 62 points, and FIBA's Top 10 Plays package kept one of his drives from the bronze game.",
+    profile:
+      "Will is an Australian U23 Gangurru, second among Australian men on the FIBA list updated 6 December 2026. He has taken the game to Singapore for the Youth Nations League and to Wuhan, where Australia won bronze. Alongside that, he plays NBL1 North for the Ipswich Force.",
+    experience: [
+      { mark: "🏆", line: "Aus Gangurrus U23 Nations League — Gold" },
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze" },
+      { mark: "🌏", line: "FIBA 3x3 World Tour — Shenzhen and Macau, 2025" },
+      { mark: "🏀", line: "NBL1 North — Ipswich Force" },
+    ],
     facts: [
       { label: "Hometown", value: "Brisbane, Queensland" },
       { label: "Height", value: "190 cm, FIBA" },
@@ -416,6 +437,17 @@ export const players: Player[] = [
     summary: "Third among Australian men. Ballarat champion. Bronze in Wuhan.",
     style:
       "A big who can pass it and finish it. In Wuhan he had 25 points and 18 rebounds in seven games, 12 of those rebounds on the offensive glass.",
+    profile:
+      "Keegan Phillips is a 203 cm forward from Perth, third among Australian men on the FIBA list updated 6 December 2026. He won the inaugural national Under-23 title in Ballarat, then played the Shibuya Challenger and took bronze in Wuhan. Red Bull Half Court has taken him to Serbia and to New York.",
+    experience: [
+      { mark: "🇷🇸", line: "Red Bull 3x3 World Cup 2023 — Serbia" },
+      { mark: "🇺🇸", line: "Red Bull 3x3 World Cup 2024 — NYC" },
+      { mark: "🇯🇵", line: "3x3 Shibuya Challenger 2026" },
+      { mark: "🇰🇷", line: "3x3 Hongcheon Challenger 2024" },
+      { mark: "🇨🇳", line: "3x3 Target Asia — Dali 2024" },
+      { mark: "🥇", line: "3x3 Nationals — Gold Medal, Ballarat" },
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze Medal" },
+    ],
     facts: [
       { label: "Hometown", value: "Perth, Western Australia" },
       { label: "Height", value: "203 cm, FIBA. A later sheet says 205 cm. The site uses FIBA." },
@@ -541,6 +573,15 @@ export const players: Player[] = [
     summary: "Fourth among Australian men. Bronze in Wuhan. Ballarat champion.",
     style:
       "A swingman who makes the noisy plays. Wuhan had him ninth in the field for highlights, 18 of them, beside 16 points and 12 rebounds.",
+    profile:
+      "Devan Craig is a 195 cm swingman from Bunbury, fourth among Australian men on the FIBA list updated 6 December 2026. He won the inaugural Under-23 nationals in Ballarat, played the Shibuya Challenger for Perth, and took bronze in Wuhan. He plays NBL1 West for the South West Slammers.",
+    experience: [
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze, Wuhan 2026" },
+      { mark: "🏆", line: "Aus Gangurrus U23 Nations League — Gold, Singapore" },
+      { mark: "🥇", line: "3x3 Nationals — Gold Medal, Ballarat" },
+      { mark: "🇯🇵", line: "3x3 Shibuya Challenger 2026 — Perth" },
+      { mark: "🇦🇺", line: "NBL1 West — South West Slammers" },
+    ],
     facts: [
       { label: "Hometown", value: "Bunbury, Western Australia" },
       { label: "Height", value: "195 cm, FIBA" },

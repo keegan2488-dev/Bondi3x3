@@ -2,7 +2,10 @@ import { players, siteUrl, worldCup } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Achieved, Growth, Malaysia, Partner, Proof, Rankings, Sources, What } from "@/components/Story";
+import { Circuit } from "@/components/Circuit";
+import { Road } from "@/components/Road";
+import { Season } from "@/components/Season";
+import { Achieved, Growth, Malaysia, Partner, What } from "@/components/Story";
 import { Team } from "@/components/Team";
 
 const structuredData = {
@@ -27,15 +30,15 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
+        <Achieved />
+        <Team />
         <What />
         <Growth />
-        <Proof />
-        <Team />
-        <Rankings />
-        <Achieved />
+        <Circuit />
+        <Season />
+        <Road />
         <Malaysia />
         <Partner />
-        <Sources />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />

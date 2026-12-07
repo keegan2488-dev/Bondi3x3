@@ -1,0 +1,145 @@
+/**
+ * Pro-circuit figures and the 2026 calendar.
+ * Numbers are only from the 2026 Men's Pro Circuit Handbook / Annex 2,
+ * the N3XT 2025 uniform valuation, growth-facts.md, or official FIBA pages
+ * checked 7 December 2026. Nothing here is estimated.
+ *
+ * Challenger names and dates: https://worldtour.fiba3x3.com/2026/challengers
+ * World Tour names (standings columns, in order): https://worldtour.fiba3x3.com/2026/standings
+ * Dates and cities: FIBA's calendar, matching the World Tour game-day albums,
+ * the 23 Apr 2026 Manama note, and the Bucharest / Dubai / Zaisan reports on worldtour.fiba3x3.com.
+ * Calendar page used to confirm cities: https://calendar-uat.fiba3x3.com/calendar/2026
+ * Public links we send people to are the World Tour and Challengers pages, not the UAT host.
+ */
+
+export type Tier = "Opener" | "Masters" | "Final" | "Challenger" | "Major";
+
+export type CalEvent = {
+  name: string;
+  city: string;
+  flag: string;
+  country: string;
+  tier: Tier;
+  when: string;
+  month: string;
+};
+
+export const proCalendarUrl = "https://worldtour.fiba3x3.com/2026/";
+export const challengersUrl = "https://worldtour.fiba3x3.com/2026/challengers";
+
+export const bronzeWatch = {
+  url: "https://www.youtube.com/watch?v=7zguFKU-Dag",
+  label: "Watch the bronze medal game",
+};
+
+export const underdog = {
+  line: "World Cup bronze. Not one training session together.",
+  move: "All four of us are moving to Perth. The right support is how this becomes a pro team.",
+  ask: "Four of us. Perth. The support behind the run.",
+};
+
+/** Annex 2, 12 Mar 2026. USD, team cheque for first place. */
+export const prizes = [
+  { figure: "$20k", label: "Challenger winner" },
+  { figure: "$40k", label: "World Tour Masters" },
+  { figure: "$50k", label: "World Tour Opener" },
+  { figure: "$60k", label: "World Tour Final" },
+];
+
+/**
+ * Annex 2 appearance fee is a travel payment FIBA makes to a qualified team.
+ * It is not a start fee. Oceania and intercontinental are the bands that
+ * apply to an Australian side.
+ */
+export const travelFees = [
+  { figure: "$2,500", label: "FIBA travel fee, inside Oceania" },
+  { figure: "$5,500", label: "FIBA travel fee, intercontinental" },
+];
+
+export const circuit = {
+  federation: {
+    kicker: "Federation",
+    title: "The national team",
+    who: "Basketball Australia",
+    items: ["Nations League", "World Cups", "Olympics"],
+  },
+  private: {
+    kicker: "Private circuit",
+    title: "A pro team, named for a city",
+    who: "Where we are going",
+    items: ["World Tour", "Challengers", "Prize money"],
+  },
+  point: "We are the Australian group. The next step is a pro team on the private circuit.",
+  points:
+    "Pro Circuit results pay individual ranking points. The best nine events in twelve months build the ranking. The federation table on 1 December 2027 sets five Olympic places.",
+  pointsSource:
+    "FIBA 3x3 individual ranking page, and FIBA, 11 Dec 2025, how to qualify for 3x3 at LA 2028.",
+};
+
+export const road = [
+  { when: "Now", title: "The four", text: "Bronze in Wuhan. Based in Perth." },
+  { when: "The circuit", title: "Pro team", text: "Challengers and the World Tour." },
+  { when: "LA 2028", title: "12 teams a side", text: "16–22 July. Sepulveda Basin. A place we are chasing." },
+  { when: "Brisbane 2032", title: "Home Games", text: "The Games we are building toward." },
+];
+
+export const events: CalEvent[] = [
+  { name: "Hengqin Challenger", city: "Hengqin", flag: "🇨🇳", country: "China", tier: "Challenger", when: "11–12 Apr", month: "Apr" },
+  { name: "Shibuya Challenger", city: "Tokyo", flag: "🇯🇵", country: "Japan", tier: "Challenger", when: "18–19 Apr", month: "Apr" },
+  { name: "Utsunomiya Opener", city: "Utsunomiya", flag: "🇯🇵", country: "Japan", tier: "Opener", when: "25–26 Apr", month: "Apr" },
+  { name: "Chengdu", city: "Chengdu", flag: "🇨🇳", country: "China", tier: "Masters", when: "2–3 May", month: "May" },
+  { name: "Manila Challenger", city: "Manila", flag: "🇵🇭", country: "Philippines", tier: "Challenger", when: "9–10 May", month: "May" },
+  { name: "Zadar", city: "Zadar", flag: "🇭🇷", country: "Croatia", tier: "Masters", when: "15–16 May", month: "May" },
+  { name: "Xi'an Challenger", city: "Xi'an", flag: "🇨🇳", country: "China", tier: "Challenger", when: "16–17 May", month: "May" },
+  { name: "Hamburg Challenger", city: "Hamburg", flag: "🇩🇪", country: "Germany", tier: "Challenger", when: "22–23 May", month: "May" },
+  { name: "Shanghai", city: "Shanghai", flag: "🇨🇳", country: "China", tier: "Masters", when: "23–24 May", month: "May" },
+  { name: "Brasília Challenger", city: "Brasília", flag: "🇧🇷", country: "Brazil", tier: "Challenger", when: "27–28 May", month: "May" },
+  { name: "World Cup", city: "Warsaw", flag: "🇵🇱", country: "Poland", tier: "Major", when: "1–7 Jun", month: "Jun" },
+  { name: "Vienna", city: "Vienna", flag: "🇦🇹", country: "Austria", tier: "Masters", when: "12–14 Jun", month: "Jun" },
+  { name: "Amsterdam", city: "Amsterdam", flag: "🇳🇱", country: "Netherlands", tier: "Masters", when: "19–21 Jun", month: "Jun" },
+  { name: "Lion City Challenger", city: "Singapore", flag: "🇸🇬", country: "Singapore", tier: "Challenger", when: "20–21 Jun", month: "Jun" },
+  { name: "Sukhbaatar Challenger", city: "Ulaanbaatar", flag: "🇲🇳", country: "Mongolia", tier: "Challenger", when: "23–24 Jun", month: "Jun" },
+  { name: "Ulaanbaatar", city: "Ulaanbaatar", flag: "🇲🇳", country: "Mongolia", tier: "Masters", when: "27–28 Jun", month: "Jun" },
+  { name: "La Réunion Challenger", city: "Saint-Denis", flag: "🇫🇷", country: "France", tier: "Challenger", when: "27–28 Jun", month: "Jun" },
+  { name: "Marseille", city: "Marseille", flag: "🇫🇷", country: "France", tier: "Masters", when: "4–5 Jul", month: "Jul" },
+  { name: "Cáceres Challenger", city: "Cáceres", flag: "🇪🇸", country: "Spain", tier: "Challenger", when: "11–12 Jul", month: "Jul" },
+  { name: "Novi Sad Challenger", city: "Novi Sad", flag: "🇷🇸", country: "Serbia", tier: "Challenger", when: "18–19 Jul", month: "Jul" },
+  { name: "Batam Challenger", city: "Batam", flag: "🇮🇩", country: "Indonesia", tier: "Challenger", when: "25–26 Jul", month: "Jul" },
+  { name: "Athens Challenger", city: "Athens", flag: "🇬🇷", country: "Greece", tier: "Challenger", when: "31 Jul–1 Aug", month: "Jul" },
+  { name: "Darkhan Challenger", city: "Darkhan", flag: "🇲🇳", country: "Mongolia", tier: "Challenger", when: "1–2 Aug", month: "Aug" },
+  { name: "Hanchuan Challenger", city: "Hanchuan", flag: "🇨🇳", country: "China", tier: "Challenger", when: "1–2 Aug", month: "Aug" },
+  { name: "Uenohara Challenger", city: "Uenohara", flag: "🇯🇵", country: "Japan", tier: "Challenger", when: "8–9 Aug", month: "Aug" },
+  { name: "FISE Birmingham Challenger", city: "Birmingham", flag: "🇺🇸", country: "USA", tier: "Challenger", when: "8–9 Aug", month: "Aug" },
+  { name: "Lausanne", city: "Lausanne", flag: "🇨🇭", country: "Switzerland", tier: "Masters", when: "14–15 Aug", month: "Aug" },
+  { name: "Singapore Challenger", city: "Singapore", flag: "🇸🇬", country: "Singapore", tier: "Challenger", when: "15–16 Aug", month: "Aug" },
+  { name: "Bordeaux Challenger", city: "Bordeaux", flag: "🇫🇷", country: "France", tier: "Challenger", when: "21–22 Aug", month: "Aug" },
+  { name: "Beijing Challenger", city: "Beijing", flag: "🇨🇳", country: "China", tier: "Challenger", when: "22–23 Aug", month: "Aug" },
+  { name: "Debrecen", city: "Debrecen", flag: "🇭🇺", country: "Hungary", tier: "Masters", when: "29–30 Aug", month: "Aug" },
+  { name: "Kaohsiung Challenger", city: "Kaohsiung", flag: "🇹🇼", country: "Chinese Taipei", tier: "Challenger", when: "5–6 Sep", month: "Sep" },
+  { name: "Sansar Challenger", city: "Ulaanbaatar", flag: "🇲🇳", country: "Mongolia", tier: "Challenger", when: "5–6 Sep", month: "Sep" },
+  { name: "U23 World Cup", city: "Wuhan", flag: "🇨🇳", country: "China", tier: "Major", when: "15–19 Sep", month: "Sep" },
+  { name: "Hongcheon Challenger", city: "Hongcheon", flag: "🇰🇷", country: "Korea", tier: "Challenger", when: "18–19 Sep", month: "Sep" },
+  { name: "Phoenix Challenger", city: "Phoenix", flag: "🇺🇸", country: "USA", tier: "Challenger", when: "19–20 Sep", month: "Sep" },
+  { name: "Deqing", city: "Deqing", flag: "🇨🇳", country: "China", tier: "Masters", when: "26–27 Sep", month: "Sep" },
+  { name: "Mataró Challenger", city: "Mataró", flag: "🇪🇸", country: "Spain", tier: "Challenger", when: "26–27 Sep", month: "Sep" },
+  { name: "Madrid Challenger", city: "Madrid", flag: "🇪🇸", country: "Spain", tier: "Challenger", when: "3–4 Oct", month: "Oct" },
+  { name: "Bucharest", city: "Bucharest", flag: "🇷🇴", country: "Romania", tier: "Masters", when: "10–11 Oct", month: "Oct" },
+  { name: "Aichi Challenger", city: "Aichi", flag: "🇯🇵", country: "Japan", tier: "Challenger", when: "10–11 Oct", month: "Oct" },
+  { name: "Macau", city: "Macau", flag: "🇲🇴", country: "Macau", tier: "Masters", when: "17–18 Oct", month: "Oct" },
+  { name: "Dubai", city: "Dubai", flag: "🇦🇪", country: "UAE", tier: "Masters", when: "6–7 Nov", month: "Nov" },
+  { name: "Salvador Challenger", city: "Salvador", flag: "🇧🇷", country: "Brazil", tier: "Challenger", when: "7–8 Nov", month: "Nov" },
+  { name: "Zaisan", city: "Ulaanbaatar", flag: "🇲🇳", country: "Mongolia", tier: "Masters", when: "14–15 Nov", month: "Nov" },
+  { name: "Manama", city: "Manama", flag: "🇧🇭", country: "Bahrain", tier: "Masters", when: "20–21 Nov", month: "Nov" },
+  { name: "Hong Kong", city: "Hong Kong", flag: "🇭🇰", country: "Hong Kong", tier: "Masters", when: "28–29 Nov", month: "Nov" },
+  { name: "Rio de Janeiro Final", city: "Rio de Janeiro", flag: "🇧🇷", country: "Brazil", tier: "Final", when: "12–13 Dec", month: "Dec" },
+];
+
+const proTiers: Tier[] = ["Opener", "Masters", "Final", "Challenger"];
+
+export const proEvents = events.filter((event) => proTiers.includes(event.tier));
+
+export const proEventCount = proEvents.length;
+
+export const proCountryCount = new Set(proEvents.map((event) => event.country)).size;
+
+export const calendarMonths = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

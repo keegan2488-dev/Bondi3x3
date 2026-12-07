@@ -48,13 +48,21 @@ export function Film({
     }
   }, [visible, motion, ready]);
 
+  const live = motion && !broken;
+
   return (
-    <section ref={band} id={anchor} className={`film-band ${className}`} aria-labelledby={labelledBy}>
+    <section
+      ref={band}
+      id={anchor}
+      className={`film-band ${live ? "is-live" : ""} ${className}`}
+      aria-labelledby={labelledBy}
+    >
       <div className="film-media" aria-hidden="true">
-        <img src={poster} alt="" />
-        {motion && !broken ? (
+        <img className="film-fill" src={poster} alt="" />
+        {live ? (
           <video
             ref={video}
+            className="film-stage"
             muted
             loop
             playsInline
