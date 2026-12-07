@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { moments, players } from "@/content/site";
+import { moments, photos, players } from "@/content/site";
 import { Dialog } from "./Dialog";
 import { PlayerView } from "./PlayerView";
 
@@ -35,7 +35,7 @@ export function Team() {
             >
               <div className="portrait has-photo">
                 <img
-                  className={player.photo.endsWith(".png") ? "mug mug-head" : "mug"}
+                  className={player.slug === "griffin-biwer" ? "mug mug-full" : "mug"}
                   src={player.photo}
                   alt={`${player.name}. ${player.photoCredit}.`}
                 />
@@ -52,6 +52,15 @@ export function Team() {
               </p>
             </a>
           ))}
+        </div>
+        <div className="action-strip">
+          {photos
+            .filter((photo) => photo.src.startsWith("/media/action-"))
+            .map((photo) => (
+              <figure key={photo.src}>
+                <img src={photo.src} alt={photo.alt} />
+              </figure>
+            ))}
         </div>
       </div>
       <Dialog open={openPlayer != null} title={openPlayer ? openPlayer.name : "Player"} onClose={() => setSlug(null)}>

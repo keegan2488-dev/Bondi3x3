@@ -275,9 +275,9 @@ export const players: Player[] = [
         source: "australiabasket.com; Spartans Instagram announcement.",
       },
     ],
-    photo: "/media/players/griffin-biwer.png",
+    photo: "/media/players/griffin-biwer-u23.jpg",
     photoCredit:
-      "Photo: FIBA profile. The Wuhan event album has him in the team photograph and in action, not in a standing portrait that matches the other three, so this one stays.",
+      "FIBA 3x3 U23 World Cup 2026, Player and Team photos, image rsbzdl3r8k2qsryjcqsh. Full-length, ball in hand. The album has no front-facing standing solo of jersey 3, so this is the official full-body frame.",
     actionPhoto: "/media/action-griffin-dunk.jpg",
     actionAlt:
       "Griffin Biwer, jersey 3, hangs on the rim after a dunk at the FIBA 3x3 U23 World Cup in Wuhan, with the crowd on its feet.",
@@ -1203,18 +1203,18 @@ export const photos: Photo[] = [
     original: "c_bw_huddle_craig",
   },
   {
-    src: "/media/wuhan-biwer-craig-supporters.jpg",
-    alt: "Griffin Biwer and Devan Craig, names on their singlets, stand in front of Australian supporters at the FIBA 3x3 U23 World Cup in Wuhan. Both are seen from behind.",
-    caption: "Wuhan. Biwer and Craig, names on the singlets, with the Australian supporters behind them.",
+    src: "/media/action-griffin-standing.jpg",
+    alt: "Griffin Biwer, jersey 3, stands full length in the green Australia kit as the ball hangs above him at the U23 World Cup in Wuhan.",
+    caption: "Jersey 3. Biwer, full length.",
     crew: true,
-    original: "043_wh_stands_aus_supporters",
+    original: "fiba-image-szza4ke0jtciaurk6ipb",
   },
   {
-    src: "/media/wuhan-biwer-shot.jpg",
-    alt: "Griffin Biwer, name BIWER on his singlet, shoots in front of Australian supporters at the U23 World Cup in Wuhan. He is seen from behind.",
-    caption: "Wuhan. Biwer at the rim. The supporters in the AUS shirts are part of the same frame.",
+    src: "/media/action-three-men.jpg",
+    alt: "Keegan Phillips 10, Will Mahoney 7 and Devan Craig 1 in green Australia kits at the U23 World Cup in Wuhan.",
+    caption: "10, 7 and 1.",
     crew: true,
-    original: "044_wh_in_the_stands",
+    original: "fiba-image-othayl83nzdzpn7a5glw",
   },
 ];
 

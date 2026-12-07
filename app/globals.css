@@ -731,6 +731,14 @@ body {
   display: block;
 }
 
+.profile-hero-full img {
+  object-fit: contain;
+  object-position: center center;
+  background: #f4f1ec;
+  min-height: 0;
+  height: min(78vh, 920px);
+}
+
 .achievements {
   list-style: none;
   margin: 0.4rem 0 1.6rem;
@@ -823,6 +831,37 @@ body {
   object-fit: contain;
   object-position: center bottom;
   background: #f4f1ec;
+}
+
+.portrait img.mug-full {
+  object-fit: contain;
+  object-position: center center;
+  background: #f4f1ec;
+}
+
+.action-strip {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+.action-strip img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  border-radius: 18px;
+}
+
+@media (min-width: 800px) {
+  .action-strip {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .action-strip img {
+    height: 320px;
+  }
 }
 
 .portrait .action {

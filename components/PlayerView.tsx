@@ -5,7 +5,7 @@ export function PlayerView({ player, compact = false }: { player: Player; compac
 
   return (
     <article className={compact ? "profile profile-compact" : "profile"}>
-      <figure className="profile-hero">
+      <figure className={player.slug === "griffin-biwer" ? "profile-hero profile-hero-full" : "profile-hero"}>
         <img src={portrait} alt={`${player.name}. ${player.photoCredit}.`} />
       </figure>
       <div className="profile-copy">
