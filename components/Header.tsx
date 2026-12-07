@@ -5,11 +5,10 @@ import { Wordmark } from "./Logo";
 
 const links = [
   ["#game", "The game"],
-  ["#opportunity", "Opportunity"],
   ["#team", "The crew"],
-  ["#rankings", "Rankings"],
-  ["#achieved", "Results"],
-  ["#malaysia", "Penang"],
+  ["#achieved", "Bronze"],
+  ["#malaysia", "Malaysia"],
+  ["#partner", "Partner"],
 ];
 
 export function Header() {

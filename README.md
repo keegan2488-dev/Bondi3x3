@@ -123,7 +123,9 @@ A second official upload of the Latvia semi exists at https://www.youtube.com/wa
 
 Not used, on purpose: Asia Cup and senior games, women's games, Day 4 highlight reels whose Australia minutes were not checked, and any non-FIBA re-upload.
 
-Film is embedded, not downloaded or re-hosted. The footer line is "Photos and footage courtesy of FIBA." Headshots are FIBA. The four action stills are Basketball Australia's gallery. The podium, studio, celebration and huddle frames are the team's own photographs.
+Background loops are local files, not YouTube embeds. Each Short is expected at `public/video/{id}.mp4` and `public/video/{id}.webm`, with a poster at `public/video/{id}.jpg`. The posters are in the repo. The mp4 and webm files are not: yt-dlp reached YouTube and was stopped with "Sign in to confirm you're not a bot". Drop the six files in and the page plays them. Until then the poster shows.
+
+Frames that showed the women's side, or a mixed group, have been removed from `public/media` and from the gallery. The historical table further down names files that are no longer in the repo.
 
 ## Photographs
 

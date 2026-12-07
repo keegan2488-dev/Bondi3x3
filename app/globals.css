@@ -65,17 +65,18 @@ body {
 }
 
 .section,
-.hero {
+.hero,
+.film-band {
   scroll-margin-top: 4.75rem;
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: 5.5rem 0;
 }
 
 @media (min-width: 800px) {
   .section {
-    padding: 6.5rem 0;
+    padding: 8rem 0;
   }
 }
 
@@ -333,82 +334,75 @@ body {
   border-bottom: 1px solid rgb(244 241 236 / 0.12);
 }
 
-.hero {
+.film-band {
   position: relative;
-  min-height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
   background: #0a2e4d;
   color: #f4f1ec;
-  display: grid;
-  overflow: hidden;
 }
 
-.hero-stage {
-  position: relative;
-  min-height: 68svh;
-  background: #071e33 center/cover no-repeat;
+.film-band.hero {
+  min-height: 100svh;
 }
 
-.hero-frame {
+.film-band.section-film {
+  padding: 6.5rem 0;
+}
+
+@media (min-width: 800px) {
+  .film-band.section-film {
+    padding: 8.5rem 0;
+  }
+}
+
+.film-media,
+.film-shade {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
 }
 
-.hero-frame iframe,
-.hero-frame .hero-poster {
-  width: min(92%, 420px);
-  height: auto;
-  aspect-ratio: 9 / 16;
-  max-height: 70svh;
+.film-media img,
+.film-media video {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center;
-  border: 0;
-  background: #0a2e4d;
+  object-position: center 40%;
+  display: block;
 }
 
-@media (min-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-    align-items: stretch;
-  }
-
-  .hero-copy {
-    order: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 6rem 6vw 3.5rem;
-  }
-
-  .hero-stage {
-    min-height: 100svh;
-    order: 1;
-  }
-
-  .hero-frame {
-    align-items: center;
-  }
-
-  .hero-frame iframe,
-  .hero-frame .hero-poster {
-    width: min(78%, 460px);
-    max-height: none;
-  }
+.film-shade {
+  background:
+    linear-gradient(180deg, rgb(10 46 77 / 0.35) 0%, rgb(10 46 77 / 0.55) 40%, rgb(10 46 77 / 0.82) 100%);
 }
 
-.hero-copy {
+.film-content {
   position: relative;
-  z-index: 2;
-  padding: 1.5rem 1rem 2.2rem;
-  background: linear-gradient(180deg, rgb(10 46 77 / 0) 0%, #0a2e4d 18%);
+  z-index: 1;
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 6.5rem 0 3.2rem;
+}
+
+.hero .film-content {
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 6.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.partner-grid {
+  display: grid;
+  gap: 2rem;
 }
 
 @media (min-width: 900px) {
-  .hero-copy {
-    background: #0a2e4d;
+  .partner-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
   }
 }
 
@@ -495,9 +489,9 @@ body {
 .tier,
 .player-card,
 .plaque {
-  background: white;
-  border: 1px solid rgb(10 46 77 / 0.08);
-  padding: 1.1rem 1.15rem 1.2rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 
 .rule .figure,
@@ -548,7 +542,85 @@ body {
   width: 100%;
   height: min(78vh, 820px);
   object-fit: cover;
+  object-position: center 40%;
+}
+
+.format-photo img {
+  height: min(72vh, 760px);
+  object-position: center top;
+}
+
+@media (max-width: 700px) {
+  .format-photo img {
+    height: 92vw;
+    object-position: 62% top;
+  }
+}
+
+.stat.on-dark .figure,
+.stat.on-dark h3,
+.stat.on-dark p {
+  color: #f4f1ec;
+}
+
+.proof-list {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.proof-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.profile {
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media (min-width: 900px) {
+  .profile {
+    grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+.profile-hero {
+  margin: 0;
+}
+
+.profile-hero img {
+  width: 100%;
+  min-height: 68vh;
+  max-height: 88vh;
+  object-fit: cover;
   object-position: center 28%;
+  display: block;
+}
+
+.achievements {
+  list-style: none;
+  margin: 0.4rem 0 1.6rem;
+  padding: 0;
+}
+
+.achievements li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgb(10 46 77 / 0.12);
+}
+
+.profile-compact .profile-hero img {
+  max-height: 46vh;
 }
 
 .team-shot {
@@ -601,7 +673,7 @@ body {
   place-items: center;
   align-content: center;
   gap: 0.2rem;
-  margin: -1.1rem -1.15rem 1rem;
+  margin: 0 0 0.8rem;
   position: relative;
   overflow: hidden;
 }
@@ -823,9 +895,9 @@ body {
 }
 
 .clock div {
-  background: rgb(244 241 236 / 0.06);
-  padding: 0.7rem 0.4rem;
-  text-align: center;
+  background: transparent;
+  padding: 0.4rem 0;
+  text-align: left;
 }
 
 .clock strong {

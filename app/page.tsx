@@ -2,7 +2,7 @@ import { players, siteUrl, worldCup } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Achieved, Malaysia, Opportunity, Partner, Rankings, Roadmap, Sources, What } from "@/components/Story";
+import { Achieved, Growth, Malaysia, Partner, Proof, Rankings, Sources, What } from "@/components/Story";
 import { Team } from "@/components/Team";
 
 const structuredData = {
@@ -28,12 +28,12 @@ export default function HomePage() {
       <main>
         <Hero />
         <What />
-        <Opportunity />
+        <Growth />
+        <Proof />
         <Team />
         <Rankings />
         <Achieved />
         <Malaysia />
-        <Roadmap />
         <Partner />
         <Sources />
       </main>
