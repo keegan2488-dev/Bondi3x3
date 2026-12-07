@@ -18,18 +18,21 @@ export function PlayerView({ player, compact = false }: { player: Player; compac
         #{player.number} · {player.heightCm} cm · {player.hometown} · {player.role}
       </p>
       <p style={{ maxWidth: "40rem" }}>{player.summary}</p>
-      <div className="portrait" style={{ maxWidth: compact ? "220px" : "280px", margin: "1rem 0" }}>
-        {player.photo ? (
-          <img src={player.photo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        ) : (
-          <>
-            <strong>{player.initials}</strong>
-            <span>#{player.number}</span>
-          </>
-        )}
+      {player.actionPhoto ? (
+        <figure style={{ margin: "1rem 0" }}>
+          <img src={player.actionPhoto} alt={player.actionAlt ?? ""} style={{ width: "100%", maxHeight: "520px", objectFit: "cover" }} />
+          <figcaption className="mono" style={{ fontSize: "0.75rem" }}>
+            {player.actionNote}
+          </figcaption>
+        </figure>
+      ) : (
+        <p className="gap-note">{player.actionNote}</p>
+      )}
+      <div className="portrait has-photo" style={{ maxWidth: compact ? "180px" : "220px", margin: "1rem 0" }}>
+        <img className="mug" src={player.photo} alt={`${player.name}, FIBA 3x3 profile photo.`} />
       </div>
       <p className="mono" style={{ fontSize: "0.75rem" }}>
-        Photo to come. Jersey {player.number} is the Wuhan number.
+        {player.photoCredit}. Jersey {player.number} is the Wuhan number.
       </p>
       {player.bio.map((paragraph) => (
         <p key={paragraph} style={{ maxWidth: "40rem" }}>

@@ -31,9 +31,11 @@ export function Team() {
                 setSlug(player.slug);
               }}
             >
-              <div className="portrait" aria-hidden="true">
-                <strong>{player.initials}</strong>
-                <span>#{player.number}</span>
+              <div className="portrait has-photo">
+                <img className="mug" src={player.photo} alt={`${player.name}. ${player.photoCredit}.`} />
+                {player.actionPhoto ? (
+                  <img className="action" src={player.actionPhoto} alt="" />
+                ) : null}
               </div>
               <p className="mono" style={{ margin: 0, fontSize: "0.75rem" }}>
                 Aus #{player.rankings.australianMen} · world #{player.rankings.mensWorld}

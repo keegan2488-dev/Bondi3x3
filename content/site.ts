@@ -128,9 +128,13 @@ export type Player = {
   bio: string[];
   worldCup: { label: string; value: string }[];
   timeline: TimelineItem[];
-  /** Null until a headshot can be tied to this player without guessing. */
-  photo: string | null;
-  photoTodo: string;
+  /** Official FIBA profile photo, saved under /public/media/players. */
+  photo: string;
+  photoCredit: string;
+  /** Wuhan still, only when the player is identified with confidence. */
+  actionPhoto: string | null;
+  actionAlt: string | null;
+  actionNote: string;
   withheld: WithheldClaim[];
 };
 
@@ -230,9 +234,13 @@ export const players: Player[] = [
         source: "australiabasket.com; Spartans Instagram announcement.",
       },
     ],
-    photo: null,
-    photoTodo:
-      "TODO: headshot. No supplied frame shows his face with his name. Wuhan frames 043 and 044 show the name BIWER from behind only. Do not crop a face and assign it.",
+    photo: "/media/players/griffin-biwer.png",
+    photoCredit: "Photo: FIBA",
+    actionPhoto: "/media/wuhan-biwer-shot.jpg",
+    actionAlt:
+      "Griffin Biwer shoots in front of Australian supporters at the FIBA 3x3 U23 World Cup in Wuhan. The name BIWER is on his singlet. He is seen from behind.",
+    actionNote:
+      "Wuhan frame 044. Identity is the name on the singlet, matching jersey 3 at this event. His face is not in the frame, so this is not a face match to the FIBA headshot.",
     withheld: [],
   },
   {
@@ -317,9 +325,12 @@ export const players: Player[] = [
         source: "Ipswich Basketball; localipswichnews.com.au, Feb 2026.",
       },
     ],
-    photo: null,
-    photoTodo:
-      "TODO: headshot. No supplied frame shows his face with a name or a number that is documented as his. Do not guess.",
+    photo: "/media/players/will-mahoney.png",
+    photoCredit: "Photo: FIBA",
+    actionPhoto: null,
+    actionAlt: null,
+    actionNote:
+      "TODO: no supplied Wuhan still shows jersey 7 or a face that matches his FIBA headshot. Women's-side frames from the same folder are not used.",
     withheld: [],
   },
   {
@@ -417,9 +428,12 @@ export const players: Player[] = [
           "Personal history sheet, 5 May 2026, corroborated for the 2025 Hawks stint by basketball.com.au. Cockburn years are first-party plus 2026 transfer paperwork.",
       },
     ],
-    photo: null,
-    photoTodo:
-      "TODO: headshot. Jersey 10 at the Singapore podium is not treated as him: Singapore numbers are not documented as the same as Wuhan. Do not guess a face.",
+    photo: "/media/players/keegan-phillips.png",
+    photoCredit: "Photo: FIBA",
+    actionPhoto: null,
+    actionAlt: null,
+    actionNote:
+      "TODO: no supplied Wuhan still shows jersey 10 on a readable singlet or a face that matches his FIBA headshot. The Singapore podium shows a gold number 10, which is a different event and is not used as his Wuhan action shot.",
     withheld: [notPublished.captain, notPublished.redBullSerbia, notPublished.wildcats],
   },
   {
@@ -495,9 +509,13 @@ export const players: Player[] = [
         source: "eurobasket.com; Herald Sun at Ballarat.",
       },
     ],
-    photo: null,
-    photoTodo:
-      "TODO: headshot. Wuhan frame 043 shows the name CRAIG and number 1 from behind. His face is not visible. Do not assign another face.",
+    photo: "/media/players/devan-craig.png",
+    photoCredit: "Photo: FIBA",
+    actionPhoto: "/media/wuhan-biwer-craig-supporters.jpg",
+    actionAlt:
+      "Devan Craig, name CRAIG and number 1 on his singlet, stands with Griffin Biwer in front of Australian supporters at the U23 World Cup in Wuhan. Both are seen from behind.",
+    actionNote:
+      "Wuhan frame 043. Identity is the name CRAIG and number 1, his Wuhan number. His face is not visible, so this is not a face match to the FIBA headshot. Biwer is also in the frame.",
     withheld: [],
   },
 ];
@@ -534,43 +552,29 @@ export type Clip = {
   source: string;
 };
 
+const fibaChannel = "FIBA3x3 - The 3x3 Basketball Channel";
+
 export const clips: Clip[] = [
   {
-    id: "ndSziOjMFSc",
-    title: "Big Man Biwer got MOVES!",
-    url: "https://www.youtube.com/shorts/ndSziOjMFSc",
-    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    id: "7_h8azo3xJg",
+    title: "The Gangurrus are hyped as they advance to the semis",
+    url: "https://www.youtube.com/shorts/7_h8azo3xJg",
+    channel: fibaChannel,
     kind: "short",
     start: null,
     end: null,
     vertical: true,
     hero: true,
-    players: ["griffin-biwer"],
-    timestampNote:
-      "The whole Short is the clip. Watch-page lengthSeconds was 14 on 7 Dec 2026. The title does not say dunk, so the site does not call it one.",
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote: "Whole Short. The official thumbnail shows the men's celebration, including jersey 10.",
     source:
-      "Official FIBA3x3 Short, confirmed by oEmbed author_url https://www.youtube.com/@FIBA3x3. Title names Biwer and carries the Australian flag and #3x3U23.",
-  },
-  {
-    id: "rsZ5DsYbrNc",
-    title: "BIWER CLUTCHES UP FTW! Australia get a huge win over Poland",
-    url: "https://www.youtube.com/shorts/rsZ5DsYbrNc",
-    channel: "FIBA3x3 - The 3x3 Basketball Channel",
-    kind: "short",
-    start: null,
-    end: null,
-    vertical: true,
-    hero: true,
-    players: ["griffin-biwer"],
-    timestampNote: "Whole Short. No separate in-point. A game-finisher, as titled by FIBA.",
-    source:
-      "Official FIBA3x3 Short, oEmbed author FIBA3x3. Title names Biwer, Australia and the win over Poland at #3x3U23. Matches the Wuhan pool win over Poland. Not the France free throw, which is a different game.",
+      "Official FIBA3x3 Short. oEmbed author https://www.youtube.com/@FIBA3x3. Title does not name one player. Thumbnail shows the Australian men celebrating; jersey 10 is Keegan Phillips' Wuhan number, and the curly hair matches his FIBA headshot. Only the men's team reached the semi-finals.",
   },
   {
     id: "uIjRsOMMUAA",
     title: "MAHONEY WINS IT IN OT! Australia, U23 World Cup bronze",
     url: "https://www.youtube.com/shorts/uIjRsOMMUAA",
-    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    channel: fibaChannel,
     kind: "short",
     start: null,
     end: null,
@@ -578,54 +582,99 @@ export const clips: Clip[] = [
     hero: true,
     players: ["will-mahoney"],
     timestampNote: "Whole Short. The bronze game was Australia 22–20 Serbia in overtime, 19 Sep 2026.",
-    source:
-      "Official FIBA3x3 Short, oEmbed author FIBA3x3. Only the men's team won U23 World Cup bronze.",
+    source: "Official FIBA3x3 Short. oEmbed title names Mahoney and the bronze. Author https://www.youtube.com/@FIBA3x3.",
   },
   {
     id: "NZThPqa0Yyw",
     title: "Australia come clutch to secure bronze at the U23 World Cup",
     url: "https://www.youtube.com/shorts/NZThPqa0Yyw",
-    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    channel: fibaChannel,
     kind: "short",
     start: null,
     end: null,
     vertical: true,
     hero: true,
     players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
-    timestampNote: "Whole Short.",
+    timestampNote: "Whole Short. Group celebration, not one player's play.",
     source:
-      "Official FIBA3x3 Short, oEmbed author FIBA3x3. The men's team won bronze; the women's team finished 5th, so this bronze film is the men.",
+      "Official FIBA3x3 Short. oEmbed author https://www.youtube.com/@FIBA3x3. Only the men won bronze. Thumbnail is the four in a huddle; curly hair on the right matches Keegan Phillips' FIBA headshot. Not assigned to one player.",
   },
   {
-    id: "7_h8azo3xJg",
-    title: "The Gangurrus are hyped as they advance to the semis",
-    url: "https://www.youtube.com/shorts/7_h8azo3xJg",
-    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    id: "ah43XSb7Na0",
+    title: "The spin into the jam is COLD",
+    url: "https://www.youtube.com/shorts/ah43XSb7Na0",
+    channel: fibaChannel,
     kind: "short",
     start: null,
     end: null,
     vertical: true,
     hero: true,
-    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
-    timestampNote: "Whole Short.",
+    players: ["griffin-biwer"],
+    timestampNote: "Whole Short. The title calls it a jam. Jersey on the official thumbnail reads AUS 3.",
     source:
-      "Official FIBA3x3 Short, oEmbed author FIBA3x3, hashtag #3x3U23. At that World Cup only the men's team reached the semi-finals (the women finished 5th). No Phillips or Craig Short titled in their names was found.",
+      "Official FIBA3x3 Short. oEmbed title does not name a player. Official thumbnail shows an Australian player in jersey 3 dunking, with a buzz cut that matches Griffin Biwer's FIBA profile photo. Jersey 3 at this World Cup is Biwer's.",
+  },
+  {
+    id: "Ucup_EP5ZBM",
+    title: "LOST HIM",
+    url: "https://www.youtube.com/shorts/Ucup_EP5ZBM",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["griffin-biwer"],
+    timestampNote: "Whole Short. Official thumbnail shows the name BIWER and number 3, Wuhan in the background.",
+    source:
+      "Official FIBA3x3 Short. oEmbed title does not name a player. Official thumbnail prints BIWER and 3 on the singlet at the Wuhan venue. That is Griffin Biwer.",
+  },
+  {
+    id: "rsZ5DsYbrNc",
+    title: "BIWER CLUTCHES UP FTW! Australia get a huge win over Poland",
+    url: "https://www.youtube.com/shorts/rsZ5DsYbrNc",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["griffin-biwer"],
+    timestampNote: "Whole Short. A game-finisher, as titled by FIBA, against Poland.",
+    source:
+      "Official FIBA3x3 Short. oEmbed title names Biwer, Australia and the win over Poland. Author https://www.youtube.com/@FIBA3x3. This is the pool win, not the France free throw.",
+  },
+  {
+    id: "ndSziOjMFSc",
+    title: "Big Man Biwer got MOVES!",
+    url: "https://www.youtube.com/shorts/ndSziOjMFSc",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: false,
+    players: ["griffin-biwer"],
+    timestampNote:
+      "Whole Short, about 14 seconds. Kept in the player film row. Not in the hero loop, which is the six Shorts the owner sent.",
+    source:
+      "Official FIBA3x3 Short. oEmbed title names Biwer. The title does not say dunk, so the site does not call it one.",
   },
   {
     id: "Bq052snRL6U",
     title: "Top 10 Plays — William Mahoney, Play #7",
     url: "https://www.youtube.com/watch?v=Bq052snRL6U",
-    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    channel: fibaChannel,
     kind: "highlight-segment",
     start: 83,
     end: 114,
     vertical: false,
-    hero: true,
+    hero: false,
     players: ["will-mahoney"],
     timestampNote:
-      "Official description chapters, read from the watch page on 7 Dec 2026: 01:23 Play #7 William Mahoney (Australia), then 01:54 Play #6 Ange-Landry Djedje (France). start=83, end=114. The rest of this package is other teams and is not played on the site.",
+      "Official description chapters: 01:23 Play #7 William Mahoney (Australia), then 01:54 Play #6 Ange-Landry Djedje (France). start=83, end=114. Not in the hero. The rest of the package is other teams and is not played.",
     source:
-      "https://www.youtube.com/watch?v=Bq052snRL6U — FIBA3x3, Top 10 Plays, FIBA 3x3 U23 World Cup 2026, published 23 Sep 2026. Chapter list is in the video description.",
+      "https://www.youtube.com/watch?v=Bq052snRL6U — FIBA3x3 Top 10 Plays, U23 World Cup 2026. Chapter list is in the video description, read 7 Dec 2026.",
   },
 ];
 
@@ -1154,8 +1203,9 @@ export const dataNeeded: string[] = [
   "Confirmed SuperLeague start. Interest is lodged; flights were not to be booked until confirmed.",
   "U23 World Cup and Youth Nations League attendance, broadcast hours and views.",
   "Australia men's FIBA 3x3 federation ranking, with the official updated date.",
-  "Headshots of all four. Supplied frames do not show a face that can be tied to a name.",
-  "Official FIBA3x3 Shorts named for Keegan Phillips and Devan Craig. None were found.",
+  "Wuhan action still of Keegan Phillips. No supplied frame shows jersey 10 or a face matching his FIBA headshot.",
+  "Wuhan action still of Will Mahoney. No supplied frame shows jersey 7 or a face matching his FIBA headshot.",
+  "A Short titled for Keegan Phillips or Devan Craig alone. Their film in the hero is the two group celebrations.",
   "In-points for Australian scoring and dunks inside the full games (bronze, semi, quarter-final, pool). Left as TODO.",
   "Whether FIBA will accept the team name Bondi for this group. They have competed as Perth.",
   "Specific Challenger and World Tour targets after Penang.",

@@ -73,32 +73,40 @@ The background is an official FIBA3x3 embed from `youtube-nocookie.com`. It is m
 
 Shorts are vertical. On a phone they play in a 9:16 frame. On a desktop they sit in a portrait panel beside the headline, scaled slightly so the YouTube chrome crops off, rather than stretching across a landscape frame.
 
-Only these play behind the headline:
+The hero loop is the six Shorts the owner sent. Each one was checked with oEmbed. The author is FIBA3x3 (`https://www.youtube.com/@FIBA3x3`) and the frame is vertical (113×200).
 
-| Clip | Id | Why it is in the hero |
+| Id | Title | Player |
 | --- | --- | --- |
-| Big Man Biwer got MOVES! | `ndSziOjMFSc` | FIBA3x3 Short, 14 seconds. Title names Biwer, #3x3U23. The title does not say dunk, so the site does not either. |
-| BIWER CLUTCHES UP FTW, win over Poland | `rsZ5DsYbrNc` | FIBA3x3 Short. Names Biwer and Australia. |
-| MAHONEY WINS IT IN OT, bronze | `uIjRsOMMUAA` | FIBA3x3 Short. Only the men won bronze. |
-| Australia come clutch to secure bronze | `NZThPqa0Yyw` | FIBA3x3 Short. Same reason. |
-| Gangurrus advance to the semis | `7_h8azo3xJg` | FIBA3x3 Short, #3x3U23. Only the men's team reached the semi-finals. |
-| Top 10 Plays, Mahoney only | `Bq052snRL6U` | `start=83` `end=114` (01:23–01:54). Official description chapters: Play #7 William Mahoney, then Play #6 a France player. The rest of that package is other teams and is not played. |
+| `7_h8azo3xJg` | The Gangurrus are hyped as they advance to the semis | The four. Thumbnail shows the men's celebration and jersey 10 (Keegan). |
+| `uIjRsOMMUAA` | MAHONEY WINS IT IN OT | Will Mahoney. Named in the title. |
+| `NZThPqa0Yyw` | Australia come clutch to secure bronze | The four. Group huddle. Curly hair matches Keegan's FIBA headshot. |
+| `ah43XSb7Na0` | The spin into the jam is COLD | Griffin Biwer. Thumbnail is jersey 3 dunking, buzz cut matches his FIBA headshot. |
+| `Ucup_EP5ZBM` | LOST HIM | Griffin Biwer. Thumbnail prints BIWER and 3, at Wuhan. |
+| `rsZ5DsYbrNc` | BIWER CLUTCHES UP FTW, win over Poland | Griffin Biwer. Named in the title. |
 
-Channel check: oEmbed `author_url` is `https://www.youtube.com/@FIBA3x3` for each Short. A "BIWER COMES UP CLUTCH" Short (`xiXUcNP6zzg`) is a re-upload by another channel and is not used.
+Also on the player pages, not in the hero:
 
-Full games are Australia's matches. They are linked and can be played from the results section. They are **not** the hero, because a start time for an Australian dunk or score inside them was not verified. YouTube blocked caption downloads from this environment, and the descriptions have no chapters. Those in-points are `TODO` in `content/site.ts`. Do not invent one.
+- `ndSziOjMFSc` — Big Man Biwer got MOVES. Title names Biwer. It does not say dunk.
+- `Bq052snRL6U` — Top 10 Plays, Mahoney only, `start=83` `end=114` (01:23–01:54). The next chapter is another team.
 
-No official Short titled for Keegan Phillips or Devan Craig turned up. Searches covered FIBA3x3 Shorts for Biwer, Mahoney, Phillips, Craig, and the U23 World Cup.
+A "BIWER COMES UP CLUTCH" Short (`xiXUcNP6zzg`) is a re-upload by another channel and is not used. No Short is titled for Keegan Phillips or Devan Craig alone.
+
+Full games are Australia's matches. They are linked and can be played from the results section. They are not the hero, because a start time for an Australian dunk or score inside them was not verified. Those in-points are `TODO` in `content/site.ts`.
 
 ### Every clip URL
 
-Hero and results embeds:
+Hero loop:
 
-- https://www.youtube.com/shorts/ndSziOjMFSc
-- https://www.youtube.com/shorts/rsZ5DsYbrNc
+- https://www.youtube.com/shorts/7_h8azo3xJg
 - https://www.youtube.com/shorts/uIjRsOMMUAA
 - https://www.youtube.com/shorts/NZThPqa0Yyw
-- https://www.youtube.com/shorts/7_h8azo3xJg
+- https://www.youtube.com/shorts/ah43XSb7Na0
+- https://www.youtube.com/shorts/Ucup_EP5ZBM
+- https://www.youtube.com/shorts/rsZ5DsYbrNc
+
+Also embedded, not in the hero:
+
+- https://www.youtube.com/shorts/ndSziOjMFSc
 - https://www.youtube.com/watch?v=Bq052snRL6U&t=83 (Mahoney chapter only; ends at 114 seconds)
 
 Full Australia men's games at the U23 World Cup, official FIBA3x3 uploads. Highlight in-points are TODO:
@@ -121,7 +129,16 @@ Film is embedded, not downloaded or re-hosted. The footer line is "Photos and fo
 
 Resized into `public/media/` by `scripts/optimize-media.py`. Originals were the owner's Singapore (`sg_`) and Wuhan (`wh_`) files.
 
-Headshots are initials and the Wuhan jersey number. No supplied frame shows a face that can be tied to a name without guessing. `043` and `044` show **BIWER** and **CRAIG** from behind. That is identification by the text on the singlet, not a portrait crop.
+Headshots are each player's official FIBA profile photo (`profile.original.png` from the play.fiba3x3.com player API), saved in `public/media/players/`. Credit on the page is "Photo: FIBA".
+
+| File | Player | FIBA source |
+| --- | --- | --- |
+| `players/griffin-biwer.png` | Griffin Biwer | `.../ad9afc0a-3e83-4798-98ab-913c0a5eeb33/profile.original.png` |
+| `players/will-mahoney.png` | Will Mahoney | `.../8a8c6b7d-8f16-4549-ba0a-ec20351f1041/profile.original.png` |
+| `players/keegan-phillips.png` | Keegan Phillips | `.../b5843a08-9cd4-4cde-bd72-82c88d1c1f41/profile.original.png` |
+| `players/devan-craig.png` | Devan Craig | `.../d3f0b036-9604-4dfa-828e-46bceaa93053/profile.original.png` |
+
+Action stills are used only where the Wuhan frame identifies the player. Griffin's card hover and profile use `wuhan-biwer-shot.jpg` (name BIWER on the singlet, from behind). Devan's use `wuhan-biwer-craig-supporters.jpg` (name CRAIG and number 1, from behind). Keegan (jersey 10) and Will (jersey 7) have no matching Wuhan still. Their action slot is a TODO. Faces in the women's-side frames were not assigned to them.
 
 | File | Original | What it is |
 | --- | --- | --- |
@@ -184,8 +201,8 @@ Brand colours, type and the wordmark follow the approved Brand Guide v1 supplied
 - Confirmed SuperLeague start. Interest is lodged. Flights were not to be booked until a place was confirmed.
 - U23 World Cup and Youth Nations League attendance, broadcast hours and views.
 - Australia men's FIBA 3x3 federation ranking, with its updated date.
-- Headshots of all four.
-- Official Shorts named for Phillips and Craig.
+- Wuhan action still of Keegan Phillips (jersey 10) and of Will Mahoney (jersey 7).
+- A Short titled for Keegan Phillips or Devan Craig alone.
 - Timestamps for Australian scores and dunks inside the full games.
 - Whether FIBA will accept the name Bondi. This group has competed as Perth.
 - The specific Challenger and World Tour targets after Penang.
