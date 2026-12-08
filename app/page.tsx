@@ -5,7 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Circuit } from "@/components/Circuit";
 import { Road } from "@/components/Road";
 import { Season } from "@/components/Season";
-import { Growth, Jersey, Malaysia, Partner } from "@/components/Story";
+import { Growth, Jersey, Partner } from "@/components/Story";
 import { Team } from "@/components/Team";
 import { Plan } from "@/components/Plan";
 
@@ -37,7 +37,6 @@ export default function HomePage() {
         <Circuit />
         <Season />
         <Road />
-        <Malaysia />
         <Plan />
         <Partner />
       </main>

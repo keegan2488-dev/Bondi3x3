@@ -9,7 +9,6 @@ const links = [
   ["#circuit", "Circuit"],
   ["#calendar", "Calendar"],
   ["#road", "Swell"],
-  ["#malaysia", "Malaysia"],
   ["#plan", "The plan"],
 ];
 

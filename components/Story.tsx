@@ -1,8 +1,7 @@
-import { growthStats, penang } from "@/content/site";
+import { growthStats } from "@/content/site";
 import { jersey, opportunity, viewership } from "@/content/pro";
 import { Kit } from "./Kit";
 import { Count } from "./Count";
-import { Countdown } from "./Countdown";
 import { Film } from "./Film";
 import { Badge } from "./Logo";
 import { PartnerForm } from "./PartnerForm";
@@ -80,34 +79,6 @@ export function Jersey() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function Malaysia() {
-  return (
-    <Film id="Ucup_EP5ZBM" poster="/video/Ucup_EP5ZBM.jpg" labelledBy="malaysia-title" anchor="malaysia">
-      <p className="eyebrow">Malaysia</p>
-      <h2 className="display" id="malaysia-title">
-        A door onto the circuit.
-      </h2>
-      <p className="lede">
-        {penang.name}. {penang.datesLabel}. Twelve teams. Up to 11 Challenger or World Tour places.
-      </p>
-      <Countdown iso={penang.countdownIso} />
-      <div className="stat-grid">
-        {penang.facts.map((fact) => (
-          <article key={fact.label} className="glass money-chip">
-            <p className="mono">{fact.label}</p>
-            <p className="chip-value">{fact.value}</p>
-          </article>
-        ))}
-      </div>
-      <p className="hero-actions">
-        <a className="btn btn-ocean" href="#partner">
-          Ride with us
-        </a>
-      </p>
-    </Film>
   );
 }
 
