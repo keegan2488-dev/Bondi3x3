@@ -7,7 +7,7 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div>
           <Wordmark tone="dark" />
-          <p>Play Bondi.</p>
+          <p>Play Perth.</p>
         </div>
         <div>
           <p>
@@ -19,7 +19,7 @@ export function Footer() {
         </div>
         <div>
           <p>Photos and footage courtesy of FIBA.</p>
-          <p className="mono">© {new Date().getFullYear()} BONDI 3x3</p>
+          <p className="mono">© {new Date().getFullYear()} {brand.name}</p>
         </div>
       </div>
     </footer>

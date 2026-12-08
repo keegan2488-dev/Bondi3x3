@@ -1,4 +1,4 @@
-import { players, siteUrl, worldCup } from "@/content/site";
+import { brand, players, siteUrl, worldCup } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -11,7 +11,7 @@ import { Team } from "@/components/Team";
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SportsTeam",
-  name: "BONDI 3x3",
+  name: brand.name,
   sport: "3x3 basketball",
   url: siteUrl,
   description: "Australia's four highest-ranked men. One coast-to-court mission.",

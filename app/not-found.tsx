@@ -11,7 +11,7 @@ export default function NotFound() {
           <h1 className="display">That page is off the court.</h1>
           <p>
             <a className="btn btn-navy" href="/">
-              Back to BONDI 3x3
+              Back to PERTH 3x3
             </a>
           </p>
         </div>

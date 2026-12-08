@@ -11,7 +11,7 @@ export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
         <path d="M10 51.5c6 2.4 9 2.4 12 0s6-2.4 10 0 6 2.4 12 0 6-2.4 10 0" fill="none" stroke="#7EC4D9" strokeWidth="1.2" strokeLinecap="round" />
       </svg>
       <span className="wordmark-type">
-        <span>BONDI</span>
+        <span>PERTH</span>
         <span className="wordmark-3x3">3x3</span>
       </span>
     </span>
@@ -20,9 +20,9 @@ export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
 export function Monogram() {
   return (
-    <span className="monogram" title="BNDI">
-      <span className="sr-only">BNDI monogram</span>
-      <span aria-hidden="true">BNDI</span>
+    <span className="monogram" title="PRTH">
+      <span className="sr-only">PRTH monogram</span>
+      <span aria-hidden="true">PRTH</span>
     </span>
   );
 }

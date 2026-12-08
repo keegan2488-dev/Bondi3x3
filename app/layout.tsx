@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
-import { siteUrl } from "@/content/site";
+import { brand, siteUrl } from "@/content/site";
 import "./globals.css";
 
 const barlow = Barlow_Condensed({
@@ -37,15 +37,16 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BONDI 3x3 — Australia's four highest-ranked men",
-    template: "%s — BONDI 3x3",
+    default: `${brand.name} — Australia's four highest-ranked men`,
+    template: `%s — ${brand.name}`,
   },
   description,
+  alternates: { canonical: siteUrl },
   openGraph: {
-    title: "BONDI 3x3 — Australia's four highest-ranked men",
+    title: `${brand.name} — Australia's four highest-ranked men`,
     description,
     url: siteUrl,
-    siteName: "BONDI 3x3",
+    siteName: brand.name,
     locale: "en_AU",
     type: "website",
     images: [
@@ -53,13 +54,13 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "BONDI 3x3. Australia's four highest-ranked men. One coast-to-court mission.",
+        alt: "PERTH 3x3. Australia's four highest-ranked men. One coast-to-court mission.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BONDI 3x3",
+    title: brand.name,
     description,
     images: ["/og.jpg"],
   },

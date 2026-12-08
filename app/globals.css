@@ -764,11 +764,11 @@ body {
 .team-shot img {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 8.2;
   height: auto;
-  max-height: none;
-  object-fit: contain;
-  object-position: center center;
-  background: #0a2e4d;
+  object-fit: cover;
+  object-position: center 18%;
+  background: #071018;
 }
 
 .team-shot figcaption {

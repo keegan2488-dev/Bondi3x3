@@ -58,7 +58,7 @@ export const jersey = {
   reach:
     "With the right support we grow the socials and the profile. The reach we are chasing runs through Basketball Australia, FIBA and the Olympic channels tagging and reposting the crew.",
   caveat:
-    "A circuit benchmark, not a Bondi return. Measured on YouTube, then scaled across digital. Television is not in the number. Signage income stays with the team. Athletic apparel, footwear, energy drinks, hard alcohol, online casino and basketballs stay with FIBA.",
+    "A circuit benchmark, not a Perth return. Measured on YouTube, then scaled across digital. Television is not in the number. Signage income stays with the team. Athletic apparel, footwear, energy drinks, hard alcohol, online casino and basketballs stay with FIBA.",
 };
 
 /** FIBA, 12 Mar 2026, and the Paris 2024 note. */

@@ -1,6 +1,6 @@
-# BONDI 3x3
+# PERTH 3x3
 
-Sponsor site for BONDI 3x3: Australia's four highest-ranked men, and the run from this coast to the FIBA circuit. One scrolling page, plus a profile for each player. Nothing on the site is for sale. There is no shop.
+Sponsor site for PERTH 3x3: Australia's four highest-ranked men, based in Perth, and the run onto the FIBA circuit. One scrolling page, plus a profile for each player. Nothing on the site is for sale. There is no shop.
 
 Editable copy, stats, rankings, tiers, Penang details and the clip list all live in [`content/site.ts`](content/site.ts).
 
@@ -8,7 +8,7 @@ Editable copy, stats, rankings, tiers, Penang details and the clip list all live
 
 - Next.js (App Router) and Tailwind
 - Static export (`output: "export"`). `npm run build` writes the site to `out/`
-- Deployed on Vercel. The intended domain is `bondi3x3.com.au`
+- Deployed on Vercel. The domain is `perth3x3.com.au`
 
 ```bash
 npm install
@@ -25,20 +25,19 @@ npm run build    # checks copy, then exports to out/
 3. Framework preset: **Next.js**. Leave the build command as `npm run build`. Vercel detects the static export in `out/`.
 4. Environment variables, set before the first production build:
    - `NEXT_PUBLIC_FORMSPREE_ENDPOINT` = your Formspree URL (see below)
-   - `NEXT_PUBLIC_SITE_URL` = `https://bondi3x3.com.au`
+   - `NEXT_PUBLIC_SITE_URL` = `https://perth3x3.com.au`
 5. Deploy. Vercel gives you a `*.vercel.app` address. Confirm the homepage, a player profile, and the form before pointing the domain.
 
 `NEXT_PUBLIC_*` values are baked in at build time. Change one, then redeploy.
 
-## Point bondi3x3.com.au at Vercel
+## Point perth3x3.com.au at Vercel
 
-1. In the Vercel project, **Settings → Domains → Add** `bondi3x3.com.au` and `www.bondi3x3.com.au`.
-2. Vercel shows the DNS records. At the registrar for `.com.au`:
-   - Apex `bondi3x3.com.au`: `A` record to `76.76.21.21` (Vercel's current apex address; the dashboard is the one to follow if it differs).
-   - `www`: `CNAME` to `cname.vercel-dns.com`.
-3. Add the domain in Vercel first so the certificate can issue. DNS can take a while to propagate.
-4. In Vercel, redirect `www` to the apex (or the other way). One host should be canonical. The site metadata uses `https://bondi3x3.com.au`.
-5. Open `https://bondi3x3.com.au` and check the padlock, the homepage, and a player URL such as `/players/keegan-phillips/`.
+`perth3x3.com.au` is already connected to this Vercel project. The site metadata uses `https://perth3x3.com.au`.
+
+1. In the Vercel project, **Settings → Domains**, keep `perth3x3.com.au` and `www.perth3x3.com.au`.
+2. At the registrar, the apex is an `A` record to Vercel's address and `www` is a `CNAME` to `cname.vercel-dns.com`. The dashboard is the source if those values differ.
+3. Redirect `www` to the apex so one host is canonical.
+4. Open `https://perth3x3.com.au` and check the padlock, the homepage, and a player URL such as `/players/keegan-phillips/`.
 
 `.com.au` registration and the DNS login sit with the domain owner. This repo cannot change them.
 
@@ -52,9 +51,9 @@ The form posts Name, Company, Email, Phone, Interest (the tier) and Message. It 
 4. In Formspree, set the notification address to the inbox that should receive partner enquiries.
 5. Submit a test from the site. Until the endpoint still contains `YOUR_FORM_ID`, the button does not pretend to send. It tells the visitor to use email.
 
-The enquiry address on the page is `hello@bondi3x3.com.au`. That inbox is **not confirmed**. Create it, or change `brand.enquiryEmail` in `content/site.ts`, before launch.
+The enquiry address on the page is `hello@perth3x3.com.au`. That inbox is **not confirmed**. Create it, or change `brand.enquiryEmail` in `content/site.ts`, before launch.
 
-The deck button is a placeholder. Drop the PDF in `public/` (for example `public/bondi-3x3-deck.pdf`) and set `brand.deckUrl` to that path.
+The deck button is a placeholder. Drop the PDF in `public/` (for example `public/perth-3x3-deck.pdf`) and set `brand.deckUrl` to that path.
 
 ## Rankings, players, Penang, tiers
 
@@ -201,7 +200,7 @@ Research pack used while writing the page, plus the official pages re-checked fo
 - Play FIBA event stats for Wuhan, updated 5 Dec 2026.
 - Basketball Australia squad note, 15 Sep 2026. The four and coach Shane McDonald. No captain named.
 - Youth Nations League: stop finishes 1, 1, 1, 1, 3, 1. Conference winners who qualified for the World Cup. Not written as a gold medal. https://www.wnbl.com.au/news/wnbl-pair-help-aussies-qualify-for-world-cup
-- FIBA 2025 audience and broadcast note, 12 Mar 2026, and the Paris 2024 note. Circuit figures, not Bondi's.
+- FIBA 2025 audience and broadcast note, 12 Mar 2026, and the Paris 2024 note. Circuit figures, not Perth's.
 - Annex 2 prize money, 12 Mar 2026, and the N3XT 2025 uniform valuation (a World Tour benchmark, with the YouTube-only and 10× caveats on the page).
 - Penang dates: World Hoops email forwarded 19 Nov 2026, moving the event to 17–28 February 2027. The PDFs still say 11–21 January 2027. Prize pool CHF 100,000, entry USD 20,000, up to 11 Challenger or World Tour places, 12 teams.
 - Player detail, heights and histories: the December 2026 player-profile research, which cites each FIBA profile. Keegan's height is FIBA's 203 cm.
@@ -211,7 +210,7 @@ Brand colours, type and the wordmark follow the approved Brand Guide v1 supplied
 
 ## [DATA NEEDED]
 
-- Confirm `hello@bondi3x3.com.au`, or replace it.
+- Confirm `hello@perth3x3.com.au`, or replace it.
 - Formspree endpoint.
 - Sponsorship deck PDF.
 - Team Instagram, TikTok and LinkedIn handles.
@@ -224,7 +223,7 @@ Brand colours, type and the wordmark follow the approved Brand Guide v1 supplied
 - Australia men's FIBA 3x3 federation ranking, with its updated date.
 - A Short titled for Keegan Phillips or Devan Craig alone.
 - Timestamps for Australian scores and dunks inside the full games.
-- Whether FIBA will accept the name Bondi. This group has competed as Perth.
+- Whether FIBA will accept the name Perth for a validated pro team. This group has already competed as Perth.
 - The specific Challenger and World Tour targets after Penang.
 - Training base or home court.
 - Will Mahoney and Keegan Phillips personal handles, if they should be published. Devan Craig's and Griffin Biwer's Instagram accounts are on their profiles; the footer socials are the team channels and are still empty.
