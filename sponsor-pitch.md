@@ -4,7 +4,7 @@
 Meet Australia's newest pro 3x3 team.
 
 ## Subline
-Globally tested. Now looking to grow and expand. Grow with us.
+Globally tested, ready to build.
 
 ## Who we are
 Perth 3x3 is a new professional team on the FIBA 3x3 Pro Circuit. We're built around four of Australia's best young 3x3 players: Griffin Biwer, Will Mahoney, Keegan Phillips and Devan Craig. We've already been tested against the best in the world. Now we're based in Perth, training together for the first time, and building a team to compete globally.
