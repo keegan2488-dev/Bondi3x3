@@ -43,22 +43,27 @@ export const opportunity = [
  */
 export const jersey = {
   line: "On the Pro Circuit the logo lives on the uniform, in front of the broadcast.",
+  /** Euro figures from the study, converted at the approximate rate below. */
+  rate: "€1 = A$1.75",
   figures: [
-    { figure: "€5,200", label: "Front jersey, one World Tour game, YouTube" },
-    { figure: "€480–630k", label: "Top-10 front jersey, a season, all digital" },
-    { figure: "€30–40k", label: "That front jersey, per event" },
+    { figure: "A$9,100", label: "Front jersey, one World Tour game, on FIBA's YouTube alone", eur: "€5,200" },
+    { figure: "A$53–70k", label: "Front jersey, one event, all digital, for a top-10 team", eur: "€30–40k" },
+    { figure: "A$840k–1.1m", label: "Front jersey, a full season, all digital, for a top-10 team", eur: "€480–630k" },
   ],
-  places: [
-    "Jersey front, upper right. One colour, the same on every player",
-    "Shorts, right leg. One colour",
-    "Arm sleeves. The same on both arms and every player",
-    "Jersey back. To be confirmed with FIBA",
-  ],
-  reach:
-    "With the right support we grow the socials and the profile. The reach we are chasing runs through Basketball Australia and FIBA tagging and reposting the crew.",
-  caveat:
-    "A circuit benchmark, not a Perth Swell return. Measured on YouTube, then scaled across digital. Television is not in the number. Signage income stays with the team. Athletic apparel, footwear, energy drinks, hard alcohol, online casino and basketballs stay with FIBA.",
+  source:
+    "Source: FIBA 3x3 World Tour Uniform Sponsorship Valuation, 2025 season, an independent study by N3XT. Camaleonic Analytics' AI measured logo exposure across 105 games on FIBA 3x3's YouTube broadcasts. Two Circles independently found YouTube is about 10% of FIBA 3x3's digital views, so all-digital figures are ten times YouTube. Television is not included. Euro converted at €1 = A$1.75. These are benchmarks for established teams, not a Perth Swell forecast. Signage income stays with the team.",
 };
+
+/** Kit positions. Brand guide v2, section 9, and Handbook art. 13. */
+export const kit = [
+  { where: "Jersey front, upper right.", note: "One colour, the same on every player.", confirmed: true },
+  { where: "Shorts, right leg.", note: "One colour, all season.", confirmed: true },
+  { where: "Arm sleeves.", note: "The same on both arms and every player. Can change event to event.", confirmed: true },
+  { where: "Jersey back.", note: "To be confirmed with FIBA.", confirmed: false },
+];
+
+export const restricted =
+  "FIBA keeps these categories off team kit: athletic apparel, footwear, timekeeping, energy drinks, hard alcohol, online casino, sports equipment and basketballs.";
 
 /** FIBA, 12 Mar 2026, and the Paris 2024 note. */
 export const viewership = [
@@ -175,3 +180,43 @@ export const proEventCount = proEvents.length;
 export const proCountryCount = new Set(proEvents.map((event) => event.country)).size;
 
 export const calendarMonths = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/**
+ * 2027 plan: attack the Asian Challengers. Countries and events follow the 2027 route in the
+ * team plan, built on the 2026 calendar. FIBA has not published 2027 dates yet.
+ */
+export const plan = {
+  headline: "Attack the Asian Challengers.",
+  lede: "Asia hosted 16 of the 28 men's Challengers in 2026, and they lead to the World Tour. In 2027 we take them on, country by country, from our base in Perth.",
+  note: "Built on the 2026 calendar. FIBA publishes the 2027 dates later, and every start is subject to entry.",
+  stats: [
+    { figure: "~10", label: "Challengers planned" },
+    { figure: "8", label: "Countries in Asia" },
+    { figure: "1", label: "Home base, Perth" },
+  ],
+  countries: [
+    { country: "China", events: "Hengqin, Xi'an and Beijing Challengers. Shanghai Quests" },
+    { country: "Japan", events: "Shibuya, Uenohara and Aichi Challengers" },
+    { country: "Mongolia", events: "Sukhbaatar and Sansar Challengers" },
+    { country: "Singapore", events: "Lion City and Singapore Challengers" },
+    { country: "Philippines", events: "Manila Challenger" },
+    { country: "South Korea", events: "Hongcheon Challenger" },
+    { country: "Chinese Taipei", events: "Kaohsiung Challenger" },
+    { country: "Malaysia", events: "Penang SuperLeague, to be confirmed" },
+  ],
+  cities: [
+    { name: "Perth", lon: 115.86, lat: -31.95, home: true },
+    { name: "Penang", lon: 100.33, lat: 5.41 },
+    { name: "Singapore", lon: 103.82, lat: 1.35 },
+    { name: "Manila", lon: 120.98, lat: 14.6 },
+    { name: "Kaohsiung", lon: 120.31, lat: 22.63 },
+    { name: "Hengqin", lon: 113.53, lat: 22.13 },
+    { name: "Shanghai", lon: 121.47, lat: 31.23 },
+    { name: "Xi'an", lon: 108.94, lat: 34.34 },
+    { name: "Beijing", lon: 116.4, lat: 39.9 },
+    { name: "Ulaanbaatar", lon: 106.92, lat: 47.89 },
+    { name: "Hongcheon", lon: 127.89, lat: 37.7 },
+    { name: "Tokyo", lon: 139.69, lat: 35.68 },
+    { name: "Aichi", lon: 136.91, lat: 35.18 },
+  ],
+};

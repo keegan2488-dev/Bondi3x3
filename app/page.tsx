@@ -5,8 +5,9 @@ import { Hero } from "@/components/Hero";
 import { Circuit } from "@/components/Circuit";
 import { Road } from "@/components/Road";
 import { Season } from "@/components/Season";
-import { Growth, Jersey, Malaysia, Partner, What } from "@/components/Story";
+import { Growth, Jersey, Malaysia, Partner } from "@/components/Story";
 import { Team } from "@/components/Team";
+import { Plan } from "@/components/Plan";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -31,13 +32,13 @@ export default function HomePage() {
       <main>
         <Hero />
         <Team />
-        <What />
         <Growth />
         <Jersey />
         <Circuit />
         <Season />
         <Road />
         <Malaysia />
+        <Plan />
         <Partner />
       </main>
       <Footer />

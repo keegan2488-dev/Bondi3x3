@@ -1,5 +1,6 @@
-import { growthStats, penang, rules } from "@/content/site";
-import { jersey, opportunity, viewership } from "@/content/pro";
+import { growthStats, penang } from "@/content/site";
+import { jersey, opportunity, restricted, viewership } from "@/content/pro";
+import { Kit, Reach } from "./Kit";
 import { Count } from "./Count";
 import { Countdown } from "./Countdown";
 import { Film } from "./Film";
@@ -10,27 +11,6 @@ import { Photo, wideWidths } from "./Photo";
 const growthShown = growthStats.filter((stat) =>
   ["Aged 13–34", "Video views, 2025", "Broadcast territories", "Views at Paris 2024"].includes(stat.label),
 );
-
-export function What() {
-  return (
-    <section className="section" id="game" aria-labelledby="game-title">
-      <div className="wrap">
-        <p className="eyebrow">The game</p>
-        <h2 className="display" id="game-title">
-          {rules.headline}
-        </h2>
-        <div className="rule-grid">
-          {rules.points.map((point) => (
-            <article key={point.figure} className="rule">
-              <p className="figure">{point.figure}</p>
-              <h3>{point.label}</h3>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Growth() {
   return (
@@ -83,24 +63,22 @@ export function Jersey() {
             <article key={item.label} className="glass money-chip">
               <p className="figure">{item.figure}</p>
               <p>{item.label}</p>
+              <p className="mono money-eur">{item.eur}</p>
             </article>
           ))}
         </div>
+        <p className="study-note">{jersey.source}</p>
         <div className="split jersey-notes">
           <article className="glass">
             <h3>Where it sits</h3>
-            <ul>
-              {jersey.places.map((place) => (
-                <li key={place}>{place}</li>
-              ))}
-            </ul>
+            <Kit />
           </article>
           <article className="glass">
             <h3>What it reaches</h3>
-            <p>{jersey.reach}</p>
+            <Reach />
           </article>
         </div>
-        <p className="circuit-note">{jersey.caveat}</p>
+        <p className="circuit-note">{restricted}</p>
       </div>
     </section>
   );
