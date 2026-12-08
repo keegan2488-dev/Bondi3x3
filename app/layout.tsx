@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     description,
     images: ["/og.jpg"],
   },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
   robots: { index: true, follow: true },
 };
 

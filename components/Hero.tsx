@@ -1,8 +1,10 @@
 import { Film } from "./Film";
+import { Wordmark } from "./Logo";
 
 export function Hero() {
   return (
     <Film id="ah43XSb7Na0" poster="/video/hero-huddle.jpg" className="hero" labelledBy="hero-title" anchor="top">
+      <Wordmark className="hero-lockup" />
       <p className="eyebrow">Coast to Court</p>
       <h1 className="display" id="hero-title">
         The four highest-ranked men in Australian 3x3.

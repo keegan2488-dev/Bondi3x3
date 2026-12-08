@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="site-footer on-navy">
       <div className="wrap footer-grid">
         <div>
-          <Wordmark tone="dark" />
+          <Wordmark />
           <p>Perth Swell.</p>
         </div>
         <div>

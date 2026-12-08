@@ -20,7 +20,7 @@ export function Header() {
   return (
     <header className="site-header on-navy glass-bar">
       <a href="#top" aria-label="PERTH SWELL, back to top">
-        <Wordmark tone="dark" />
+        <Wordmark alt="" />
       </a>
       <nav className="site-nav" aria-label="Page">
         {links.map(([href, label]) => (

@@ -3,6 +3,7 @@ import { bronzeWatch, jersey, underdog, viewership } from "@/content/pro";
 import { Count } from "./Count";
 import { Countdown } from "./Countdown";
 import { Film } from "./Film";
+import { Badge } from "./Logo";
 import { PartnerForm } from "./PartnerForm";
 
 const growthShown = growthStats.filter((stat) =>
@@ -164,6 +165,7 @@ export function Partner() {
   return (
     <Film id="rsZ5DsYbrNc" poster="/video/rsZ5DsYbrNc.jpg" labelledBy="partner-title" anchor="partner">
       <div className="partner-copy">
+        <Badge className="partner-mark" alt="PERTH SWELL" />
         <p className="eyebrow">The ask</p>
         <h2 className="display" id="partner-title">
           Back the Pro Circuit.
