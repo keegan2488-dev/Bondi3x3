@@ -2195,3 +2195,31 @@ body {
   margin-top: 0.6rem;
   max-width: 44rem;
 }
+
+@media (min-width: 960px) {
+  .kit-panel .kit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: center;
+  }
+
+  .kit-panel .kit svg {
+    grid-row: 1 / span 2;
+  }
+
+  .kit-panel .kit-caption {
+    grid-column: 2;
+  }
+}
+
+.kit-panel {
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.kit-panel h3 {
+  font: italic 800 clamp(1.75rem, 3vw, 2.5rem)/1.05 var(--font-display);
+  text-transform: uppercase;
+  color: #F2EFE8;
+  margin: 0 0 0.6rem;
+}

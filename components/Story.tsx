@@ -1,6 +1,6 @@
 import { growthStats, penang } from "@/content/site";
-import { jersey, opportunity, restricted, viewership } from "@/content/pro";
-import { Kit, Reach } from "./Kit";
+import { jersey, opportunity, viewership } from "@/content/pro";
+import { Kit } from "./Kit";
 import { Count } from "./Count";
 import { Countdown } from "./Countdown";
 import { Film } from "./Film";
@@ -58,14 +58,10 @@ export function Jersey() {
           />
         </figure>
         <p className="lede">{jersey.line}</p>
-        <div className="split jersey-notes">
-          <article className="glass">
+        <div className="jersey-notes">
+          <article className="glass kit-panel">
             <h3>Where it sits</h3>
             <Kit />
-          </article>
-          <article className="glass">
-            <h3>What it reaches</h3>
-            <Reach />
           </article>
         </div>
         <div className="value-block">
@@ -82,7 +78,6 @@ export function Jersey() {
           </div>
           <p className="study-note">{jersey.source}</p>
         </div>
-        <p className="circuit-note">{restricted}</p>
       </div>
     </section>
   );
