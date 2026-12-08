@@ -1,5 +1,6 @@
-import { growthStats } from "@/content/site";
-import { jersey, opportunity, viewership } from "@/content/pro";
+import { growthStats, penang, worldCup } from "@/content/site";
+import { bronzeWatch, jersey, opportunity, viewership } from "@/content/pro";
+import { Countdown } from "./Countdown";
 import { Kit } from "./Kit";
 import { Count } from "./Count";
 import { Film } from "./Film";
@@ -79,6 +80,81 @@ export function Jersey() {
         </div>
       </div>
     </section>
+  );
+}
+
+export function Malaysia() {
+  return (
+    <Film id="Ucup_EP5ZBM" poster="/video/Ucup_EP5ZBM.jpg" labelledBy="malaysia-title" anchor="malaysia">
+      <p className="eyebrow">First up · Malaysia</p>
+      <h2 className="display" id="malaysia-title">
+        A door onto the circuit.
+      </h2>
+      <p className="lede">
+        {penang.name}. {penang.datesLabel}. Twelve teams. Up to 11 Challenger or World Tour places.
+      </p>
+      <Countdown iso={penang.countdownIso} />
+      <div className="stat-grid">
+        {penang.facts.map((fact) => (
+          <article key={fact.label} className="glass money-chip">
+            <p className="mono">{fact.label}</p>
+            <p className="chip-value">{fact.value}</p>
+          </article>
+        ))}
+      </div>
+      <p className="hero-actions">
+        <a className="btn btn-ocean" href="#partner">
+          Ride with us
+        </a>
+      </p>
+    </Film>
+  );
+}
+
+export function Wuhan() {
+  return (
+    <Film id="7_h8azo3xJg" poster="/video/7_h8azo3xJg.jpg" labelledBy="wuhan-title" anchor="wuhan">
+      <p className="eyebrow">Wuhan</p>
+      <h2 className="display" id="wuhan-title">
+        19th seed. Bronze.
+      </h2>
+      <p className="lede">
+        {worldCup.event}, {worldCup.dates}. Australia went in as the {worldCup.seed} and finished {worldCup.record}, third behind Lithuania and Latvia.
+      </p>
+      <div className="serbia-row">
+        <figure>
+          <Photo
+            name="layup"
+            alt="Will Mahoney, jersey 7, finishes in the bronze medal game. Serbia 17, Australia 18, 1:37. Photos: FIBA."
+            sizes="(min-width: 900px) 36vw, 100vw"
+            widths={wideWidths}
+          />
+          <figcaption className="mono">Mahoney, 7. Serbia 17, Australia 18. Photos: FIBA.</figcaption>
+        </figure>
+        <figure>
+          <Photo
+            name="drive"
+            alt="Australia on the drive against Serbia 11 in the bronze medal game in Wuhan. Photos: FIBA."
+            sizes="(min-width: 900px) 36vw, 100vw"
+            widths={wideWidths}
+          />
+          <figcaption className="mono">The drive against Serbia. Photos: FIBA.</figcaption>
+        </figure>
+      </div>
+      <ol className="wuhan-path">
+        {worldCup.path.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+      <div className="hero-actions">
+        <a className="btn btn-ocean" href={bronzeWatch.url} target="_blank" rel="noreferrer">
+          {bronzeWatch.label}
+        </a>
+        <a className="btn btn-line" href="/#partner">
+          Ride with us
+        </a>
+      </div>
+    </Film>
   );
 }
 

@@ -27,6 +27,11 @@ export type CalEvent = {
 export const proCalendarUrl = "https://worldtour.fiba3x3.com/2026/";
 export const challengersUrl = "https://worldtour.fiba3x3.com/2026/challengers";
 
+export const bronzeWatch = {
+  url: "https://www.youtube.com/watch?v=7zguFKU-Dag",
+  label: "Watch the bronze medal game",
+};
+
 /** Brand guide v2: invite, never sell. A pro team, a Perth base, an open invitation. */
 export const opportunity = [
   "We're at the start, and that's the opportunity. A partner who joins now helps shape the team, the brand and the story from the very first season.",

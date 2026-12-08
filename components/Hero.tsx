@@ -22,8 +22,8 @@ export function Hero() {
         <a className="btn btn-ocean" href="#partner">
           Ride with us
         </a>
-        <a className="btn btn-line" href="#team">
-          The four
+        <a className="btn btn-line" href="/roster/">
+          Meet the four
         </a>
       </div>
     </Film>
