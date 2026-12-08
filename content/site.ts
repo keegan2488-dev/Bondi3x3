@@ -1,0 +1,1345 @@
+/**
+ * PERTH SWELL — single source of editable content.
+ *
+ * Facts below are taken from the December 2026 research pack
+ * (player profiles, growth notes, media list, source inventory)
+ * and from official pages checked while building the site.
+ * Anything unpublished stays in `withheld` with publish: false.
+ * Do not flip publish until a source is written into `source`.
+ */
+
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://perth3x3.com.au";
+
+export const formEndpoint =
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ||
+  "https://formspree.io/f/YOUR_FORM_ID";
+
+export const brand = {
+  name: "PERTH SWELL",
+  lead: "Ride the swell.",
+  theme: "Build the swell. Ride the wave.",
+  positioning:
+    "A professional 3x3 team. Ranking points, high-level reps, and a Basketball Australia partnership.",
+  taglines: ["Ride the swell.", "Build the swell. Ride the wave."],
+  enquiryEmail: "hello@perth3x3.com.au",
+  enquiryEmailNote:
+    "[DATA NEEDED: confirm this inbox exists before launch. The address follows the perth3x3.com.au domain and is not yet verified.]",
+  deckUrl: null as string | null,
+  deckNote: "[DATA NEEDED: sponsorship deck PDF]",
+  colors: {
+    navy: "#0A3D62",
+    sand: "#F2EFE8",
+    ink: "#05070A",
+    ocean: "#1F7FB8",
+  },
+} as const;
+
+export const socials = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    url: null as string | null,
+    note: "[DATA NEEDED: team Instagram handle]",
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    url: null as string | null,
+    note: "[DATA NEEDED: team TikTok handle]",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    url: null as string | null,
+    note: "[DATA NEEDED: team LinkedIn page]",
+  },
+] as const;
+
+/** Claims the owner may want later. Not rendered while publish is false. */
+export type WithheldClaim = {
+  id: string;
+  publish: boolean;
+  claim: string;
+  note: string;
+  source: string | null;
+};
+
+const notPublished = {
+  captain: {
+    id: "captain",
+    publish: false,
+    claim: "Captain of Australia at the U23 World Cup",
+    note: "Basketball Australia squad emails name no captain. FIBA profiles and the Wuhan roster have isCaptain false for all four.",
+    source: null,
+  },
+  redBullSerbia: {
+    id: "red-bull-serbia-2023",
+    publish: false,
+    claim: "Red Bull Half Court, Serbia, 2023",
+    note: "Not independently confirmed. The verified 2023 Red Bull result is Perth, 2nd, with Hoopwithem.",
+    source: null,
+  },
+  wildcats: {
+    id: "perth-wildcats-preseason",
+    publish: false,
+    claim: "Perth Wildcats pre-season",
+    note: "No call-up, roster or invoice was found. Do not state it.",
+    source: null,
+  },
+  beatNumberOne: {
+    id: "no-training-beat-number-one",
+    publish: false,
+    claim: "No training together, still beat the #1 nation",
+    note: "Not published. The four were named as the travelling party on 8 Aug 2026 and played the Youth Nations League together in Singapore (20–26 Aug) before Wuhan (15–19 Sep), so 'no training together' is not established. They entered Wuhan as the 19th seed, lost the semi-final to Latvia, and beat Serbia 22–20 in overtime for bronze. Lithuania won the tournament. No source calls an opponent they beat the #1 nation.",
+    source: null,
+  },
+} satisfies Record<string, WithheldClaim>;
+
+export type TimelineItem = {
+  year: string;
+  event: string;
+  location: string;
+  result: string;
+  source: string;
+};
+
+export type Player = {
+  slug: string;
+  name: string;
+  officialName: string;
+  initials: string;
+  number: number;
+  numberNote: string;
+  hometown: string;
+  heightCm: number;
+  ageListed: number;
+  ageNote: string;
+  role: string;
+  roleNote: string;
+  fibaUrl: string;
+  instagram: string | null;
+  instagramNote: string;
+  rankings: {
+    points: number;
+    mensWorld: number;
+    australianMen: number;
+    youthMenWorld: number;
+  };
+  summary: string;
+  /** How he plays. Verified from event stats and published reports, not a scouting invention. */
+  style: string;
+  /** Two or three sentences on the profile. */
+  profile: string;
+  experience: { mark: string; line: string }[];
+  facts: { label: string; value: string }[];
+  bio: string[];
+  worldCup: { label: string; value: string }[];
+  timeline: TimelineItem[];
+  /** Official FIBA profile photo, saved under /public/media/players. */
+  photo: string;
+  photoCredit: string;
+  /** Wuhan still, only when the player is identified with confidence. */
+  actionPhoto: string | null;
+  /** Responsive set in /public/media/u23, when a new FIBA frame is the card. */
+  actionSet: string | null;
+  actionAlt: string | null;
+  actionNote: string;
+  withheld: WithheldClaim[];
+};
+
+const rankingSource =
+  "FIBA 3x3 individual rankings, Men tab, updated 6 Dec 2026. https://fiba3x3.com/en/rankings/individual.html — Combined (all-gender) ranks are not used.";
+
+export const players: Player[] = [
+  {
+    slug: "griffin-biwer",
+    name: "Griffin Biwer",
+    officialName: "Griffin Gerald Biwer",
+    initials: "GB",
+    number: 3,
+    numberNote: "Jersey 3 at the FIBA 3x3 U23 World Cup 2026.",
+    hometown: "Brisbane",
+    heightCm: 207,
+    ageListed: 23,
+    ageNote:
+      "Age as listed on the FIBA profile on 7 Dec 2026. Date of birth is blank on FIBA. A secondary database lists 25 April 2003; that date is not shown on the site.",
+    role: "Centre",
+    roleNote: "NBL1 role with the Southern Districts Spartans. Not a FIBA 3x3 position.",
+    fibaUrl: "https://play.fiba3x3.com/players/1dd19cb5-e57e-4514-b1e5-9fd95ffb8970",
+    instagram: "https://www.instagram.com/griffin.biwer/",
+    instagramNote:
+      "Confirmed from his public U23 bronze post. Personal account, not the team channel.",
+    rankings: {
+      points: 160230,
+      mensWorld: 151,
+      australianMen: 1,
+      youthMenWorld: 21,
+    },
+    summary: "Australia's top-ranked man. Leading rebounder at the U23 World Cup.",
+    style:
+      "He plays above the rim and on the glass. In Wuhan he led the field in rebounds and finished second in player value.",
+    profile:
+      "At 6'10\", Griffin is an athletic big who can run the floor, finish at the rim, and be felt on both ends. He has played NBL1 North with the Southern Districts Spartans and taken his game to Japan with Utsunomiya BREX.EXE, then Melbourne Magic through the 3x3.EXE series and the Osaka playoffs. With the Gangurrus U23 he helped Australia qualify for Wuhan and left with bronze as one of the side's standouts.",
+    experience: [
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze, Wuhan 2026" },
+      { mark: "🇯🇵", line: "Utsunomiya BREX.EXE — pro 3x3, Japan" },
+      { mark: "🇯🇵", line: "3x3.EXE Playoffs — Osaka 2026, Melbourne Magic" },
+      { mark: "🇦🇺", line: "3x3.EXE series — Melbourne Magic" },
+      { mark: "🌏", line: "Gangurrus U23 — World Cup qualification" },
+      { mark: "🏀", line: "NBL1 North — Southern Districts Spartans" },
+    ],
+    facts: [
+      { label: "Hometown", value: "Brisbane, Queensland" },
+      { label: "Height", value: "207 cm, FIBA" },
+      { label: "Age on FIBA", value: "23, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Centre, Southern Districts Spartans, NBL1" },
+      { label: "3x3 clubs", value: "Utsunomiya BREX.EXE, then Melbourne Magic.EXE" },
+      { label: "FIBA games", value: "158 on his profile" },
+    ],
+    bio: [
+      "Brisbane, 207 cm, and the highest-ranked Australian man on the FIBA men's list.",
+      "In Wuhan he was the tournament's leading rebounder — 48 boards, 6.9 a game — and finished second in player value on the way to bronze. On day one he had 8 points and 10 rebounds in the 21–18 win over Poland, then 10 points, 9 rebounds and the free throw that beat France 22–21 in overtime.",
+      "Basketball Australia's preview of the Singapore campaign pointed to his time playing professionally in Japan with Utsunomiya BREX.EXE. He has since been on Melbourne Magic.EXE. In NBL1 he signed with the Southern Districts Spartans for 2026.",
+    ],
+    worldCup: [
+      { label: "Points", value: "43" },
+      { label: "Rebounds", value: "48" },
+      { label: "Per game", value: "6.9 rpg" },
+      { label: "Player value", value: "2nd · 67.5" },
+    ],
+    timeline: [
+      {
+        year: "Sep 2026",
+        event: "FIBA 3x3 U23 World Cup",
+        location: "Wuhan",
+        result:
+          "Bronze with Australia, 6–1. Leading rebounder (48). 43 points. On day one: 8 points and 10 rebounds in a 21–18 win over Poland, then 10 points, 9 rebounds and the game-winning free throw in a 22–21 overtime win over France. Jersey 3.",
+        source:
+          "FIBA wrap 19 Sep 2026; FIBA Day 1 report; event stats, updated 5 Dec 2026.",
+      },
+      {
+        year: "Aug 2026",
+        event: "FIBA 3x3 Youth Nations League, Asia West/Pacific",
+        location: "Singapore",
+        result:
+          "Stop finishes 1, 1, 1, 1, 3, 1. Conference winners. The campaign qualified the men's team for the U23 World Cup.",
+        source:
+          "FIBA activity; WNBL.com.au, 30 Aug 2026. Not described as a gold medal.",
+      },
+      {
+        year: "2026",
+        event: "Go Too! Group Aichi Challenger",
+        location: "Aichi",
+        result: "13th, with Melbourne.",
+        source: "FIBA activity. FIBA Aichi wrap names the event winner as Liman.",
+      },
+      {
+        year: "Aug 2025",
+        event: "3x3.EXE Premier, Japan Round 8",
+        location: "Hachinohe",
+        result:
+          "1st with Utsunomiya BREX.EXE. The league recap credits him in the paint. The round MVP was teammate Solomon Coulibaly, not Biwer.",
+        source: "3x3exe.com recap.",
+      },
+      {
+        year: "2025",
+        event: "3x3.EXE Premier playoffs",
+        location: "Osaka",
+        result:
+          "4th with Utsunomiya. The league recap credits his composure, and a finish at the rim, in a 20–18 win over Shinagawa City.EXE.",
+        source: "3x3exe.com playoffs recap; FIBA activity.",
+      },
+      {
+        year: "2025–26",
+        event: "3x3.EXE Super Premier",
+        location: "Sendai and Singapore",
+        result: "3rd at Sendai Stop 1. 2nd at the Singapore Final, with Utsunomiya BREX.EXE.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "Feb 2026",
+        event: "11th Japan Championships, men",
+        location: "Japan",
+        result: "2nd.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "2026",
+        event: "3x3.EXE, Australia",
+        location: "Melbourne",
+        result: "1st in Australia men, rounds 1 and 2, with Melbourne Magic.EXE.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "2026",
+        event: "NBL1",
+        location: "Brisbane",
+        result: "Southern Districts Spartans signing for 2026.",
+        source: "australiabasket.com; Spartans Instagram announcement.",
+      },
+    ],
+    photo: "/media/players/griffin-biwer-standing.jpg",
+    photoCredit:
+      "FIBA 3x3 U23 World Cup 2026, Games 17 Sep, image szza4ke0jtciaurk6ipb. Jersey 3, standing, ball in frame. No front-facing studio portrait with the ball on his hip was found.",
+    actionPhoto: "/media/u23/card-griffin-1200.jpg",
+    actionSet: "card-griffin",
+    actionAlt:
+      "Griffin Biwer, jersey 3, dunks at the FIBA 3x3 U23 World Cup in Wuhan. Photos: FIBA.",
+    actionNote: "Official FIBA photograph, U23 World Cup, Wuhan 2026. Jersey 3. Photos: FIBA.",
+    withheld: [],
+  },
+  {
+    slug: "will-mahoney",
+    name: "Will Mahoney",
+    officialName: "William Mahoney",
+    initials: "WM",
+    number: 7,
+    numberNote: "Jersey 7 at the FIBA 3x3 U23 World Cup 2026.",
+    hometown: "Brisbane",
+    heightCm: 190,
+    ageListed: 22,
+    ageNote:
+      "Age as listed on the FIBA profile on 7 Dec 2026. Date of birth is blank on FIBA and is not shown.",
+    role: "Guard",
+    roleNote: "NBL1 North role with the Ipswich Force. Not a FIBA 3x3 position.",
+    fibaUrl: "https://play.fiba3x3.com/players/4fb3c472-b68a-468a-abdf-e47c295a13c5",
+    instagram: null,
+    instagramNote:
+      "[DATA NEEDED: confirm @will_mah before publishing. It is tagged by Ipswich Basketball but is not on his FIBA profile.]",
+    rankings: {
+      points: 137356,
+      mensWorld: 173,
+      australianMen: 2,
+      youthMenWorld: 24,
+    },
+    summary: "Second among Australian men. Second in scoring at the U23 World Cup.",
+    style:
+      "A combo guard who scores in traffic. Wuhan had him second in the field, 62 points, and FIBA's Top 10 Plays package kept one of his drives from the bronze game.",
+    profile:
+      "Will is an Australian U23 Gangurru, second among Australian men on the FIBA list updated 6 December 2026. He has taken the game to Singapore for the Youth Nations League and to Wuhan, where Australia won bronze. Alongside that, he plays NBL1 North for the Ipswich Force.",
+    experience: [
+      { mark: "🏆", line: "Aus Gangurrus U23 Nations League — Gold" },
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze" },
+      { mark: "🌏", line: "FIBA 3x3 World Tour — Shenzhen and Macau, 2025" },
+      { mark: "🏀", line: "NBL1 North — Ipswich Force" },
+    ],
+    facts: [
+      { label: "Hometown", value: "Brisbane, Queensland" },
+      { label: "Height", value: "190 cm, FIBA" },
+      { label: "Age on FIBA", value: "22, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Guard, Ipswich Force, NBL1 North" },
+      { label: "Path", value: "Southern Districts junior, North Gold Coast Seahawks, then Ipswich" },
+      { label: "FIBA games", value: "53 on his profile" },
+    ],
+    bio: [
+      "Brisbane guard, 190 cm, second on the Australian men's ranking.",
+      "In Wuhan he scored 62 points, 8.9 a game, second in the field behind Serbia's Vuk Vukićević, in the side that took bronze.",
+      "He came through Southern Districts as a junior, then North Gold Coast Seahawks, and now the Ipswich Force under Colby Stefanovic. Local coverage calls him a defensive-minded combo guard. On the 3x3 circuit he has already played World Tour stops for Brisbane in Macau and Shenzhen.",
+    ],
+    worldCup: [
+      { label: "Points", value: "62" },
+      { label: "Per game", value: "8.9" },
+      { label: "Scoring rank", value: "2nd" },
+      { label: "Player value", value: "6th · 52.6" },
+    ],
+    timeline: [
+      {
+        year: "Sep 2026",
+        event: "FIBA 3x3 U23 World Cup",
+        location: "Wuhan",
+        result:
+          "Bronze. 62 points, second in the tournament behind Serbia's Vuk Vukićević (63). Jersey 7. FIBA's Top 10 Plays package gives him Play #7.",
+        source: "Event stats; FIBA Top 10 Plays description chapters.",
+      },
+      {
+        year: "Aug 2026",
+        event: "FIBA 3x3 Youth Nations League, Asia West/Pacific",
+        location: "Singapore",
+        result: "Stop finishes 1, 1, 1, 1, 3, 1. Conference winners. Qualified for the U23 World Cup.",
+        source: "FIBA activity; WNBL.com.au, 30 Aug 2026.",
+      },
+      {
+        year: "2025",
+        event: "FIBA 3x3 World Tour Shenzhen",
+        location: "Shenzhen",
+        result: "13th, with Brisbane.",
+        source: "FIBA activity. Basketball Australia YNL preview.",
+      },
+      {
+        year: "2025",
+        event: "FIBA 3x3 World Tour Macau",
+        location: "Macau",
+        result: "15th, with Brisbane.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "Jan 2026",
+        event: "Basketball Australia 3x3CHAMPS, Under-23 men",
+        location: "Ballarat",
+        result:
+          "3rd with Brisbane 3x3. Lost the semi-final to Hoopwithem 10–21. Hoopwithem, not this side, won the title.",
+        source: "Herald Sun recap; Play FIBA 3x3 event.",
+      },
+      {
+        year: "2025",
+        event: "PLAYGRND Showdown",
+        location: "Brisbane",
+        result: "4th with MEANJIN, on the qualifying path toward the Macau World Tour.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "2025",
+        event: "3x3.EXE Premier, Brisbane conference",
+        location: "Brisbane",
+        result: "1st in rounds 5 and 6 with BRISBANE.EXE.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "2026",
+        event: "NBL1 North",
+        location: "Ipswich",
+        result:
+          "Ipswich Force guard, re-signed for 2026. The club tied the call-up to the Force's grand-final run. A summer-league MVP mentioned in a social comment was not confirmed on a competition site.",
+        source: "Ipswich Basketball; Ipswich West Moreton Today, 29 Aug 2026; localipswichnews.com.au, Feb 2026.",
+      },
+    ],
+    photo: "/media/players/will-mahoney-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
+    actionPhoto: "/media/u23/card-will-1200.jpg",
+    actionSet: "card-will",
+    actionAlt:
+      "Will Mahoney, jersey 7, finishes in the bronze medal game against Serbia. The board reads Serbia 17, Australia 18, 1:37. Photos: FIBA.",
+    actionNote:
+      "Official FIBA photograph, bronze medal game, U23 World Cup, Wuhan 2026. Jersey 7, name Mahoney on the back. Photos: FIBA.",
+    withheld: [],
+  },
+  {
+    slug: "keegan-phillips",
+    name: "Keegan Phillips",
+    officialName: "Keegan Phillips",
+    initials: "KP",
+    number: 10,
+    numberNote: "Jersey 10 at the FIBA 3x3 U23 World Cup 2026.",
+    hometown: "Perth",
+    heightCm: 203,
+    ageListed: 23,
+    ageNote:
+      "Age as listed on the FIBA profile on 7 Dec 2026. Height used is FIBA's 203 cm. A personal history sheet says 205 cm; the site follows FIBA.",
+    role: "Forward",
+    roleNote:
+      "NBL1 West. Perry Lakes Hawks in 2024 and 2025; Cockburn Cougars in 2022 and 2023. Not a FIBA 3x3 position.",
+    fibaUrl: "https://play.fiba3x3.com/players/243d69f0-b881-4e11-864e-5ff778fade09",
+    instagram: null,
+    instagramNote:
+      "[DATA NEEDED: confirm a handle before publishing. A public @keegan__phillips account was not linked from FIBA or a club announcement.]",
+    rankings: {
+      points: 135156,
+      mensWorld: 177,
+      australianMen: 3,
+      youthMenWorld: 26,
+    },
+    summary: "Third among Australian men. Ballarat champion. Bronze in Wuhan.",
+    style:
+      "A big who can pass it and finish it. In Wuhan he had 25 points and 18 rebounds in seven games, 12 of those rebounds on the offensive glass.",
+    profile:
+      "Keegan Phillips is a 203 cm forward from Perth, third among Australian men on the FIBA list updated 6 December 2026. He won the inaugural national Under-23 title in Ballarat, then played the Shibuya Challenger and took bronze in Wuhan. Red Bull Half Court has taken him to Serbia and to New York.",
+    experience: [
+      { mark: "🇷🇸", line: "Red Bull 3x3 World Cup 2023 — Serbia" },
+      { mark: "🇺🇸", line: "Red Bull 3x3 World Cup 2024 — NYC" },
+      { mark: "🇯🇵", line: "3x3 Shibuya Challenger 2026" },
+      { mark: "🇰🇷", line: "3x3 Hongcheon Challenger 2024" },
+      { mark: "🇨🇳", line: "3x3 Target Asia — Dali 2024" },
+      { mark: "🥇", line: "3x3 Nationals — Gold Medal, Ballarat" },
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze Medal" },
+    ],
+    facts: [
+      { label: "Hometown", value: "Perth, Western Australia" },
+      { label: "Height", value: "203 cm, FIBA. A later sheet says 205 cm. The site uses FIBA." },
+      { label: "Age on FIBA", value: "23, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Forward. Perry Lakes Hawks, and earlier the Cockburn Cougars, NBL1 West" },
+      { label: "FIBA games", value: "57 on his profile" },
+    ],
+    bio: [
+      "Perth, 203 cm, third among Australian men.",
+      "He won the inaugural Basketball Australia 3x3CHAMPS Under-23 title with Hoopwithem, played the Shibuya Challenger for Perth, and was on the bronze side in Wuhan. Before that, Hongcheon Challenger 2024 was his biggest single ranking haul, ninth with Nunawading.",
+      "NBL1 West with the Perry Lakes Hawks and, earlier, the Cockburn Cougars. In April 2025 he had 12 points, 5 rebounds and 4 assists in the Hawks' 88–87 overtime win over Lakeside. Red Bull Half Court took him to the New York World Final in 2024. A finishing place there was not in the sources.",
+    ],
+    worldCup: [
+      { label: "Points", value: "25" },
+      { label: "Rebounds", value: "18" },
+      { label: "Per game", value: "3.6 ppg" },
+      { label: "Games", value: "7" },
+    ],
+    timeline: [
+      {
+        year: "Sep 2026",
+        event: "FIBA 3x3 U23 World Cup",
+        location: "Wuhan",
+        result: "Bronze with Australia. 25 points and 18 rebounds in 7 games. Jersey 10.",
+        source: "Event stats. Captaincy is not stated — see withheld claims.",
+      },
+      {
+        year: "Aug 2026",
+        event: "FIBA 3x3 Youth Nations League, Asia West/Pacific",
+        location: "Singapore",
+        result: "Stop finishes 1, 1, 1, 1, 3, 1. Conference winners. Qualified for the U23 World Cup.",
+        source: "FIBA activity; WNBL.com.au, 30 Aug 2026.",
+      },
+      {
+        year: "Jan 2026",
+        event: "Basketball Australia 3x3CHAMPS, Under-23 men",
+        location: "Ballarat",
+        result:
+          "1st with Hoopwithem, beating Nunawading 21–16. Inaugural national Under-23 title. The win qualified a team for the Shibuya Challenger.",
+        source: "Basketball Australia, 31 Jan 2026; Herald Sun.",
+      },
+      {
+        year: "Apr 2026",
+        event: "Shibuya City Challenger",
+        location: "Tokyo",
+        result:
+          "16th with Perth, alongside Devan Craig, Riley Eves and Lachlan Oakley. Qualifying Draw B: lost 16–21 to Crvena Zvezda and 15–21 to Warsaw. Eliminated. This was not a win, and Will Mahoney and Griffin Biwer were not on the roster.",
+        source:
+          "FIBA games, 18 Apr 2026; Basketball Australia, 20 Apr 2026. Crvena Zvezda was the pool's top seed, not a result to describe as a win over Red Star.",
+      },
+      {
+        year: "Oct 2024",
+        event: "Red Bull Half Court World Final",
+        location: "New York",
+        result:
+          "Competed, after a domestic Red Bull Half Court title. Travel and registration are confirmed. A finishing place was not in the sources, so none is stated.",
+        source:
+          "Red Bull and halfcourt-nyc.com emails, Apr–Oct 2024, in the source inventory.",
+      },
+      {
+        year: "Jan 2023",
+        event: "Red Bull Half Court Perth",
+        location: "Perth",
+        result: "2nd with Hoopwithem. This is the verified 2023 Red Bull result. It is Perth, not Serbia.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "2024",
+        event: "Hongcheon Challenger",
+        location: "Hongcheon",
+        result: "9th with Nunawading. His largest single-event ranking haul before the 2026 U23 window.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "Oct 2024",
+        event: "HoopsFest 3x3Hustle",
+        location: "Perth",
+        result: "1st with Hoopwithem.",
+        source: "FIBA activity.",
+      },
+      {
+        year: "2022–25",
+        event: "NBL1 West",
+        location: "Perth",
+        result:
+          "Cockburn Cougars in 2022 (19 games) and 2023 (18 games). Perry Lakes Hawks in 2024 (21 games) and 2025 (11 games, limited by a knee injury). A secondary database also lists a later stint with the Warwick Senators.",
+        source:
+          "Personal history sheet, 5 May 2026, corroborated for the 2025 Hawks stint by basketball.com.au, 4 Apr 2025. Cockburn years are first-party plus 2026 transfer paperwork. Warwick: australiabasket.com.",
+      },
+    ],
+    photo: "/media/players/keegan-phillips-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
+    actionPhoto: "/media/u23/card-keegan-1200.jpg",
+    actionSet: "card-keegan",
+    actionAlt:
+      "Keegan Phillips, jersey 10, rises for a jump shot at the FIBA 3x3 U23 World Cup in Wuhan. Photos: FIBA.",
+    actionNote: "Official FIBA photograph, U23 World Cup, Wuhan 2026. Jersey 10. Photos: FIBA.",
+    withheld: [notPublished.captain, notPublished.redBullSerbia, notPublished.wildcats],
+  },
+  {
+    slug: "devan-craig",
+    name: "Devan Craig",
+    officialName: "Devan James Craig",
+    initials: "DC",
+    number: 1,
+    numberNote: "Jersey 1 at the FIBA 3x3 U23 World Cup 2026.",
+    hometown: "Bunbury",
+    heightCm: 195,
+    ageListed: 23,
+    ageNote:
+      "Age as listed on the FIBA profile on 7 Dec 2026. Date of birth is blank on FIBA. A secondary database lists 7 January 2003; that date is not shown.",
+    role: "Swingman",
+    roleNote: "NBL1 West role with the South West Slammers. Not a FIBA 3x3 position.",
+    fibaUrl: "https://play.fiba3x3.com/players/cf79bdd1-fd33-454a-8aa4-e6fb6e7843ad",
+    instagram: "https://www.instagram.com/devancraig_/",
+    instagramNote: "Listed on his official FIBA 3x3 profile. Personal account, not the team channel.",
+    rankings: {
+      points: 133690,
+      mensWorld: 180,
+      australianMen: 4,
+      youthMenWorld: 29,
+    },
+    summary: "Fourth among Australian men. Bronze in Wuhan. Ballarat champion.",
+    style:
+      "A swingman who makes the noisy plays. Wuhan had him ninth in the field for highlights, 18 of them, beside 16 points and 12 rebounds.",
+    profile:
+      "Devan Craig is a 195 cm swingman from Bunbury, fourth among Australian men on the FIBA list updated 6 December 2026. He won the inaugural Under-23 nationals in Ballarat, played the Shibuya Challenger for Perth, and took bronze in Wuhan. He plays NBL1 West for the South West Slammers.",
+    experience: [
+      { mark: "🥉", line: "FIBA 3x3 U23 World Cup — Bronze, Wuhan 2026" },
+      { mark: "🏆", line: "Aus Gangurrus U23 Nations League — Gold, Singapore" },
+      { mark: "🥇", line: "3x3 Nationals — Gold Medal, Ballarat" },
+      { mark: "🇯🇵", line: "3x3 Shibuya Challenger 2026 — Perth" },
+      { mark: "🇦🇺", line: "NBL1 West — South West Slammers" },
+    ],
+    facts: [
+      { label: "Hometown", value: "Bunbury, Western Australia" },
+      { label: "Height", value: "195 cm, FIBA" },
+      { label: "Age on FIBA", value: "23, listed 7 Dec 2026. Date of birth is blank there." },
+      { label: "Role", value: "Swingman, South West Slammers, NBL1 West" },
+      { label: "FIBA games", value: "33 on his profile, across 9 events" },
+    ],
+    bio: [
+      "Bunbury, 195 cm, fourth among Australian men.",
+      "Bronze in Wuhan, with 18 highlights, ninth in the field. He won the inaugural Under-23 3x3CHAMPS title with Hoopwithem and played the Shibuya Challenger with Perth. Those two, plus Singapore and Wuhan, are the events on his FIBA activity list.",
+      "NBL1 West with the South West Slammers. At Ballarat the Herald Sun called him the Slammers' guard on the Hoopwithem side. A later social post called him sixth in Australia. That figure matches an older combined list, not the men's ranking, so it is not used here.",
+    ],
+    worldCup: [
+      { label: "Points", value: "16" },
+      { label: "Rebounds", value: "12" },
+      { label: "Highlights", value: "18 · 9th" },
+      { label: "Games", value: "7" },
+    ],
+    timeline: [
+      {
+        year: "Sep 2026",
+        event: "FIBA 3x3 U23 World Cup",
+        location: "Wuhan",
+        result: "Bronze. 16 points, 12 rebounds, 18 highlights (ninth in the field) in 7 games. Jersey 1.",
+        source: "Event stats. South Western Times, 23 Sep 2026, reported the bronze.",
+      },
+      {
+        year: "Aug 2026",
+        event: "FIBA 3x3 Youth Nations League, Asia West/Pacific",
+        location: "Singapore",
+        result: "Stop finishes 1, 1, 1, 1, 3, 1. Conference winners. Qualified for the U23 World Cup.",
+        source: "FIBA activity; WNBL.com.au, 30 Aug 2026.",
+      },
+      {
+        year: "Jan 2026",
+        event: "Basketball Australia 3x3CHAMPS, Under-23 men",
+        location: "Ballarat",
+        result: "1st with Hoopwithem. Herald Sun called him the South West Slammers' guard on that side.",
+        source: "Basketball Australia, 31 Jan 2026; Herald Sun.",
+      },
+      {
+        year: "Apr 2026",
+        event: "Shibuya City Challenger",
+        location: "Tokyo",
+        result:
+          "16th with Perth, alongside Keegan Phillips, Riley Eves and Lachlan Oakley. Lost 16–21 to Crvena Zvezda and 15–21 to Warsaw in Qualifying Draw B. Not a win over Red Star.",
+        source: "FIBA games, 18 Apr 2026; Basketball Australia, 20 Apr 2026.",
+      },
+      {
+        year: "2026",
+        event: "NBL1 West",
+        location: "Bunbury",
+        result: "South West Slammers swingman.",
+        source: "eurobasket.com; Herald Sun at Ballarat.",
+      },
+    ],
+    photo: "/media/players/devan-craig-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
+    actionPhoto: "/media/u23/card-devan-1200.jpg",
+    actionSet: "card-devan",
+    actionAlt:
+      "Devan Craig, jersey 1, in the team celebration at the FIBA 3x3 U23 World Cup in Wuhan. Photos: FIBA.",
+    actionNote:
+      "Official FIBA photograph, U23 World Cup, Wuhan 2026. The jersey in the huddle reads Craig, 1. Photos: FIBA.",
+    withheld: [],
+  },
+];
+
+export const rankings = {
+  updated: "6 Dec 2026",
+  updatedDetail: "FIBA marks the individual ranking page 'Updated on 6 Dec 2026'. No timezone is given.",
+  sourceLabel: "FIBA 3x3 individual rankings, Men tab",
+  sourceUrl: "https://fiba3x3.com/en/rankings/individual.html",
+  note: rankingSource,
+  combinedPoints: 566432,
+  combinedNote:
+    "Sum of the four men's ranking-point totals on the Men tab: 160,230 + 137,356 + 135,156 + 133,690.",
+  australianOrder: "1 to 4 among Australian men. The next Australian man on that table was Lachlan Anderson, men's world 200.",
+  federation: {
+    men: null as string | null,
+    note: "[DATA NEEDED: Australia men's FIBA 3x3 federation ranking, with the official updated date. Not invented.]",
+  },
+};
+
+export type Clip = {
+  id: string;
+  title: string;
+  url: string;
+  channel: string;
+  kind: "short" | "highlight-segment" | "full-game";
+  /** Whole-video shorts use null. A number is a verified in-point, in seconds. */
+  start: number | null;
+  end: number | null;
+  vertical: boolean;
+  hero: boolean;
+  players: string[];
+  timestampNote: string;
+  source: string;
+};
+
+const fibaChannel = "FIBA3x3 - The 3x3 Basketball Channel";
+
+export const clips: Clip[] = [
+  {
+    id: "7_h8azo3xJg",
+    title: "The Gangurrus are hyped as they advance to the semis",
+    url: "https://www.youtube.com/shorts/7_h8azo3xJg",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote: "Whole Short. The official thumbnail shows the men's celebration, including jersey 10.",
+    source:
+      "Official FIBA3x3 Short. oEmbed author https://www.youtube.com/@FIBA3x3. Title does not name one player. Thumbnail shows the Australian men celebrating; jersey 10 is Keegan Phillips' Wuhan number, and the curly hair matches his FIBA headshot. Only the men's team reached the semi-finals.",
+  },
+  {
+    id: "uIjRsOMMUAA",
+    title: "MAHONEY WINS IT IN OT! Australia, U23 World Cup bronze",
+    url: "https://www.youtube.com/shorts/uIjRsOMMUAA",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["will-mahoney"],
+    timestampNote: "Whole Short. The bronze game was Australia 22–20 Serbia in overtime, 19 Sep 2026.",
+    source: "Official FIBA3x3 Short. oEmbed title names Mahoney and the bronze. Author https://www.youtube.com/@FIBA3x3.",
+  },
+  {
+    id: "NZThPqa0Yyw",
+    title: "Australia come clutch to secure bronze at the U23 World Cup",
+    url: "https://www.youtube.com/shorts/NZThPqa0Yyw",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote: "Whole Short. Group celebration, not one player's play.",
+    source:
+      "Official FIBA3x3 Short. oEmbed author https://www.youtube.com/@FIBA3x3. Only the men won bronze. Thumbnail is the four in a huddle; curly hair on the right matches Keegan Phillips' FIBA headshot. Not assigned to one player.",
+  },
+  {
+    id: "ah43XSb7Na0",
+    title: "The spin into the jam is COLD",
+    url: "https://www.youtube.com/shorts/ah43XSb7Na0",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["griffin-biwer"],
+    timestampNote: "Whole Short. The title calls it a jam. Jersey on the official thumbnail reads AUS 3.",
+    source:
+      "Official FIBA3x3 Short. oEmbed title does not name a player. Official thumbnail shows an Australian player in jersey 3 dunking, with a buzz cut that matches Griffin Biwer's FIBA profile photo. Jersey 3 at this World Cup is Biwer's.",
+  },
+  {
+    id: "Ucup_EP5ZBM",
+    title: "LOST HIM",
+    url: "https://www.youtube.com/shorts/Ucup_EP5ZBM",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["griffin-biwer"],
+    timestampNote: "Whole Short. Official thumbnail shows the name BIWER and number 3, Wuhan in the background.",
+    source:
+      "Official FIBA3x3 Short. oEmbed title does not name a player. Official thumbnail prints BIWER and 3 on the singlet at the Wuhan venue. That is Griffin Biwer.",
+  },
+  {
+    id: "rsZ5DsYbrNc",
+    title: "BIWER CLUTCHES UP FTW! Australia get a huge win over Poland",
+    url: "https://www.youtube.com/shorts/rsZ5DsYbrNc",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: true,
+    players: ["griffin-biwer"],
+    timestampNote: "Whole Short. A game-finisher, as titled by FIBA, against Poland.",
+    source:
+      "Official FIBA3x3 Short. oEmbed title names Biwer, Australia and the win over Poland. Author https://www.youtube.com/@FIBA3x3. This is the pool win, not the France free throw.",
+  },
+  {
+    id: "ndSziOjMFSc",
+    title: "Big Man Biwer got MOVES!",
+    url: "https://www.youtube.com/shorts/ndSziOjMFSc",
+    channel: fibaChannel,
+    kind: "short",
+    start: null,
+    end: null,
+    vertical: true,
+    hero: false,
+    players: ["griffin-biwer"],
+    timestampNote:
+      "Whole Short, about 14 seconds. Kept in the player film row. Not in the hero loop, which is the six Shorts the owner sent.",
+    source:
+      "Official FIBA3x3 Short. oEmbed title names Biwer. The title does not say dunk, so the site does not call it one.",
+  },
+  {
+    id: "Bq052snRL6U",
+    title: "Top 10 Plays — William Mahoney, Play #7",
+    url: "https://www.youtube.com/watch?v=Bq052snRL6U",
+    channel: fibaChannel,
+    kind: "highlight-segment",
+    start: 83,
+    end: 114,
+    vertical: false,
+    hero: false,
+    players: ["will-mahoney"],
+    timestampNote:
+      "Official description chapters: 01:23 Play #7 William Mahoney (Australia), then 01:54 Play #6 Ange-Landry Djedje (France). start=83, end=114. Not in the hero. The rest of the package is other teams and is not played.",
+    source:
+      "https://www.youtube.com/watch?v=Bq052snRL6U — FIBA3x3 Top 10 Plays, U23 World Cup 2026. Chapter list is in the video description, read 7 Dec 2026.",
+  },
+];
+
+export const matches: Clip[] = [
+  {
+    id: "7zguFKU-Dag",
+    title: "Serbia v Australia, men, 3rd place",
+    url: "https://www.youtube.com/watch?v=7zguFKU-Dag",
+    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    kind: "full-game",
+    start: null,
+    end: null,
+    vertical: false,
+    hero: false,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote:
+      "TODO: cue Australian scoring, dunks and highlights. The description has no chapters. A transcript could not be read (YouTube blocked the caption download). Do not invent a start time. Not used in the hero, because an uncued full game shows Serbia for long stretches.",
+    source:
+      "Official FIBA3x3 full game, 31:06, published 19 Sep 2026. Australia won 22–20 in overtime.",
+  },
+  {
+    id: "PbnWNymo0Bs",
+    title: "Latvia v Australia, men, semi-final",
+    url: "https://www.youtube.com/watch?v=PbnWNymo0Bs",
+    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    kind: "full-game",
+    start: null,
+    end: null,
+    vertical: false,
+    hero: false,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote:
+      "TODO: cue Australian scoring and highlights. No chapters in the description. Captions were not readable from this environment. Not used in the hero.",
+    source:
+      "Official FIBA3x3 full game, about 29:10. Latvia won 21–18. A second official upload of a Latvia v Australia semi exists at upOxI9MTH_A (about 31:06). This site uses PbnWNymo0Bs, the cut named in the media list.",
+  },
+  {
+    id: "r8hlUUyNOwM",
+    title: "Australia v Netherlands, men, quarter-final",
+    url: "https://www.youtube.com/watch?v=r8hlUUyNOwM",
+    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    kind: "full-game",
+    start: null,
+    end: null,
+    vertical: false,
+    hero: false,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote:
+      "TODO: cue Australian scoring and highlights. No chapter times found. Not used in the hero.",
+    source:
+      "Official FIBA3x3 full game, 23:35. Channel confirmed on the YouTube result (FIBA3x3). Australia won 21–17.",
+  },
+  {
+    id: "8ZH1wrQ7jqY",
+    title: "Australia v Poland, men, pool",
+    url: "https://www.youtube.com/watch?v=8ZH1wrQ7jqY",
+    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    kind: "full-game",
+    start: null,
+    end: null,
+    vertical: false,
+    hero: false,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote: "TODO: Australian highlight in-points. Not used in the hero.",
+    source: "Official FIBA3x3, 21:55. Australia won 21–18. Linked from the achieved section, not autoplayed.",
+  },
+  {
+    id: "FG5GMIGomF0",
+    title: "France v Australia, men, pool",
+    url: "https://www.youtube.com/watch?v=FG5GMIGomF0",
+    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    kind: "full-game",
+    start: null,
+    end: null,
+    vertical: false,
+    hero: false,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote:
+      "TODO: the overtime free throw Biwer won this game with is in FIBA's Day 1 report, but no video timestamp was verified. Not used in the hero.",
+    source: "Official FIBA3x3, 31:24. Australia won 22–21 in overtime.",
+  },
+  {
+    id: "Oi2Xyj-7wSQ",
+    title: "Australia v Algeria, men, pool",
+    url: "https://www.youtube.com/watch?v=Oi2Xyj-7wSQ",
+    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    kind: "full-game",
+    start: null,
+    end: null,
+    vertical: false,
+    hero: false,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote: "TODO: Australian highlight in-points. Not used in the hero.",
+    source: "Official FIBA3x3, 21:03. Pool game. Result line is the team's 4–0 pool, not a separate score invented here.",
+  },
+  {
+    id: "CY6jjPVtadE",
+    title: "Kenya v Australia, men, pool",
+    url: "https://www.youtube.com/watch?v=CY6jjPVtadE",
+    channel: "FIBA3x3 - The 3x3 Basketball Channel",
+    kind: "full-game",
+    start: null,
+    end: null,
+    vertical: false,
+    hero: false,
+    players: ["griffin-biwer", "will-mahoney", "keegan-phillips", "devan-craig"],
+    timestampNote: "TODO: Australian highlight in-points. Not used in the hero.",
+    source: "Official FIBA3x3, 16:54. Pool game.",
+  },
+];
+
+export const heroClips = clips.filter((clip) => clip.hero);
+
+export const rules = {
+  headline: "Ten minutes. One hoop. First to 21.",
+  lede: "Half a court, three a side, and a crowd close enough to matter. This is the version of basketball a brand can stand inside.",
+  points: [
+    { figure: "10:00", label: "One period", detail: "The clock stops on dead balls. No quarters, no half-time." },
+    { figure: "21", label: "Or first to 21", detail: "Reach 21 before time and the game is over. Overtime is first to two." },
+    { figure: "12s", label: "Shot clock", detail: "A shot has to leave the hand inside 12 seconds. There is no walk-up." },
+    { figure: "1", label: "Hoop, half court", detail: "Three a side, plus one substitute. One point inside the arc, two from outside." },
+  ],
+  quote: "Short games. A young audience. A city, not a stadium car park.",
+  differences: [
+    { title: "The game is the content", text: "Ten minutes is a full story. It fits a lunch break, a feed, and a live hit." },
+    { title: "The crowd is close", text: "FIBA plays it with non-stop music, often in the middle of a city. Paris put it on Place de la Concorde." },
+    { title: "The audience is young", text: "About 70 percent of FIBA 3x3's 2025 audience was aged 13 to 34." },
+    { title: "A city team", text: "Named for a coast and built to play the Pro Circuit. The players are national-team athletes. The team is not an Olympic pathway." },
+  ],
+  citation:
+    "FIBA 3x3 rules page (https://fiba3x3.com/en/rules.html) and the full rules valid 1 January 2026, approved by the FIBA Central Board on 4 December 2025 (https://fiba3x3.com/docs/fiba-3x3-basketball-rules-full-version.pdf). Articles 1, 1.2, 8 and 29, and the scoring summary: 10-minute period, first to 21, 12-second shot clock, one hoop, half court, overtime first to 2. One- and two-point field goals are on the same rules page.",
+};
+
+export const growthStats = [
+  {
+    value: 70,
+    suffix: "%",
+    label: "Aged 13–34",
+    detail: "About 70% of the audience in 2025.",
+    source: "FIBA, 12 Mar 2026. Record media value, broadcast reach and engagement.",
+    url: "https://fiba3x3.com/en/news/2026/record-media-value-broadcast-reach-and-engagement-showcase-stunning-momentum.html",
+  },
+  {
+    value: 1.1,
+    suffix: "bn",
+    decimals: 1,
+    label: "Video views, 2025",
+    detail: "1.1 billion video views. 1.5 billion impressions. 118 million engagements.",
+    source: "Same FIBA note, 12 Mar 2026.",
+    url: "https://fiba3x3.com/en/news/2026/record-media-value-broadcast-reach-and-engagement-showcase-stunning-momentum.html",
+  },
+  {
+    value: 234,
+    suffix: "",
+    label: "Broadcast territories",
+    detail: "2025 season. Social followers passed 10 million, up 20% year on year.",
+    source: "FIBA, 12 Mar 2026.",
+    url: "https://fiba3x3.com/en/news/2026/record-media-value-broadcast-reach-and-engagement-showcase-stunning-momentum.html",
+  },
+  {
+    value: 132,
+    suffix: "m",
+    label: "Views at Paris 2024",
+    detail: "FIBA 3x3 digital during the Games. 195 million impressions. More than 613% up on Tokyo.",
+    source: "FIBA, Paris 2024 celebration note.",
+    url: "https://fiba3x3.com/en/news/2024/fiba-celebrates-the-unprecedented-success-of-3x3-basketball-at-paris-2024.html",
+  },
+  {
+    value: 17,
+    suffix: "",
+    label: "World Tour stops, 2025",
+    detail: "17 World Tour stops and 19 Challengers in the 2025 season. 234 broadcast territories. World Cup linear TV up 48% on 2023, to 418 hours.",
+    source: "FIBA, 12 Mar 2026.",
+    url: "https://fiba3x3.com/en/news/2026/record-media-value-broadcast-reach-and-engagement-showcase-stunning-momentum.html",
+  },
+  {
+    value: 12,
+    suffix: "",
+    label: "Teams a side at LA 2028",
+    detail: "3x3 returns with 12 teams per gender, up from 8. Sepulveda Basin, 16–22 July 2028.",
+    source: "FIBA, LA28 expansion note, and fiba3x3.com/en/olympics/intro.html.",
+    url: "https://about.fiba.basketball/en/news/la28-olympics-to-feature-an-expanded-roster-of-12-teams-per-gender-in-3x3",
+  },
+];
+
+export const socialProof = {
+  headline: "The clips are already on the biggest 3x3 feed.",
+  lede: "The six films behind this page are official FIBA3x3 Shorts. They were posted by the sport's own channel, not by us.",
+  channels: [
+    {
+      name: "YouTube",
+      handle: "@FIBA3x3",
+      count: "1.14 million subscribers",
+      url: "https://www.youtube.com/@FIBA3x3",
+      note: "Public channel page, read 7 December 2026.",
+    },
+  ],
+  gap: "[DATA NEEDED: FIBA3x3 Instagram and TikTok follower counts from the public profiles, and which other large accounts reposted these clips, with their follower counts.]",
+};
+
+export const circuitNotes = [
+  {
+    title: "What a jersey is worth on the World Tour",
+    text: "An independent 2025 study, sent by FIBA to pro teams, put a top-10 World Tour front-of-jersey at about €480,000 to €630,000 of digital media value for a season. That is a circuit benchmark, not a Perth Swell number.",
+    caveat:
+      "YouTube logo-exposure on three teams, then a 10× multiplier because Two Circles estimated YouTube was about 10% of FIBA 3x3 digital views. Television is excluded. Do not quote it as this team's return.",
+    source:
+      "N3XT / Camaleonic Analytics, FIBA 3x3 World Tour Uniform Sponsorship Valuation, season 2025. Forwarded by FIBA 3x3 Pro Teams, 18 Jun 2026.",
+  },
+  {
+    title: "The circuit pays the teams",
+    text: "A Challenger winner's team cheque in 2026 is USD 20,000. A World Tour Masters winner's is USD 40,000. Income from allowed uniform signage is, in principle, kept by the team.",
+    caveat:
+      "No single official 2026 season prize pool was published. These are per-event figures. Perth Swell has not banked them.",
+    source:
+      "Annex 2 to the FIBA 3x3 Men's Pro Circuit Handbook, 12 Mar 2026. Handbook article 13.5 on signage income. https://fiba3x3.com/docs/annex-2-fiba-3x3-mens-pro-handbook-prize-money.pdf",
+  },
+];
+
+export const reservedCategories =
+  "FIBA holds back athletic apparel, sports footwear, timepieces, energy drinks, hard alcohol, online casino, sports equipment and basketballs, plus a conflicting broadcaster or World Tour naming partner. A Perth Swell partner sits in what is left. Handbook articles 9.5 and 13.3, 2026 edition.";
+
+export type Tier = {
+  id: string;
+  name: string;
+  price: string;
+  eyebrow: string;
+  summary: string;
+  benefits: string[];
+};
+
+export const tiers: Tier[] = [
+  {
+    id: "founding",
+    name: "Founding partner",
+    price: "[PRICE TBC]",
+    eyebrow: "The inner circle",
+    summary: "One name, in from the start. Not a logo rented for a weekend.",
+    benefits: [
+      "Your name on the wall of founding partners, from this first season.",
+      "Lead mark on the jersey, inside the categories FIBA leaves open.",
+      "Behind-the-scenes with the four: the rooms, the road, the edits.",
+      "Direct updates through the season, from the group rather than a press list.",
+      "Courtside on the Penang run, if the start is confirmed.",
+      "[DATA NEEDED: which commercial categories are still open]",
+    ],
+  },
+  {
+    id: "official",
+    name: "Official partner",
+    price: "[PRICE TBC]",
+    eyebrow: "On the run",
+    summary: "In the campaign with the crew. A mark, the film, the updates.",
+    benefits: [
+      "A jersey or court mark with the four.",
+      "Season updates and a campaign film. [DATA NEEDED: length, cuts and usage]",
+      "Named on the run to Malaysia.",
+      "Introductions to the players around agreed appearances. [DATA NEEDED: appearance terms]",
+    ],
+  },
+  {
+    id: "supporter",
+    name: "Supporter",
+    price: "[PRICE TBC]",
+    eyebrow: "With the crew",
+    summary: "The way in while the door is still this small.",
+    benefits: [
+      "Listed with the crew on the site.",
+      "Season notes as the run unfolds.",
+      "Credit on the Penang campaign.",
+    ],
+  },
+];
+
+export const worldCup = {
+  event: "FIBA 3x3 U23 World Cup 2026",
+  place: "Wuhan, China",
+  dates: "15–19 September 2026",
+  result: "Bronze",
+  record: "6–1",
+  seed: "19th seed",
+  seedSource:
+    "FIBA's own U23 World Cup teams page lists Australia (19) in the men's field. https://fiba3x3.com/2026/u23worldcup/teams/men",
+  path: [
+    "4–0 in the pool",
+    "Quarter-final: Netherlands 21–17",
+    "Semi-final: lost to Latvia 18–21",
+    "Bronze: Serbia 22–20 in overtime, 19 September 2026",
+  ],
+  standings: "1 Lithuania, 2 Latvia, 3 Australia, 4 Serbia.",
+  note: "The West Australian called it Australia's first medal at the competition. FIBA's wrap and the event stats agree on the podium and the overtime score.",
+  sources: [
+    "https://fiba3x3.com/en/news/2026/lithuania-and-usa-win-fiba-3x3-u23-world-cup-2026.html",
+    "https://fiba3x3.com/en/news/2026/australia-men-and-spain-women-shine-on-day-1-of-the-fiba-3x3-u23-world-cup-2026.html",
+    "https://play.fiba3x3.com/events/01294141-c635-46c3-a536-8c73e22ade04",
+  ],
+  viewership: "[DATA NEEDED: U23 World Cup attendance, broadcast hours and views]",
+};
+
+export const singapore = {
+  event: "FIBA 3x3 Youth Nations League, Asia West/Pacific",
+  place: "Singapore",
+  dates: "20–26 August 2026",
+  line: "Conference winners",
+  stops: ["1", "1", "1", "1", "3", "1"],
+  detail:
+    "The same four. Five wins and a third across six stops, and the result that qualified the men for Wuhan. This is not a gold-medal line. No official overall medal table was published in the sources.",
+  sources: [
+    "https://www.competitions.basketball/news/4561582/rising-aussies-set-for-singapore-3x3-stage",
+    "https://www.wnbl.com.au/news/wnbl-pair-help-aussies-qualify-for-world-cup",
+    "FIBA activity on all four profiles, stop finishes 1 / 1 / 1 / 1 / 3 / 1.",
+  ],
+};
+
+export const penang = {
+  name: "World Hoops Penang 3x3 SuperLeague",
+  datesLabel: "17–28 February 2027",
+  countdownIso: "2027-02-17T00:00:00+08:00",
+  countdownNote: "Countdown to 17 February 2027, Malaysia time (UTC+8). The latest written date.",
+  dateSource:
+    "Jordan Chang / World Hoops email, forwarded by Riley Eves on 19 Nov 2026: dates moved to 17–28 February 2027. The invitation PDFs still say 11–21 January 2027 and have not been reissued.",
+  venue: "Sunshine Central, Penang",
+  venueSource: "Invitation PDF. The February email did not attach a new pack, so treat the venue as the last written one.",
+  facts: [
+    { label: "Field", value: "12-team invitational" },
+    { label: "Prize pool", value: "About A$190,000 (CHF 100,000)" },
+    { label: "Entry", value: "About A$31,000 (USD 20,000)" },
+    { label: "Circuit slots", value: "Up to 11 FIBA Challenger or World Tour places" },
+  ],
+  entryNote:
+    "The standard entry fee is USD 20,000. The invitation included 12 nights of hotel for six players. That fee is what stands between this group and a week that can put them on the Challenger and World Tour path.",
+  broadcast: "[DATA NEEDED: Penang broadcast and streaming reach]",
+  confirmation:
+    "[DATA NEEDED: confirmed start. Interest has been lodged with World Hoops. Organisers had said not to book flights until a place is confirmed.]",
+  why: "A confirmed Penang start is a door into the pro circuit: up to 11 Challenger or World Tour places, with flights in the invitation. The brand that comes now is on the court for that week, not buying a highlight after the fact.",
+  cta: "Help us get there. Your brand on court in Malaysia.",
+};
+
+export const roadmap = [
+  {
+    when: "Now",
+    title: "The four, together",
+    text: "Australia's top four men. Bronze in Wuhan. Conference winners in Singapore. A commercial crew, starting from a blank wall.",
+  },
+  {
+    when: "Feb 2027",
+    title: "Penang",
+    text: "World Hoops SuperLeague, 17–28 February. Twelve teams, a CHF 100,000 prize pool, and a path toward Challenger and World Tour starts. The place itself is still to be confirmed.",
+  },
+  {
+    when: "Next",
+    title: "Challengers and the World Tour",
+    text: "[DATA NEEDED: the specific Challenger and World Tour targets after Penang]. The pro circuit is the point of the run.",
+  },
+  {
+    when: "The horizon",
+    title: "The ranking",
+    text: "More FIBA ranking points and more high-level reps. The players are national-team athletes. The team is not an Olympic pathway.",
+  },
+];
+
+export type Photo = {
+  src: string;
+  alt: string;
+  caption: string;
+  crew: boolean;
+  /** Original upload name, for the README. */
+  original: string;
+};
+
+export const moments = {
+  bronze: {
+    src: "/media/wuhan-podium-bronze.jpg",
+    alt: "Griffin Biwer, Keegan Phillips, Devan Craig and Will Mahoney stand with bronze medals in front of the FIBA 3x3 U23 World Cup Wuhan 2026 backdrop.",
+    caption: "Wuhan. Bronze. The four, medals on.",
+  },
+  team: {
+    src: "/media/wuhan-fiba-team.jpg",
+    alt: "Official FIBA team photograph of the four at the U23 World Cup in Wuhan. Left to right: Will Mahoney 7, Griffin Biwer 3, Keegan Phillips 10, Devan Craig 1.",
+    caption: "FIBA, Wuhan. The crew. 7, 3, 10, 1.",
+  },
+} as const;
+
+export const photos: Photo[] = [
+  {
+    src: "/media/wuhan-phillips-biwer-poland.jpg",
+    alt: "Keegan Phillips, name PHILLIPS and number 10 on his singlet, hugs Griffin Biwer after Australia beat Poland 21–18 at the U23 World Cup in Wuhan.",
+    caption: "Part of the crew. Phillips and Biwer, 21–18 Poland.",
+    crew: true,
+    original: "b_celebration_vs_poland",
+  },
+  {
+    src: "/media/wuhan-huddle-craig.jpg",
+    alt: "Black-and-white celebration huddle at Wuhan. Devan Craig’s singlet reads CRAIG 1. Keegan Phillips, curly hair, is on the right of the group.",
+    caption: "Part of the crew. Craig in the huddle.",
+    crew: true,
+    original: "c_bw_huddle_craig",
+  },
+  {
+    src: "/media/action-griffin-standing.jpg",
+    alt: "Griffin Biwer, jersey 3, stands full length in the green Australia kit as the ball hangs above him at the U23 World Cup in Wuhan.",
+    caption: "Jersey 3. Biwer, full length.",
+    crew: true,
+    original: "fiba-image-szza4ke0jtciaurk6ipb",
+  },
+  {
+    src: "/media/action-three-men.jpg",
+    alt: "Keegan Phillips 10, Will Mahoney 7 and Devan Craig 1 in green Australia kits at the U23 World Cup in Wuhan.",
+    caption: "10, 7 and 1.",
+    crew: true,
+    original: "fiba-image-othayl83nzdzpn7a5glw",
+  },
+];
+
+export const dataNeeded: string[] = [
+  "Confirm the enquiry inbox (hello@perth3x3.com.au is a placeholder on the domain).",
+  "Formspree form endpoint (replace YOUR_FORM_ID).",
+  "Sponsorship deck PDF.",
+  "Team Instagram, TikTok and LinkedIn handles.",
+  "Sponsor tier prices. The page shows [PRICE TBC].",
+  "Which commercial categories are still open for a founding partner.",
+  "Campaign film length, cuts and usage, and player-appearance terms.",
+  "Penang broadcast and streaming reach.",
+  "Updated Penang invitation pack for 17–28 February 2027. The PDFs still say January.",
+  "Confirmed SuperLeague start. Interest is lodged; flights were not to be booked until confirmed.",
+  "U23 World Cup and Youth Nations League attendance, broadcast hours and views.",
+  "Australia men's FIBA 3x3 federation ranking, with the official updated date.",
+  "A Short titled for Keegan Phillips or Devan Craig alone. Their film in the hero is the two group celebrations.",
+  "In-points for Australian scoring and dunks inside the full games (bronze, semi, quarter-final, pool). Left as TODO.",
+  "Whether FIBA will accept the team name Perth Swell for a validated pro team. This group has already competed as Perth.",
+  "Specific Challenger and World Tour targets after Penang.",
+  "Training base, academy name, and any confirmed Perth home court.",
+  "Will Mahoney and Keegan Phillips personal social handles, if they are to be published.",
+  "Owner line 'no training together, still beat the #1 nation' — withheld. The verified story is a 19th seed and a 22–20 overtime win over Serbia.",
+];
+
+export const sources = [
+  {
+    title: "FIBA 3x3 individual rankings",
+    url: "https://fiba3x3.com/en/rankings/individual.html",
+    usedFor: "Men's world ranks, Australian order, points, updated 6 Dec 2026.",
+  },
+  {
+    title: "FIBA 3x3 rules",
+    url: "https://fiba3x3.com/en/rules.html",
+    usedFor: "10 minutes, first to 21, 12-second shot clock, half court, one and two points.",
+  },
+  {
+    title: "Full 3x3 rules, valid 1 Jan 2026",
+    url: "https://fiba3x3.com/docs/fiba-3x3-basketball-rules-full-version.pdf",
+    usedFor: "Articles 1, 8 and 29.",
+  },
+  {
+    title: "U23 World Cup 2026 wrap",
+    url: "https://fiba3x3.com/en/news/2026/lithuania-and-usa-win-fiba-3x3-u23-world-cup-2026.html",
+    usedFor: "Bronze, podium, Serbia 22–20 in overtime.",
+  },
+  {
+    title: "U23 World Cup day one",
+    url: "https://fiba3x3.com/en/news/2026/australia-men-and-spain-women-shine-on-day-1-of-the-fiba-3x3-u23-world-cup-2026.html",
+    usedFor: "Biwer against Poland and the France overtime free throw.",
+  },
+  {
+    title: "Wuhan event",
+    url: "https://play.fiba3x3.com/events/01294141-c635-46c3-a536-8c73e22ade04",
+    usedFor: "Record, individual scoring and rebounds.",
+  },
+  {
+    title: "Basketball Australia, Wuhan roster",
+    url: "https://www.australia.basketball/news/4576456/australias-3x3-young-guns-chase-world-cup-glory",
+    usedFor: "The four and coach Shane McDonald. 19th seed. No captain named.",
+  },
+  {
+    title: "FIBA 3x3 U23 World Cup 2026, player and team photos",
+    url: "https://fiba3x3.com/2026/u23worldcup/photos/Events%2F2026%2F3x3+Events%2F3x3+Cups%2F2026.09.15+-+U23+World+Cup+-+Wuhan+Shi%2C+Hubei+(01294141-C635-46C3-A536-8C73E22ADE04)%2FContent+day%2FPlayer+and+Team+photos",
+    usedFor: "Event portraits of Mahoney 7, Phillips 10 and Craig 1, and the official team photograph. Biwer's matching standing portrait was not in the album.",
+  },
+  {
+    title: "Basketball Australia, 2026 FIBA U23 3x3 World Cup gallery",
+    url: "https://www.australia.basketball/gallery/4584146/2026-fiba-u23-3x3-world-cup",
+    usedFor: "Action stills of Biwer, Mahoney, Phillips and Craig. Women's frames in the same gallery are not assigned to the men.",
+  },
+  {
+    title: "Youth Nations League qualification",
+    url: "https://www.wnbl.com.au/news/wnbl-pair-help-aussies-qualify-for-world-cup",
+    usedFor: "Singapore campaign qualified the men. Wording kept to conference winners.",
+  },
+  {
+    title: "FIBA 2025 commercial note",
+    url: "https://fiba3x3.com/en/news/2026/record-media-value-broadcast-reach-and-engagement-showcase-stunning-momentum.html",
+    usedFor: "Audience age, views, territories, follower count. Circuit figures, not Perth's.",
+  },
+  {
+    title: "Paris 2024",
+    url: "https://fiba3x3.com/en/news/2024/fiba-celebrates-the-unprecedented-success-of-3x3-basketball-at-paris-2024.html",
+    usedFor: "132 million views, Concorde crowds.",
+  },
+  {
+    title: "Prize money annex",
+    url: "https://fiba3x3.com/docs/annex-2-fiba-3x3-mens-pro-handbook-prize-money.pdf",
+    usedFor: "Challenger and World Tour winner cheques.",
+  },
+];
+
+export function getPlayer(slug: string) {
+  return players.find((player) => player.slug === slug);
+}
+
+export function clipsFor(slug: string) {
+  return clips.filter((clip) => clip.players.includes(slug));
+}
+
+export function youtubeEmbed(id: string, options?: { start?: number | null; end?: number | null; autoplay?: boolean; controls?: boolean }) {
+  const params = new URLSearchParams({
+    rel: "0",
+    modestbranding: "1",
+    playsinline: "1",
+  });
+  if (options?.autoplay) {
+    params.set("autoplay", "1");
+    params.set("mute", "1");
+    params.set("loop", "1");
+    params.set("playlist", id);
+    params.set("controls", options.controls === false ? "0" : "1");
+    params.set("disablekb", "1");
+    params.set("iv_load_policy", "3");
+  } else {
+    params.set("controls", "1");
+  }
+  if (options?.start != null) params.set("start", String(options.start));
+  if (options?.end != null) params.set("end", String(options.end));
+  return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+}
