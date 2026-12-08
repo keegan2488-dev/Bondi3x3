@@ -29,9 +29,9 @@ export default function HomePage() {
       <main>
         <Hero />
         <RosterTeaser />
-        <Jersey />
         <Plan />
         <Malaysia />
+        <Jersey />
         <Partner />
       </main>
       <Footer />

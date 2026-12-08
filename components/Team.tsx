@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { moments, players } from "@/content/site";
+import { players } from "@/content/site";
 import { Dialog } from "./Dialog";
 import { Photo, cardWidths, wideWidths } from "./Photo";
 import { PlayerView } from "./PlayerView";
@@ -18,10 +18,6 @@ export function Team() {
           Biwer. Mahoney. Phillips. Craig.
         </h2>
         <p className="lede">Australia&apos;s first four men. Updated 6 December 2026.</p>
-        <figure className="team-shot">
-          <img src={moments.team.src} alt={moments.team.alt} />
-          <figcaption className="mono">{moments.team.caption}</figcaption>
-        </figure>
         <figure className="team-shot team-celebration">
           <Photo
             name="celebration"
@@ -29,7 +25,7 @@ export function Team() {
             sizes="(min-width: 900px) 1040px, 100vw"
             widths={wideWidths}
           />
-          <figcaption className="mono">Craig, 1, in the huddle. Photos: FIBA.</figcaption>
+          <figcaption className="mono">Photos: FIBA.</figcaption>
         </figure>
         <div className="card-grid" style={{ marginTop: "1.6rem" }}>
           {players.map((player) => (

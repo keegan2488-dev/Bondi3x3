@@ -39,11 +39,11 @@ export function RosterTeaser() {
             ) : null,
           )}
         </div>
-        <p className="hero-actions">
-          <a className="btn btn-ocean" href="/roster/">
-            Our story
-          </a>
-        </p>
+        <a className="story-cta" href="/roster/">
+          <span className="story-cta-kicker">Wuhan 2026 · 19th seed to bronze</span>
+          <span className="story-cta-title">Read our bronze medal story</span>
+          <span className="story-cta-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ import { Growth } from "@/components/Story";
 
 export const metadata: Metadata = {
   title: "3x3",
-  description: "What 3x3 basketball is: a young, fast-growing Olympic sport, the FIBA 3x3 Pro Circuit, and the season calendar.",
+  description: "What 3x3 basketball is: a rapidly growing Olympic sport, the FIBA 3x3 Pro Circuit, and the season calendar.",
 };
 
 export default function ThreeByThreePage() {

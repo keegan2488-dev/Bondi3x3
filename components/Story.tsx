@@ -17,7 +17,7 @@ export function Growth() {
     <Film id="uIjRsOMMUAA" poster="/video/uIjRsOMMUAA.jpg" labelledBy="growth-title" anchor="growth">
       <p className="eyebrow">The eyeballs</p>
       <h2 className="display" id="growth-title">
-        A young sport, already loud.
+        A rapidly growing sport, already loud.
       </h2>
       <div className="stat-grid">
         {growthShown.map((stat) => (
@@ -129,7 +129,6 @@ export function Wuhan() {
             sizes="(min-width: 900px) 36vw, 100vw"
             widths={wideWidths}
           />
-          <figcaption className="mono">Mahoney, 7. Serbia 17, Australia 18. Photos: FIBA.</figcaption>
         </figure>
         <figure>
           <Photo
@@ -138,9 +137,9 @@ export function Wuhan() {
             sizes="(min-width: 900px) 36vw, 100vw"
             widths={wideWidths}
           />
-          <figcaption className="mono">The drive against Serbia. Photos: FIBA.</figcaption>
         </figure>
       </div>
+      <p className="mono photo-credit">Photos: FIBA.</p>
       <ol className="wuhan-path">
         {worldCup.path.map((step) => (
           <li key={step}>{step}</li>
