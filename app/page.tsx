@@ -5,7 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Circuit } from "@/components/Circuit";
 import { Road } from "@/components/Road";
 import { Season } from "@/components/Season";
-import { Achieved, Growth, Jersey, Malaysia, Partner, What } from "@/components/Story";
+import { Growth, Jersey, Malaysia, Partner, What } from "@/components/Story";
 import { Team } from "@/components/Team";
 
 const structuredData = {
@@ -30,7 +30,6 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <Achieved />
         <Team />
         <What />
         <Growth />

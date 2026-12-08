@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Wordmark } from "./Logo";
 
 const links = [
-  ["#achieved", "Bronze"],
   ["#team", "The four"],
   ["#game", "The game"],
   ["#jersey", "Jersey"],

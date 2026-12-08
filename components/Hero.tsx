@@ -15,13 +15,12 @@ export function Hero() {
       <Wordmark className="hero-lockup" />
       <p className="eyebrow">{brand.lead}</p>
       <h1 className="display" id="hero-title">
-        The four highest-ranked men in Australian 3x3.
+        Meet Australia&apos;s newest pro 3x3 team.
       </h1>
-      <p className="lede">Bronze in Wuhan. 19th seed. 6–1. Serbia, 22–20, overtime.</p>
-      <p className="theme-line">{brand.theme}</p>
+      <p className="lede">Globally tested, ready to build.</p>
       <div className="hero-actions">
         <a className="btn btn-ocean" href="#partner">
-          Back the circuit
+          Ride with us
         </a>
         <a className="btn btn-line" href="#team">
           The four

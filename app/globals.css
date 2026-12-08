@@ -6,7 +6,7 @@
   --color-panel: #0B1118;
   --color-line: #1A2633;
   --color-sand: #F2EFE8;
-  --color-ink: #2c3036;
+  --color-ink: #05070A;
   --color-ocean: #1F7FB8;
   --font-display: var(--font-barlow), "Arial Narrow", Impact, sans-serif;
   --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
@@ -87,11 +87,11 @@ body {
 }
 
 .eyebrow {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   margin: 0 0 0.8rem;
   color: #1F7FB8;
 }
@@ -107,6 +107,7 @@ body {
 .display {
   font-family: var(--font-display);
   font-weight: 800;
+  font-style: italic;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   line-height: 0.88;
@@ -117,8 +118,9 @@ body {
 }
 
 .hero .display {
-  font-size: clamp(2.35rem, 4.6vw, 4.15rem);
-  max-width: 16ch;
+  font-size: clamp(3.5rem, 8.3vw, 7.5rem);
+  line-height: 0.87;
+  max-width: 12ch;
 }
 
 .on-navy .display {
@@ -138,7 +140,7 @@ body {
   font-weight: 450;
   font-size: clamp(1.5rem, 3vw, 2.05rem);
   line-height: 1.25;
-  color: #0A3D62;
+  color: #F2EFE8;
   margin: 0;
 }
 
@@ -153,7 +155,7 @@ body {
   letter-spacing: 0.01em;
   border: 1px dashed rgb(10 61 98 / 0.45);
   padding: 0.45rem 0.6rem;
-  color: #0A3D62;
+  color: #F2EFE8;
   background: rgb(31 127 184 / 0.18);
 }
 
@@ -622,7 +624,7 @@ body {
   font-size: clamp(2.8rem, 5vw, 4rem);
   line-height: 0.85;
   letter-spacing: 0.02em;
-  color: #0A3D62;
+  color: #1F7FB8;
   margin: 0;
 }
 
@@ -1017,7 +1019,7 @@ body {
   max-height: min(92svh, 980px);
   overflow: auto;
   background: rgb(242 239 232 / 0.86);
-  color: #2c3036;
+  color: #05070A;
   padding: 1.25rem;
   position: relative;
   border-radius: 28px;
@@ -1162,7 +1164,7 @@ body {
 .form select,
 .form textarea {
   font: inherit;
-  color: #2c3036;
+  color: #05070A;
   background: white;
   border: 1px solid rgb(10 61 98 / 0.25);
   padding: 0.7rem 0.75rem;

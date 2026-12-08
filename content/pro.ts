@@ -27,17 +27,11 @@ export type CalEvent = {
 export const proCalendarUrl = "https://worldtour.fiba3x3.com/2026/";
 export const challengersUrl = "https://worldtour.fiba3x3.com/2026/challengers";
 
-export const bronzeWatch = {
-  url: "https://www.youtube.com/watch?v=7zguFKU-Dag",
-  label: "Watch the bronze medal game",
-};
-
-export const underdog = {
-  proud: "We knocked off sides who train together in academies. We just met up. The sky is the limit.",
-  line: "Not one training session together. All four of us are moving to Perth.",
-  move: "The backing we want is the Pro Circuit. World Tour and Challengers. Not only the national-team window.",
-  ask: "Back us to play the FIBA 3x3 Pro Circuit.",
-};
+/** Brand guide v2: invite, never sell. A pro team, a Perth base, an open invitation. */
+export const opportunity = [
+  "We're at the start, and that's the opportunity. A partner who joins now helps shape the team, the brand and the story from the very first season.",
+  "In 2027 we play the FIBA 3x3 Pro Circuit, World Tour and Challengers, in front of FIBA's global audience. Can we show you what backing the swell looks like for your company?",
+];
 
 /**
  * N3XT / Camaleonic, FIBA 3x3 World Tour Uniform Sponsorship Valuation, season 2025.
@@ -54,7 +48,12 @@ export const jersey = {
     { figure: "€480–630k", label: "Top-10 front jersey, a season, all digital" },
     { figure: "€30–40k", label: "That front jersey, per event" },
   ],
-  places: ["Front of the jersey", "Back of the jersey", "The shorts"],
+  places: [
+    "Jersey front, upper right. One colour, the same on every player",
+    "Shorts, right leg. One colour",
+    "Arm sleeves. The same on both arms and every player",
+    "Jersey back. To be confirmed with FIBA",
+  ],
   reach:
     "With the right support we grow the socials and the profile. The reach we are chasing runs through Basketball Australia and FIBA tagging and reposting the crew.",
   caveat:
@@ -99,7 +98,7 @@ export const circuit = {
     who: "Where we are going",
     items: ["World Tour", "Challengers", "Prize money"],
   },
-  point: "We are the Australian group. The ask is backing to play the private circuit as a pro team.",
+  point: "We are the Australian group, building a pro team to play the private circuit.",
   points:
     "Pro Circuit results pay individual ranking points. The best nine events in twelve months build the ranking, and that ranking is how Australia's standing moves. The players are national-team athletes. Perth Swell is not an Olympic pathway.",
   pointsSource: "FIBA 3x3 individual ranking page.",

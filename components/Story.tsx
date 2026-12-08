@@ -1,5 +1,5 @@
 import { growthStats, penang, rules } from "@/content/site";
-import { bronzeWatch, jersey, underdog, viewership } from "@/content/pro";
+import { jersey, opportunity, viewership } from "@/content/pro";
 import { Count } from "./Count";
 import { Countdown } from "./Countdown";
 import { Film } from "./Film";
@@ -106,48 +106,6 @@ export function Jersey() {
   );
 }
 
-export function Achieved() {
-  return (
-    <Film id="7_h8azo3xJg" poster="/video/7_h8azo3xJg.jpg" labelledBy="achieved-title" anchor="achieved">
-      <p className="eyebrow">Wuhan</p>
-      <h2 className="display" id="achieved-title">
-        19th seed. Bronze.
-      </h2>
-      <p className="lede">6–1. Serbia, 22–20, overtime.</p>
-      <div className="serbia-row">
-        <figure>
-          <Photo
-            name="layup"
-            alt="Will Mahoney, jersey 7, finishes in the bronze medal game. Serbia 17, Australia 18, 1:37. Photos: FIBA."
-            sizes="(min-width: 900px) 36vw, 100vw"
-            widths={wideWidths}
-          />
-          <figcaption className="mono">Mahoney, 7. Serbia 17, Australia 18. Photos: FIBA.</figcaption>
-        </figure>
-        <figure>
-          <Photo
-            name="drive"
-            alt="Australia on the drive against Serbia 11 in the bronze medal game in Wuhan. Photos: FIBA."
-            sizes="(min-width: 900px) 36vw, 100vw"
-            widths={wideWidths}
-          />
-          <figcaption className="mono">The drive against Serbia. Photos: FIBA.</figcaption>
-        </figure>
-      </div>
-      <p className="lede">{underdog.proud}</p>
-      <p className="lede">{underdog.line}</p>
-      <div className="hero-actions">
-        <a className="btn btn-ocean" href={bronzeWatch.url} target="_blank" rel="noreferrer">
-          {bronzeWatch.label}
-        </a>
-        <a className="btn btn-line" href="#partner">
-          Back the circuit
-        </a>
-      </div>
-    </Film>
-  );
-}
-
 export function Malaysia() {
   return (
     <Film id="Ucup_EP5ZBM" poster="/video/Ucup_EP5ZBM.jpg" labelledBy="malaysia-title" anchor="malaysia">
@@ -169,7 +127,7 @@ export function Malaysia() {
       </div>
       <p className="hero-actions">
         <a className="btn btn-ocean" href="#partner">
-          Back the circuit
+          Ride with us
         </a>
       </p>
     </Film>
@@ -181,12 +139,15 @@ export function Partner() {
     <Film id="rsZ5DsYbrNc" poster="/video/rsZ5DsYbrNc.jpg" labelledBy="partner-title" anchor="partner" backdrop="celebration">
       <div className="partner-copy">
         <Badge className="partner-mark" alt="PERTH SWELL" />
-        <p className="eyebrow">The ask</p>
+        <p className="eyebrow">Join the swell</p>
         <h2 className="display" id="partner-title">
-          Back the Pro Circuit.
+          Ride with us.
         </h2>
-        <p className="lede">{underdog.ask}</p>
-        <p className="lede">{underdog.move}</p>
+        {opportunity.map((line) => (
+          <p key={line} className="lede">
+            {line}
+          </p>
+        ))}
       </div>
       <div className="glass form-panel">
         <PartnerForm />
