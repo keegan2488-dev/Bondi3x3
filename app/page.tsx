@@ -2,11 +2,9 @@ import { brand, players, siteUrl, worldCup } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Circuit } from "@/components/Circuit";
-import { Road } from "@/components/Road";
-import { Season } from "@/components/Season";
-import { Achieved, Growth, Jersey, Malaysia, Partner, What } from "@/components/Story";
-import { Team } from "@/components/Team";
+import { Plan } from "@/components/Plan";
+import { RosterTeaser } from "@/components/RosterTeaser";
+import { Jersey, Malaysia, Partner } from "@/components/Story";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -30,15 +28,10 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <Achieved />
-        <Team />
-        <What />
-        <Growth />
-        <Jersey />
-        <Circuit />
-        <Season />
-        <Road />
+        <RosterTeaser />
+        <Plan />
         <Malaysia />
+        <Jersey />
         <Partner />
       </main>
       <Footer />

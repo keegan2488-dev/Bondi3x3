@@ -32,7 +32,7 @@ export default async function PlayerPage({ params }: Props) {
       <main className="section" id="top">
         <div className="wrap">
           <p>
-            <a href="/#team">Back to the crew</a>
+            <a href="/roster/">Back to the four</a>
           </p>
           <PlayerView player={player} />
         </div>

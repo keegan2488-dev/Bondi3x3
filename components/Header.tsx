@@ -4,14 +4,11 @@ import { useState } from "react";
 import { Wordmark } from "./Logo";
 
 const links = [
-  ["#achieved", "Bronze"],
-  ["#team", "The four"],
-  ["#game", "The game"],
-  ["#jersey", "Jersey"],
-  ["#circuit", "Circuit"],
-  ["#calendar", "Calendar"],
-  ["#road", "Swell"],
-  ["#malaysia", "Malaysia"],
+  ["/roster/", "Our story"],
+  ["/#jersey", "Jersey"],
+  ["/#plan", "The plan"],
+  ["/#malaysia", "Malaysia"],
+  ["/3x3/", "3x3"],
 ];
 
 export function Header() {
@@ -19,7 +16,7 @@ export function Header() {
 
   return (
     <header className="site-header on-navy glass-bar">
-      <a href="#top" aria-label="PERTH SWELL, back to top">
+      <a href="/" aria-label="PERTH SWELL, home">
         <Wordmark alt="" />
       </a>
       <nav className="site-nav" aria-label="Page">
@@ -29,7 +26,7 @@ export function Header() {
           </a>
         ))}
       </nav>
-      <a className="btn btn-ocean header-cta" href="#partner">
+      <a className="btn btn-ocean header-cta" href="/#partner">
         Partner
       </a>
       <button
@@ -48,7 +45,7 @@ export function Header() {
               {label}
             </a>
           ))}
-          <a href="#partner" onClick={() => setOpen(false)}>
+          <a href="/#partner" onClick={() => setOpen(false)}>
             Partner with us
           </a>
         </nav>

@@ -14,7 +14,7 @@ export function Footer() {
             <a href={`mailto:${brand.enquiryEmail}`}>{brand.enquiryEmail}</a>
           </p>
           <p>
-            <a href="#partner">Partner with us</a>
+            <a href="/#partner">Partner with us</a>
           </p>
         </div>
         <div>

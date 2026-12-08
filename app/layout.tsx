@@ -6,6 +6,7 @@ import "./globals.css";
 const barlow = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["700", "800"],
+  style: ["normal", "italic"],
   variable: "--font-barlow",
   display: "swap",
 });
@@ -32,7 +33,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 const description =
-  "Perth Swell is a professional 3x3 team. Australia's four highest-ranked men. World Cup bronze. Ride the swell.";
+  "Perth Swell is a professional 3x3 team built in Perth. Australia's four highest-ranked men. Globally tested, ready to build.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

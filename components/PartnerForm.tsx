@@ -48,7 +48,7 @@ export function PartnerForm() {
         <textarea name="message" rows={4} required />
       </label>
       <button className="btn btn-ocean" type="submit">
-        Join the crew
+        Join the swell
       </button>
       {note ? <p role="status">{note}</p> : null}
       <p>
