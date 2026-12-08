@@ -1135,8 +1135,8 @@ export const penang = {
   venueSource: "Invitation PDF. The February email did not attach a new pack, so treat the venue as the last written one.",
   facts: [
     { label: "Field", value: "12-team invitational" },
-    { label: "Prize pool", value: "CHF 100,000" },
-    { label: "Entry", value: "USD 20,000" },
+    { label: "Prize pool", value: "About A$190,000 (CHF 100,000)" },
+    { label: "Entry", value: "About A$31,000 (USD 20,000)" },
     { label: "Circuit slots", value: "Up to 11 FIBA Challenger or World Tour places" },
   ],
   entryNote:

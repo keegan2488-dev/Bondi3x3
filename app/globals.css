@@ -2240,3 +2240,30 @@ body {
 .page-intro {
   padding-top: clamp(6rem, 12vw, 9rem);
 }
+
+.plan-grid { margin-top: 1.6rem; align-items: start; }
+@media (min-width: 960px) {
+  .plan-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+.plan-list { margin-top: 0; }
+.plan-list li.dim strong { color: rgb(242 239 232 / 0.7); }
+.plan-list li.dim span { color: rgb(242 239 232 / 0.6); }
+.map-dot.hosted { fill: #1F7FB8; fill-opacity: 0.25; }
+.map-arc.dim { stroke-opacity: 0.18; }
+.map-city.dim { fill: rgb(242 239 232 / 0.6); }
+.map-label.dim { fill: rgb(242 239 232 / 0.65); }
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+  font-size: 0.8125rem;
+  color: rgb(242 239 232 / 0.75);
+}
+.key-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.35rem; vertical-align: -1px; }
+.key-dot.on { background: rgb(31 127 184 / 0.75); }
+.key-dot.hosted { background: rgb(31 127 184 / 0.3); }
+@media (max-width: 959px) { .plan-map { order: 0; } }
+
+.teaser-cards { margin-top: 1.2rem; }
+.teaser-photo picture, .teaser-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }

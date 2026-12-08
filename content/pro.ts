@@ -80,12 +80,12 @@ export const viewership = [
   { figure: "10m+", label: "Social followers, up 20%" },
 ];
 
-/** Annex 2, 12 Mar 2026. USD, team cheque for first place. */
+/** Annex 2, 12 Mar 2026. USD team cheque for first place, shown in AUD at USD 1 = AUD 1.55. */
 export const prizes = [
-  { figure: "$20k", label: "Challenger winner" },
-  { figure: "$40k", label: "World Tour Masters" },
-  { figure: "$50k", label: "World Tour Opener" },
-  { figure: "$60k", label: "World Tour Final" },
+  { figure: "A$31k", label: "Challenger winner (USD 20k)" },
+  { figure: "A$62k", label: "World Tour Masters winner (USD 40k)" },
+  { figure: "A$77.5k", label: "World Tour Opener winner (USD 50k)" },
+  { figure: "A$93k", label: "World Tour Final winner (USD 60k)" },
 ];
 
 /**
@@ -94,8 +94,8 @@ export const prizes = [
  * apply to an Australian side.
  */
 export const travelFees = [
-  { figure: "$2,500", label: "FIBA travel fee, inside Oceania" },
-  { figure: "$5,500", label: "FIBA travel fee, intercontinental" },
+  { figure: "A$3,900", label: "FIBA travel fee, inside Oceania (USD 2,500)" },
+  { figure: "A$8,500", label: "FIBA travel fee, intercontinental (USD 5,500)" },
 ];
 
 export const circuit = {
@@ -190,41 +190,36 @@ export const proCountryCount = new Set(proEvents.map((event) => event.country)).
 export const calendarMonths = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /**
- * 2027 plan: attack the Asian Challengers. Countries and events follow the 2027 route in the
- * team plan, built on the 2026 calendar. FIBA has not published 2027 dates yet.
+ * 2027 plan: attack the Asian Challengers. Countries are those that hosted a FIBA 3x3
+ * Challenger, World Tour event, Quest or SuperLeague in 2026 (Teamup Pro calendar and the
+ * case study). Lines go to countries, not cities, because the 2027 calendar will move.
+ * route: true = on our 2027 route in the team plan.
  */
 export const plan = {
   headline: "Attack the Asian Challengers.",
-  lede: "Asia hosted 16 of the 28 men's Challengers in 2026, and they lead to the World Tour. In 2027 we take them on, country by country, from our base in Perth.",
-  note: "Built on the 2026 calendar. FIBA publishes the 2027 dates later, and every start is subject to entry.",
+  lede: "Asia hosted 16 of the 28 men's Challengers in 2026, and most of the World Tour. In 2027 we take them on, country by country, from our base in Perth.",
+  note: "Cities are where events ran in 2026. FIBA publishes the 2027 calendar later, and every start is subject to entry.",
   stats: [
-    { figure: "~10", label: "Challengers planned" },
-    { figure: "8", label: "Countries in Asia" },
+    { figure: "~10", label: "Challengers planned for 2027" },
+    { figure: "15", label: "Asian countries hosting events in 2026" },
     { figure: "1", label: "Home base, Perth" },
   ],
+  home: { name: "Perth", lon: 115.86, lat: -31.95 },
   countries: [
-    { country: "China", events: "Hengqin, Xi'an and Beijing Challengers. Shanghai Quests" },
-    { country: "Japan", events: "Shibuya, Uenohara and Aichi Challengers" },
-    { country: "Mongolia", events: "Sukhbaatar and Sansar Challengers" },
-    { country: "Singapore", events: "Lion City and Singapore Challengers" },
-    { country: "Philippines", events: "Manila Challenger" },
-    { country: "South Korea", events: "Hongcheon Challenger" },
-    { country: "Chinese Taipei", events: "Kaohsiung Challenger" },
-    { country: "Malaysia", events: "Penang SuperLeague, to be confirmed" },
-  ],
-  cities: [
-    { name: "Perth", lon: 115.86, lat: -31.95, home: true },
-    { name: "Penang", lon: 100.33, lat: 5.41 },
-    { name: "Singapore", lon: 103.82, lat: 1.35 },
-    { name: "Manila", lon: 120.98, lat: 14.6 },
-    { name: "Kaohsiung", lon: 120.31, lat: 22.63 },
-    { name: "Hengqin", lon: 113.53, lat: 22.13 },
-    { name: "Shanghai", lon: 121.47, lat: 31.23 },
-    { name: "Xi'an", lon: 108.94, lat: 34.34 },
-    { name: "Beijing", lon: 116.4, lat: 39.9 },
-    { name: "Ulaanbaatar", lon: 106.92, lat: 47.89 },
-    { name: "Hongcheon", lon: 127.89, lat: 37.7 },
-    { name: "Tokyo", lon: 139.69, lat: 35.68 },
-    { name: "Aichi", lon: 136.91, lat: 35.18 },
+    { country: "China", lon: 108, lat: 34, route: true, cities: "Hengqin, Xi'an, Hanchuan, Beijing, Chengdu, Shanghai, Deqing, Shaoxing", side: "left" },
+    { country: "Japan", lon: 138.5, lat: 36.2, route: true, cities: "Shibuya, Uenohara, Aichi, Utsunomiya, Kyoto", side: "right" },
+    { country: "Mongolia", lon: 104, lat: 46.5, route: true, cities: "Ulaanbaatar, Sukhbaatar, Darkhan, Sansar", side: "right" },
+    { country: "Singapore", lon: 103.8, lat: 1.35, route: true, cities: "Lion City and Singapore Challengers, Singapore Quests", side: "right" },
+    { country: "Philippines", lon: 122, lat: 12.5, route: true, cities: "Manila", side: "right" },
+    { country: "South Korea", lon: 128, lat: 36.5, route: true, cities: "Hongcheon", side: "left" },
+    { country: "Chinese Taipei", lon: 121, lat: 23.7, route: true, cities: "Kaohsiung", side: "right" },
+    { country: "Malaysia", lon: 101.7, lat: 3.8, route: true, cities: "Penang, Kuala Lumpur, Johor Bahru", side: "left" },
+    { country: "Hong Kong", lon: 114.2, lat: 22.3, route: false, cities: "Hong Kong", side: "left" },
+    { country: "Macau", lon: 113.5, lat: 22.2, route: false, cities: "Macau", side: "left" },
+    { country: "Indonesia", lon: 117, lat: -1.5, route: false, cities: "Batam", side: "right" },
+    { country: "Thailand", lon: 101, lat: 15, route: false, cities: "Thailand 3x3 Series", side: "left" },
+    { country: "India", lon: 79, lat: 22, route: false, cities: "India 3x3 Quests", side: "left" },
+    { country: "UAE", lon: 54.4, lat: 24, route: false, cities: "Dubai", side: "right" },
+    { country: "Bahrain", lon: 50.55, lat: 26.05, route: false, cities: "Manama", side: "right" },
   ],
 };

@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Plan } from "@/components/Plan";
+import { RosterTeaser } from "@/components/RosterTeaser";
 import { Jersey, Malaysia, Partner } from "@/components/Story";
 
 const structuredData = {
@@ -27,6 +28,7 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
+        <RosterTeaser />
         <Jersey />
         <Plan />
         <Malaysia />

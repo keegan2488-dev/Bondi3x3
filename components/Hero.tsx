@@ -23,7 +23,7 @@ export function Hero() {
           Ride with us
         </a>
         <a className="btn btn-line" href="/roster/">
-          Meet the four
+          Our story
         </a>
       </div>
     </Film>
