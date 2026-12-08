@@ -14,7 +14,7 @@ const structuredData = {
   name: brand.name,
   sport: "3x3 basketball",
   url: siteUrl,
-  description: "Australia's four highest-ranked men. One coast-to-court mission.",
+  description: brand.positioning,
   athlete: players.map((player) => ({
     "@type": "Person",
     name: player.officialName,

@@ -10,7 +10,7 @@ const links = [
   ["#jersey", "Jersey"],
   ["#circuit", "Circuit"],
   ["#calendar", "Calendar"],
-  ["#road", "LA28"],
+  ["#road", "Swell"],
   ["#malaysia", "Malaysia"],
 ];
 

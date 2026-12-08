@@ -56,7 +56,7 @@ export const jersey = {
   ],
   places: ["Front of the jersey", "Back of the jersey", "The shorts"],
   reach:
-    "With the right support we grow the socials and the profile. The reach we are chasing runs through Basketball Australia, FIBA and the Olympic channels tagging and reposting the crew.",
+    "With the right support we grow the socials and the profile. The reach we are chasing runs through Basketball Australia and FIBA tagging and reposting the crew.",
   caveat:
     "A circuit benchmark, not a Perth Swell return. Measured on YouTube, then scaled across digital. Television is not in the number. Signage income stays with the team. Athletic apparel, footwear, energy drinks, hard alcohol, online casino and basketballs stay with FIBA.",
 };
@@ -91,7 +91,7 @@ export const circuit = {
     kicker: "Federation",
     title: "The national team",
     who: "Basketball Australia",
-    items: ["Nations League", "World Cups", "Olympics"],
+    items: ["Nations League", "World Cups", "National team"],
   },
   private: {
     kicker: "Private circuit",
@@ -101,16 +101,19 @@ export const circuit = {
   },
   point: "We are the Australian group. The ask is backing to play the private circuit as a pro team.",
   points:
-    "Pro Circuit results pay individual ranking points. The best nine events in twelve months build the ranking. The federation table on 1 December 2027 sets five Olympic places.",
-  pointsSource:
-    "FIBA 3x3 individual ranking page, and FIBA, 11 Dec 2025, how to qualify for 3x3 at LA 2028.",
+    "Pro Circuit results pay individual ranking points. The best nine events in twelve months build the ranking, and that ranking is how Australia's standing moves. The players are national-team athletes. Perth Swell is not an Olympic pathway.",
+  pointsSource: "FIBA 3x3 individual ranking page.",
 };
 
 export const road = [
-  { when: "Now", title: "The four", text: "Bronze in Wuhan. Based in Perth." },
-  { when: "The circuit", title: "Pro team", text: "Challengers and the World Tour." },
-  { when: "LA 2028", title: "12 teams a side", text: "16–22 July. Sepulveda Basin. A place we are chasing." },
-  { when: "Brisbane 2032", title: "Home Games", text: "The Games we are building toward." },
+  { when: "Now", title: "A pro team", text: "Perth Swell plays the FIBA 3x3 Pro Circuit." },
+  { when: "Points", title: "The ranking", text: "Earn as many FIBA ranking points as we can. That lifts Australia's standing." },
+  { when: "Reps", title: "The court", text: "High-level games for the four. More of them." },
+  {
+    when: "Home",
+    title: "Basketball Australia",
+    text: "A partnership for formal training and facilities. The players are national-team athletes. The team is not an Olympic pathway.",
+  },
 ];
 
 export const events: CalEvent[] = [

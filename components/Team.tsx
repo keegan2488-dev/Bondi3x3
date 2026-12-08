@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { moments, players } from "@/content/site";
 import { Dialog } from "./Dialog";
+import { Photo, cardWidths, wideWidths } from "./Photo";
 import { PlayerView } from "./PlayerView";
 
 export function Team() {
@@ -21,6 +22,15 @@ export function Team() {
           <img src={moments.team.src} alt={moments.team.alt} />
           <figcaption className="mono">{moments.team.caption}</figcaption>
         </figure>
+        <figure className="team-shot team-celebration">
+          <Photo
+            name="celebration"
+            alt="The team celebration in Wuhan. Devan Craig, jersey 1, is in the huddle. Photos: FIBA."
+            sizes="(min-width: 900px) 1040px, 100vw"
+            widths={wideWidths}
+          />
+          <figcaption className="mono">Craig, 1, in the huddle. Photos: FIBA.</figcaption>
+        </figure>
         <div className="card-grid" style={{ marginTop: "1.6rem" }}>
           {players.map((player) => (
             <a
@@ -34,9 +44,15 @@ export function Team() {
               }}
             >
               <div className="portrait has-photo">
-                <img className="mug" src={player.photo} alt={`${player.name}. ${player.photoCredit}.`} />
-                {player.actionPhoto ? (
-                  <img className="action" src={player.actionPhoto} alt="" />
+                <img className="mug" src={player.photo} alt="" />
+                {player.actionSet ? (
+                  <Photo
+                    className="action"
+                    name={player.actionSet}
+                    alt={player.actionAlt ?? `${player.name}. Photos: FIBA.`}
+                    sizes="(min-width: 1100px) 22vw, 46vw"
+                    widths={cardWidths}
+                  />
                 ) : null}
               </div>
               <h3 className="card-name">{player.name}</h3>

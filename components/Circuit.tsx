@@ -1,9 +1,12 @@
 import { circuit, prizes, travelFees } from "@/content/pro";
+import { Photo, wideWidths } from "./Photo";
 
 export function Circuit() {
   return (
     <section className="section circuit" id="circuit" aria-labelledby="circuit-title">
-      <div className="circuit-bg" aria-hidden="true" />
+      <div className="circuit-photo" aria-hidden="true">
+        <Photo name="drive" alt="" sizes="100vw" widths={wideWidths} />
+      </div>
       <div className="wrap on-navy">
         <p className="eyebrow">Two pathways</p>
         <h2 className="display" id="circuit-title">

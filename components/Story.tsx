@@ -5,6 +5,7 @@ import { Countdown } from "./Countdown";
 import { Film } from "./Film";
 import { Badge } from "./Logo";
 import { PartnerForm } from "./PartnerForm";
+import { Photo, wideWidths } from "./Photo";
 
 const growthShown = growthStats.filter((stat) =>
   ["Aged 13–34", "Video views, 2025", "Broadcast territories", "Views at Paris 2024"].includes(stat.label),
@@ -68,6 +69,14 @@ export function Jersey() {
         <h2 className="display" id="jersey-title">
           Your logo on the jersey.
         </h2>
+        <figure className="jersey-photo">
+          <Photo
+            name="dunk"
+            alt="Griffin Biwer, jersey 3, dunks at the FIBA 3x3 U23 World Cup in Wuhan. Photos: FIBA."
+            sizes="(min-width: 900px) 72vw, 100vw"
+            widths={wideWidths}
+          />
+        </figure>
         <p className="lede">{jersey.line}</p>
         <div className="money">
           {jersey.figures.map((item) => (
@@ -107,16 +116,22 @@ export function Achieved() {
       <p className="lede">6–1. Serbia, 22–20, overtime.</p>
       <div className="serbia-row">
         <figure>
-          <img
-            src="/media/wuhan-serbia-tied.jpg"
-            alt="Third-place game in Wuhan. Serbia 20, Australia 20, 14.1 seconds left. Biwer, jersey 3, is on the ball."
+          <Photo
+            name="layup"
+            alt="Will Mahoney, jersey 7, finishes in the bronze medal game. Serbia 17, Australia 18, 1:37. Photos: FIBA."
+            sizes="(min-width: 900px) 36vw, 100vw"
+            widths={wideWidths}
           />
+          <figcaption className="mono">Mahoney, 7. Serbia 17, Australia 18. Photos: FIBA.</figcaption>
         </figure>
         <figure>
-          <img
-            src="/media/wuhan-serbia-phillips.jpg"
-            alt="Phillips, jersey 10, and Mahoney, jersey 7, defend Serbia 11 in the bronze medal game."
+          <Photo
+            name="drive"
+            alt="Australia on the drive against Serbia 11 in the bronze medal game in Wuhan. Photos: FIBA."
+            sizes="(min-width: 900px) 36vw, 100vw"
+            widths={wideWidths}
           />
+          <figcaption className="mono">The drive against Serbia. Photos: FIBA.</figcaption>
         </figure>
       </div>
       <p className="lede">{underdog.proud}</p>
@@ -163,7 +178,7 @@ export function Malaysia() {
 
 export function Partner() {
   return (
-    <Film id="rsZ5DsYbrNc" poster="/video/rsZ5DsYbrNc.jpg" labelledBy="partner-title" anchor="partner">
+    <Film id="rsZ5DsYbrNc" poster="/video/rsZ5DsYbrNc.jpg" labelledBy="partner-title" anchor="partner" backdrop="celebration">
       <div className="partner-copy">
         <Badge className="partner-mark" alt="PERTH SWELL" />
         <p className="eyebrow">The ask</p>

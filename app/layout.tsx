@@ -32,7 +32,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 const description =
-  "Perth Swell, a 3x3 team. Australia's four highest-ranked men. World Cup bronze. Hunting LA 2028 and a home Games in Brisbane 2032.";
+  "Perth Swell is a professional 3x3 team. Australia's four highest-ranked men. World Cup bronze. Ride the swell.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "PERTH SWELL, a 3x3 team. Australia's four highest-ranked men. One coast-to-court mission.",
+        alt: "PERTH SWELL. Ride the swell.",
       },
     ],
   },

@@ -18,7 +18,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <p>Photos and footage courtesy of FIBA.</p>
+          <p>Photos: FIBA. Footage courtesy of FIBA.</p>
           <p className="mono">© {new Date().getFullYear()} {brand.name}</p>
         </div>
       </div>

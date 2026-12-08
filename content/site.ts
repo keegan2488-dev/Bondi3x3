@@ -17,9 +17,11 @@ export const formEndpoint =
 
 export const brand = {
   name: "PERTH SWELL",
+  lead: "Ride the swell.",
+  theme: "Build the swell. Ride the wave.",
   positioning:
-    "Australia's four highest-ranked men. One coast-to-court mission.",
-  taglines: ["Coast to Court", "Perth Swell"],
+    "A professional 3x3 team. Ranking points, high-level reps, and a Basketball Australia partnership.",
+  taglines: ["Ride the swell.", "Build the swell. Ride the wave."],
   enquiryEmail: "hello@perth3x3.com.au",
   enquiryEmailNote:
     "[DATA NEEDED: confirm this inbox exists before launch. The address follows the perth3x3.com.au domain and is not yet verified.]",
@@ -139,6 +141,8 @@ export type Player = {
   photoCredit: string;
   /** Wuhan still, only when the player is identified with confidence. */
   actionPhoto: string | null;
+  /** Responsive set in /public/media/u23, when a new FIBA frame is the card. */
+  actionSet: string | null;
   actionAlt: string | null;
   actionNote: string;
   withheld: WithheldClaim[];
@@ -278,11 +282,11 @@ export const players: Player[] = [
     photo: "/media/players/griffin-biwer-standing.jpg",
     photoCredit:
       "FIBA 3x3 U23 World Cup 2026, Games 17 Sep, image szza4ke0jtciaurk6ipb. Jersey 3, standing, ball in frame. No front-facing studio portrait with the ball on his hip was found.",
-    actionPhoto: "/media/action-griffin-dunk.jpg",
+    actionPhoto: "/media/u23/card-griffin-1200.jpg",
+    actionSet: "card-griffin",
     actionAlt:
-      "Griffin Biwer, jersey 3, hangs on the rim after a dunk at the FIBA 3x3 U23 World Cup in Wuhan, with the crowd on its feet.",
-    actionNote:
-      "Basketball Australia gallery, 2026 FIBA U23 3x3 World Cup. Jersey 3 and the buzz cut match the studio lineup and his FIBA headshot. Photo: Basketball Australia.",
+      "Griffin Biwer, jersey 3, dunks at the FIBA 3x3 U23 World Cup in Wuhan. Photos: FIBA.",
+    actionNote: "Official FIBA photograph, U23 World Cup, Wuhan 2026. Jersey 3. Photos: FIBA.",
     withheld: [],
   },
   {
@@ -402,11 +406,12 @@ export const players: Player[] = [
     ],
     photo: "/media/players/will-mahoney-u23.jpg",
     photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
-    actionPhoto: "/media/action-will-drive.jpg",
+    actionPhoto: "/media/u23/card-will-1200.jpg",
+    actionSet: "card-will",
     actionAlt:
-      "Will Mahoney, jersey 7, drives at the rim against Poland at the FIBA 3x3 U23 World Cup in Wuhan.",
+      "Will Mahoney, jersey 7, finishes in the bronze medal game against Serbia. The board reads Serbia 17, Australia 18, 1:37. Photos: FIBA.",
     actionNote:
-      "Basketball Australia gallery. Jersey 7, wavy hair and the bright orange shoes match the studio lineup, left to right number 7. Photo: Basketball Australia.",
+      "Official FIBA photograph, bronze medal game, U23 World Cup, Wuhan 2026. Jersey 7, name Mahoney on the back. Photos: FIBA.",
     withheld: [],
   },
   {
@@ -540,11 +545,11 @@ export const players: Player[] = [
     ],
     photo: "/media/players/keegan-phillips-u23.jpg",
     photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
-    actionPhoto: "/media/action-keegan-overtime.jpg",
+    actionPhoto: "/media/u23/card-keegan-1200.jpg",
+    actionSet: "card-keegan",
     actionAlt:
-      "Keegan Phillips, jersey 10, screams with his fists clenched in overtime at the FIBA 3x3 U23 World Cup in Wuhan, as Griffin Biwer celebrates beside him.",
-    actionNote:
-      "Basketball Australia gallery. Jersey 10 and the dark curls match the studio lineup and his FIBA headshot. The board behind them reads overtime. Photo: Basketball Australia.",
+      "Keegan Phillips, jersey 10, rises for a jump shot at the FIBA 3x3 U23 World Cup in Wuhan. Photos: FIBA.",
+    actionNote: "Official FIBA photograph, U23 World Cup, Wuhan 2026. Jersey 10. Photos: FIBA.",
     withheld: [notPublished.captain, notPublished.redBullSerbia, notPublished.wildcats],
   },
   {
@@ -640,11 +645,12 @@ export const players: Player[] = [
     ],
     photo: "/media/players/devan-craig-u23.jpg",
     photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
-    actionPhoto: "/media/action-devan-drive.jpg",
+    actionPhoto: "/media/u23/card-devan-1200.jpg",
+    actionSet: "card-devan",
     actionAlt:
-      "Devan Craig, jersey 1, drives at the rim against France at the FIBA 3x3 U23 World Cup in Wuhan. The thin moustache and left-calf tattoo match his studio portrait.",
+      "Devan Craig, jersey 1, in the team celebration at the FIBA 3x3 U23 World Cup in Wuhan. Photos: FIBA.",
     actionNote:
-      "Basketball Australia gallery. The singlet reads 1, his Wuhan number. The moustache and left-calf tattoo match the studio lineup, far right. Photo: Basketball Australia.",
+      "Official FIBA photograph, U23 World Cup, Wuhan 2026. The jersey in the huddle reads Craig, 1. Photos: FIBA.",
     withheld: [],
   },
 ];
@@ -931,7 +937,7 @@ export const rules = {
     { title: "The game is the content", text: "Ten minutes is a full story. It fits a lunch break, a feed, and a live hit." },
     { title: "The crowd is close", text: "FIBA plays it with non-stop music, often in the middle of a city. Paris put it on Place de la Concorde." },
     { title: "The audience is young", text: "About 70 percent of FIBA 3x3's 2025 audience was aged 13 to 34." },
-    { title: "It is already Olympic", text: "On the programme since Tokyo 2020, back at Paris 2024, scheduled again for LA 2028." },
+    { title: "A city team", text: "Named for a coast and built to play the Pro Circuit. The players are national-team athletes. The team is not an Olympic pathway." },
   ],
   citation:
     "FIBA 3x3 rules page (https://fiba3x3.com/en/rules.html) and the full rules valid 1 January 2026, approved by the FIBA Central Board on 4 December 2025 (https://fiba3x3.com/docs/fiba-3x3-basketball-rules-full-version.pdf). Articles 1, 1.2, 8 and 29, and the scoring summary: 10-minute period, first to 21, 12-second shot clock, one hoop, half court, overtime first to 2. One- and two-point field goals are on the same rules page.",
@@ -1156,12 +1162,12 @@ export const roadmap = [
   {
     when: "Next",
     title: "Challengers and the World Tour",
-    text: "[DATA NEEDED: the specific Challenger and World Tour targets after Penang]. The pro circuit is the point of the run. A national-team future sits behind that work. It is not a promise of LA 2028.",
+    text: "[DATA NEEDED: the specific Challenger and World Tour targets after Penang]. The pro circuit is the point of the run.",
   },
   {
     when: "The horizon",
-    title: "An Olympic game",
-    text: "3x3 is on the LA 2028 programme. These four are chasing that standard from here. Qualification is ahead of them, not behind them.",
+    title: "The ranking",
+    text: "More FIBA ranking points and more high-level reps. The players are national-team athletes. The team is not an Olympic pathway.",
   },
 ];
 
