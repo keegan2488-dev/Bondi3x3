@@ -2267,3 +2267,53 @@ body {
 
 .teaser-cards { margin-top: 1.2rem; }
 .teaser-photo picture, .teaser-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Plan: map and country list side by side, same height, aligned rows */
+.plan .plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .plan .plan-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.plan .plan-map {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.plan .plan-map svg {
+  max-height: none;
+  flex: 1;
+}
+
+.plan .plan-list {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid #1A2633;
+}
+
+.plan .plan-list li {
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  border-bottom: 1px solid #1A2633;
+}
+
+.plan .plan-list strong {
+  font-size: 1rem;
+}
+
+@media (min-width: 960px) {
+  .plan .plan-list { grid-auto-rows: 1fr; }
+}
