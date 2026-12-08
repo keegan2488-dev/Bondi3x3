@@ -1,6 +1,6 @@
-# PERTH 3x3
+# PERTH SWELL
 
-Sponsor site for PERTH 3x3: Australia's four highest-ranked men, based in Perth, and the run onto the FIBA circuit. One scrolling page, plus a profile for each player. Nothing on the site is for sale. There is no shop.
+Sponsor site for PERTH SWELL, a 3x3 team: Australia's four highest-ranked men, based in Perth, and the run onto the FIBA circuit. One scrolling page, plus a profile for each player. Nothing on the site is for sale. There is no shop. The domain is `perth3x3.com.au`.
 
 Editable copy, stats, rankings, tiers, Penang details and the clip list all live in [`content/site.ts`](content/site.ts).
 
@@ -53,7 +53,7 @@ The form posts Name, Company, Email, Phone, Interest (the tier) and Message. It 
 
 The enquiry address on the page is `hello@perth3x3.com.au`. That inbox is **not confirmed**. Create it, or change `brand.enquiryEmail` in `content/site.ts`, before launch.
 
-The deck button is a placeholder. Drop the PDF in `public/` (for example `public/perth-3x3-deck.pdf`) and set `brand.deckUrl` to that path.
+The deck button is a placeholder. Drop the PDF in `public/` (for example `public/perth-swell-deck.pdf`) and set `brand.deckUrl` to that path.
 
 ## Rankings, players, Penang, tiers
 
@@ -200,13 +200,13 @@ Research pack used while writing the page, plus the official pages re-checked fo
 - Play FIBA event stats for Wuhan, updated 5 Dec 2026.
 - Basketball Australia squad note, 15 Sep 2026. The four and coach Shane McDonald. No captain named.
 - Youth Nations League: stop finishes 1, 1, 1, 1, 3, 1. Conference winners who qualified for the World Cup. Not written as a gold medal. https://www.wnbl.com.au/news/wnbl-pair-help-aussies-qualify-for-world-cup
-- FIBA 2025 audience and broadcast note, 12 Mar 2026, and the Paris 2024 note. Circuit figures, not Perth's.
+- FIBA 2025 audience and broadcast note, 12 Mar 2026, and the Paris 2024 note. Circuit figures, not Perth Swell's.
 - Annex 2 prize money, 12 Mar 2026, and the N3XT 2025 uniform valuation (a World Tour benchmark, with the YouTube-only and 10× caveats on the page).
 - Penang dates: World Hoops email forwarded 19 Nov 2026, moving the event to 17–28 February 2027. The PDFs still say 11–21 January 2027. Prize pool CHF 100,000, entry USD 20,000, up to 11 Challenger or World Tour places, 12 teams.
 - Player detail, heights and histories: the December 2026 player-profile research, which cites each FIBA profile. Keegan's height is FIBA's 203 cm.
 - Email and Drive inventory of 7 Dec 2026 for what was confirmed and what was not (captaincy, Red Bull Serbia, Wildcats, Penang broadcast, brand files).
 
-Brand colours, type and the wordmark follow the approved Brand Guide v1 supplied with the build: navy `#0A2E4D`, sand `#F4F1EC`, ink `#2C3036`, ocean `#7EC4D9`. Ocean is used as text on navy (contrast about 7.1:1). It is not used as text on sand. Ink is not placed on navy. Type is Barlow Condensed, Inter, Newsreader italic and JetBrains Mono, loaded with `next/font`.
+Brand colours: background `#05070A`, panels `#0B1118`, primary `#0A3D62`, accent `#1F7FB8`, text `#F2EFE8`, dividers `#1A2633`. Accent is used for the wordmark, large figures and buttons. Small text stays off-white so it clears WCAG AA. Type is Barlow Condensed, Inter, Newsreader italic and JetBrains Mono, loaded with `next/font`.
 
 ## [DATA NEEDED]
 

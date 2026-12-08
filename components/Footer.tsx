@@ -7,7 +7,7 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div>
           <Wordmark tone="dark" />
-          <p>Play Perth.</p>
+          <p>Perth Swell.</p>
         </div>
         <div>
           <p>

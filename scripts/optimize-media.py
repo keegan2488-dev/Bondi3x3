@@ -72,9 +72,9 @@ def brand_card(size: tuple[int, int], dest: Path) -> None:
     margin = int(width * 0.08)
     draw.rectangle((0, 0, 8, height), fill=OCEAN)
     draw.text((margin, int(height * 0.22)), "COAST TO COURT", fill=OCEAN, font=eyebrow)
-    draw.text((margin, int(height * 0.32)), "PERTH", fill=SAND, font=display)
+    draw.text((margin, int(height * 0.32)), "PERTH SWELL", fill=SAND, font=display)
     # Outlined-style 3x3 sits beside the word on wide cards, under it on squares.
-    word = "PERTH"
+    word = "PERTH SWELL"
     word_width = draw.textlength(word, font=display)
     if width > height:
         draw.text((margin + word_width + 28, int(height * 0.34)), "3x3", fill=OCEAN, font=display_sm)

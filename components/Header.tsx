@@ -19,7 +19,7 @@ export function Header() {
 
   return (
     <header className="site-header on-navy glass-bar">
-      <a href="#top" aria-label="PERTH 3x3, back to top">
+      <a href="#top" aria-label="PERTH SWELL, back to top">
         <Wordmark tone="dark" />
       </a>
       <nav className="site-nav" aria-label="Page">

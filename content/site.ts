@@ -1,5 +1,5 @@
 /**
- * PERTH 3x3 — single source of editable content.
+ * PERTH SWELL — single source of editable content.
  *
  * Facts below are taken from the December 2026 research pack
  * (player profiles, growth notes, media list, source inventory)
@@ -16,20 +16,20 @@ export const formEndpoint =
   "https://formspree.io/f/YOUR_FORM_ID";
 
 export const brand = {
-  name: "PERTH 3x3",
+  name: "PERTH SWELL",
   positioning:
     "Australia's four highest-ranked men. One coast-to-court mission.",
-  taglines: ["Coast to Court", "Play Perth"],
+  taglines: ["Coast to Court", "Perth Swell"],
   enquiryEmail: "hello@perth3x3.com.au",
   enquiryEmailNote:
     "[DATA NEEDED: confirm this inbox exists before launch. The address follows the perth3x3.com.au domain and is not yet verified.]",
   deckUrl: null as string | null,
   deckNote: "[DATA NEEDED: sponsorship deck PDF]",
   colors: {
-    navy: "#0A2E4D",
-    sand: "#F4F1EC",
-    ink: "#2C3036",
-    ocean: "#7EC4D9",
+    navy: "#0A3D62",
+    sand: "#F2EFE8",
+    ink: "#05070A",
+    ocean: "#1F7FB8",
   },
 } as const;
 
@@ -1007,7 +1007,7 @@ export const socialProof = {
 export const circuitNotes = [
   {
     title: "What a jersey is worth on the World Tour",
-    text: "An independent 2025 study, sent by FIBA to pro teams, put a top-10 World Tour front-of-jersey at about €480,000 to €630,000 of digital media value for a season. That is a circuit benchmark, not a Perth number.",
+    text: "An independent 2025 study, sent by FIBA to pro teams, put a top-10 World Tour front-of-jersey at about €480,000 to €630,000 of digital media value for a season. That is a circuit benchmark, not a Perth Swell number.",
     caveat:
       "YouTube logo-exposure on three teams, then a 10× multiplier because Two Circles estimated YouTube was about 10% of FIBA 3x3 digital views. Television is excluded. Do not quote it as this team's return.",
     source:
@@ -1017,14 +1017,14 @@ export const circuitNotes = [
     title: "The circuit pays the teams",
     text: "A Challenger winner's team cheque in 2026 is USD 20,000. A World Tour Masters winner's is USD 40,000. Income from allowed uniform signage is, in principle, kept by the team.",
     caveat:
-      "No single official 2026 season prize pool was published. These are per-event figures. Perth has not banked them.",
+      "No single official 2026 season prize pool was published. These are per-event figures. Perth Swell has not banked them.",
     source:
       "Annex 2 to the FIBA 3x3 Men's Pro Circuit Handbook, 12 Mar 2026. Handbook article 13.5 on signage income. https://fiba3x3.com/docs/annex-2-fiba-3x3-mens-pro-handbook-prize-money.pdf",
   },
 ];
 
 export const reservedCategories =
-  "FIBA holds back athletic apparel, sports footwear, timepieces, energy drinks, hard alcohol, online casino, sports equipment and basketballs, plus a conflicting broadcaster or World Tour naming partner. A Perth partner sits in what is left. Handbook articles 9.5 and 13.3, 2026 edition.";
+  "FIBA holds back athletic apparel, sports footwear, timepieces, energy drinks, hard alcohol, online casino, sports equipment and basketballs, plus a conflicting broadcaster or World Tour naming partner. A Perth Swell partner sits in what is left. Handbook articles 9.5 and 13.3, 2026 edition.";
 
 export type Tier = {
   id: string;
@@ -1233,7 +1233,7 @@ export const dataNeeded: string[] = [
   "Australia men's FIBA 3x3 federation ranking, with the official updated date.",
   "A Short titled for Keegan Phillips or Devan Craig alone. Their film in the hero is the two group celebrations.",
   "In-points for Australian scoring and dunks inside the full games (bronze, semi, quarter-final, pool). Left as TODO.",
-  "Whether FIBA will accept the team name Perth for a validated pro team. This group has already competed as Perth.",
+  "Whether FIBA will accept the team name Perth Swell for a validated pro team. This group has already competed as Perth.",
   "Specific Challenger and World Tour targets after Penang.",
   "Training base, academy name, and any confirmed Perth home court.",
   "Will Mahoney and Keegan Phillips personal social handles, if they are to be published.",
