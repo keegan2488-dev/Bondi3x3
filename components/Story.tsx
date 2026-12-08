@@ -58,16 +58,6 @@ export function Jersey() {
           />
         </figure>
         <p className="lede">{jersey.line}</p>
-        <div className="money">
-          {jersey.figures.map((item) => (
-            <article key={item.label} className="glass money-chip">
-              <p className="figure">{item.figure}</p>
-              <p>{item.label}</p>
-              <p className="mono money-eur">{item.eur}</p>
-            </article>
-          ))}
-        </div>
-        <p className="study-note">{jersey.source}</p>
         <div className="split jersey-notes">
           <article className="glass">
             <h3>Where it sits</h3>
@@ -77,6 +67,20 @@ export function Jersey() {
             <h3>What it reaches</h3>
             <Reach />
           </article>
+        </div>
+        <div className="value-block">
+          <h3>{jersey.valueTitle}</h3>
+          <p className="lede">{jersey.valueIntro}</p>
+          <div className="money">
+            {jersey.figures.map((item) => (
+              <article key={item.label} className="glass money-chip">
+                <p className="figure">{item.figure}</p>
+                <p>{item.label}</p>
+                <p className="mono money-eur">{item.eur}</p>
+              </article>
+            ))}
+          </div>
+          <p className="study-note">{jersey.source}</p>
         </div>
         <p className="circuit-note">{restricted}</p>
       </div>

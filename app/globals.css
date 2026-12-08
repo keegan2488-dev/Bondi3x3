@@ -2177,3 +2177,21 @@ body {
     order: -1;
   }
 }
+
+.value-block {
+  margin-top: 2.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #1A2633;
+}
+
+.value-block h3 {
+  font: italic 800 clamp(1.75rem, 3vw, 2.75rem)/1.05 var(--font-display);
+  text-transform: uppercase;
+  color: #F2EFE8;
+  margin: 0;
+}
+
+.value-block .lede {
+  margin-top: 0.6rem;
+  max-width: 44rem;
+}

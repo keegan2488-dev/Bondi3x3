@@ -46,20 +46,23 @@ export const jersey = {
   /** Euro figures from the study, converted at the approximate rate below. */
   rate: "€1 = A$1.75",
   figures: [
-    { figure: "A$9,100", label: "Front jersey, one World Tour game, on FIBA's YouTube alone", eur: "€5,200" },
-    { figure: "A$53–70k", label: "Front jersey, one event, all digital, for a top-10 team", eur: "€30–40k" },
-    { figure: "A$840k–1.1m", label: "Front jersey, a full season, all digital, for a top-10 team", eur: "€480–630k" },
+    { figure: "A$9,100", label: "Per World Tour game, on FIBA's YouTube alone", eur: "€5,200" },
+    { figure: "A$53–70k", label: "Per event, across all digital channels", eur: "€30–40k" },
+    { figure: "A$840k–1.1m", label: "Yearly value, a full season across all digital channels", eur: "€480–630k" },
   ],
+  valueTitle: "What a front-jersey logo is worth",
+  valueIntro:
+    "An independent study of the 2025 FIBA 3x3 Pro Circuit measured what a sponsor's logo on the front of a top-10 team's jersey is worth in media value: per game, per event and per year.",
   source:
     "Source: FIBA 3x3 World Tour Uniform Sponsorship Valuation, 2025 season, an independent study by N3XT. Camaleonic Analytics' AI measured logo exposure across 105 games on FIBA 3x3's YouTube broadcasts. Two Circles independently found YouTube is about 10% of FIBA 3x3's digital views, so all-digital figures are ten times YouTube. Television is not included. Euro converted at €1 = A$1.75. These are benchmarks for established teams, not a Perth Swell forecast. Signage income stays with the team.",
 };
 
 /** Kit positions. Brand guide v2, section 9, and Handbook art. 13. */
 export const kit = [
-  { where: "Jersey front, upper right.", note: "One colour, the same on every player.", confirmed: true },
+  { where: "Singlet front, upper right.", note: "One colour, the same on every player.", confirmed: true },
   { where: "Shorts, right leg.", note: "One colour, all season.", confirmed: true },
   { where: "Arm sleeves.", note: "The same on both arms and every player. Can change event to event.", confirmed: true },
-  { where: "Jersey back.", note: "To be confirmed with FIBA.", confirmed: false },
+  { where: "Singlet back.", note: "To be confirmed with FIBA.", confirmed: false },
 ];
 
 export const restricted =

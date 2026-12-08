@@ -4,7 +4,7 @@ import { kit } from "@/content/pro";
 export function Kit() {
   return (
     <figure className="kit" aria-labelledby="kit-cap">
-      <svg viewBox="0 -40 760 370" role="img" aria-label="Perth Swell kit schematic: jersey front, jersey back, shorts and an arm sleeve, with partner positions numbered">
+      <svg viewBox="0 -40 760 380" role="img" aria-label="Perth Swell kit schematic: singlet front, singlet back, shorts and an arm sleeve, with partner positions numbered">
         <defs>
           <linearGradient id="kit-cloth" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#0A3D62" />
@@ -14,33 +14,34 @@ export function Kit() {
 
         {/* Jersey front */}
         <g transform="translate(20 20)">
-          <path d="M52 0h34c4 22 52 22 56 0h34l40 52-28 18v196H40V70L12 52z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
-          <path d="M86 0c4 22 52 22 56 0" fill="none" stroke="#F2EFE8" strokeWidth="5" />
+          <path d="M64 0h22c6 28 50 28 56 0h22c2 34 12 56 32 68v198H32V68C52 56 62 34 64 0z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
+          <path d="M86 0c6 28 50 28 56 0" fill="none" stroke="#F2EFE8" strokeWidth="5" />
+          <path d="M64 0c-2 34-12 56-32 68M164 0c2 34 12 56 32 68" fill="none" stroke="#F2EFE8" strokeWidth="4" />
           <text x="114" y="150" textAnchor="middle" className="kit-name">PERTH</text>
           <text x="114" y="176" textAnchor="middle" className="kit-3x3">3X3</text>
           <text x="114" y="236" textAnchor="middle" className="kit-num">10</text>
           <rect x="54" y="74" width="46" height="24" rx="3" className="kit-slot" />
           <text x="77" y="90" textAnchor="middle" className="kit-slot-text">LOGO</text>
-          <text x="114" y="300" textAnchor="middle" className="kit-label">Jersey front</text>
+          <text x="114" y="300" textAnchor="middle" className="kit-label">Singlet front</text>
         </g>
 
         {/* Jersey back */}
         <g transform="translate(270 20)">
-          <path d="M52 0h34c4 10 52 10 56 0h34l40 52-28 18v196H40V70L12 52z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
+          <path d="M64 0h22c6 10 50 10 56 0h22c2 34 12 56 32 68v198H32V68C52 56 62 34 64 0z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
           <rect x="74" y="38" width="80" height="24" rx="3" className="kit-slot kit-slot-tbc" />
           <text x="114" y="54" textAnchor="middle" className="kit-slot-text kit-slot-text-tbc">TBC</text>
           <text x="114" y="98" textAnchor="middle" className="kit-name kit-name-sm">PHILLIPS</text>
           <text x="114" y="196" textAnchor="middle" className="kit-num kit-num-lg">10</text>
-          <text x="114" y="300" textAnchor="middle" className="kit-label">Jersey back</text>
+          <text x="114" y="300" textAnchor="middle" className="kit-label">Singlet back</text>
         </g>
 
         {/* Shorts and sleeve */}
         <g transform="translate(520 60)">
-          <path d="M14 0h196l14 168h-90l-22-96-22 96H0z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
+          <path d="M14 0h196l18 236h-98l-18-64-18 64H-4z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
           <rect x="14" y="0" width="196" height="16" fill="#F2EFE8" fillOpacity="0.85" />
           <rect x="30" y="96" width="46" height="24" rx="3" className="kit-slot" />
           <text x="53" y="112" textAnchor="middle" className="kit-slot-text">LOGO</text>
-          <text x="112" y="200" textAnchor="middle" className="kit-label">Shorts</text>
+          <text x="112" y="262" textAnchor="middle" className="kit-label">Shorts</text>
           <g transform="translate(150 -46)">
             <rect x="0" y="0" width="70" height="26" rx="13" fill="#0B1118" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
             <rect x="22" y="5" width="26" height="16" rx="2" className="kit-slot" />
