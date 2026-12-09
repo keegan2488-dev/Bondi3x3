@@ -106,12 +106,12 @@ export const circuit = {
     items: ["Nations League", "World Cups", "National team"],
   },
   private: {
-    kicker: "Private circuit",
+    kicker: "Pro circuit",
     title: "A pro team, named for a city",
     who: "Where we are going",
     items: ["World Tour", "Challengers", "Prize money"],
   },
-  point: "We are the Australian group, building a pro team to play the private circuit.",
+  point: "We are the Australian group, building a pro team to play the Pro Circuit.",
   points:
     "Pro Circuit results pay individual ranking points. The best nine events in twelve months build the ranking, and that ranking is how Australia's standing moves. The players are national-team athletes. Perth Swell is not an Olympic pathway.",
   pointsSource: "FIBA 3x3 individual ranking page.",
