@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perth 3x3</title>
+<meta name="claude:search" content="A one-page sponsor website for Perth 3x3, a new Australian professional 3x3 basketball team. It frames the partnership opportunity, says who the team is, introduces the four players, shows where the team plays across Asia and lists the sponsor assets on offer. Dark black and deep-blue sports poster style with condensed headlines and action photos, like a club pitch site or sponsorship one-pager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, short, sporty; a team pitching itself to partners, no hype words.
+   IDEA: an arena scoreboard and a team sheet: the night court, the 22-20 score, the four numbers.
+   PICTURE: the Serbia overtime photo, big, behind the headline.
+   COLOUR and TYPE: near-black ground, deep blue panels, one cyan-blue accent; Barlow Condensed caps for display, Inter for text.
+   LAYOUT: full-width bands: hero, who we are,  roster, circuit, why Perth, partner assets, contact. */
+:root{color-scheme:dark;--bg:#05070A;--panel:#0B1118;--deep:#0A3D62;--acc:#1F7FB8;--hi:#6FB7E0;--ink:#F2EFE8;--mute:#A9B3BE;--line:#1A2633}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.d{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+.k{font-size:14px;color:var(--hi);font-weight:600;margin:0 0 10px}
+h2.d{font-size:clamp(40px,6vw,72px);text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(5,7,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--acc)}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:16px}
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;isolation:isolate;padding-top:120px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,10,.94) 0%,rgba(5,7,10,.72) 45%,rgba(5,7,10,.15) 80%),linear-gradient(0deg,var(--bg) 0%,rgba(5,7,10,0) 40%)}
+.hero h1{font-size:clamp(40px,7vw,100px);max-width:13ch;overflow-wrap:break-word}
+.hero h1 span{color:var(--hi)}
+.hero .lede{color:var(--ink);font-size:clamp(18px,2vw,22px);max-width:34ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.score{position:absolute;right:max(5vw,16px);top:110px;background:rgba(5,7,10,.82);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:auto auto auto;gap:4px 18px;align-items:center;text-align:center;box-shadow:0 0 0 1px rgba(31,127,184,.25),0 18px 40px rgba(0,0,0,.5)}
+.score .t{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:var(--mute)}
+.score .n{font:800 56px/1 "Barlow Condensed",sans-serif;color:var(--ink);text-shadow:0 0 18px rgba(111,183,224,.55)}
+.score .n.w{color:var(--hi)}
+.score .m{font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--hi);letter-spacing:.1em}
+.score .c{grid-column:1/-1;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.stats div{padding:26px max(2vw,16px);border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(40px,5vw,64px)/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.stats span{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics img{border-radius:14px;aspect-ratio:4/3.4;object-fit:cover;width:100%;height:100%}
+.pics img:first-child{margin-top:40px}
+.story p{font-size:17px;max-width:52ch}
+.quote{font:700 clamp(26px,3vw,34px)/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--hi);margin:22px 0 0;max-width:22ch}
+/* roster */
+.roster{background:linear-gradient(180deg,var(--bg),var(--deep) 140%)}
+.teamshot{margin-top:36px;border-radius:18px;overflow:hidden;background:#fff}
+.teamshot img{width:100%;aspect-ratio:1678/860;object-fit:cover}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#fff}
+.card .num{position:absolute;top:10px;left:12px;font:800 44px/1 "Barlow Condensed",sans-serif;color:var(--deep);opacity:.85}
+.card .b{padding:16px 18px 18px}
+.card h3{font-size:30px}
+.card .meta{color:var(--mute);font-size:14px;margin-top:6px}
+.rank{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rank span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(31,127,184,.16);color:var(--hi);white-space:nowrap}
+/* circuit */
+.circ{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tile b{display:block;font:800 46px/1 "Barlow Condensed",sans-serif}
+.tile span{color:var(--mute);font-size:14px}
+.route{list-style:none;margin:0;padding:0;border-left:2px solid var(--deep)}
+.route li{position:relative;padding:0 0 22px 26px}
+.route li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.route li:last-child{padding-bottom:0}
+.route .w{font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--hi);text-transform:uppercase}
+.route h3{font:800 26px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:4px 0}
+.route p{margin:0;color:var(--mute);font-size:15px}
+/* why perth */
+.why{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:34px}
+.why h3{font:800 28px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 8px}
+.why p{margin:0;color:var(--mute)}
+.why .big{font:800 64px/1 "Barlow Condensed",sans-serif;color:var(--acc);display:block;margin-bottom:6px}
+/* partner */
+.assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.asset{border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(160deg,rgba(10,61,98,.45),rgba(11,17,24,.9) 60%)}
+.asset h3{font:800 28px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 6px}
+.assets>.asset:last-child{grid-column:1/-1}
+.asset p{margin:0;color:var(--mute);font-size:15px}
+.asset .tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--hi)}
+.asset.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.jersey{display:flex;gap:14px;justify-content:center}
+.jersey svg{width:min(150px,40%);height:auto}
+.no{margin-top:22px;font-size:14px;color:var(--mute)}
+/* join */
+.join{background:var(--deep);text-align:center}
+.join h2.d{font-size:clamp(56px,10vw,132px)}
+.join .lede{margin:16px auto 0;color:#D6E4EE}
+.join .cta{justify-content:center}
+.contact{margin-top:22px;font-size:15px;color:#D6E4EE}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:900px){
+ .story,.circ{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .why .g{grid-template-columns:1fr}
+ .score{position:static;justify-self:start;margin-bottom:26px;order:-1}
+ .hero{padding-top:40px}
+ .hero>div.wrap{display:flex;flex-direction:column}
+}
+@media(max-width:600px){
+ .links{display:none}
+ nav .btn{margin-left:auto}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats div:nth-child(3){border-left:0}
+ .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+ .assets,.asset.lead,.tiles{grid-template-columns:1fr}
+ .hero::before{background:linear-gradient(0deg,var(--bg) 8%,rgba(5,7,10,.7) 55%,rgba(5,7,10,.35))}
+ .score .n{font-size:44px}
+ .card h3{font-size:24px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .score{animation:glow 2.8s ease-in-out infinite alternate}
+ @keyframes glow{to{box-shadow:0 0 0 1px rgba(31,127,184,.6),0 0 38px rgba(31,127,184,.35),0 18px 40px rgba(0,0,0,.5)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top">Perth <b>3x3</b></a>
+ <div class="links"><a href="#story">Story</a><a href="#team">Team</a><a href="#circuit">Circuit</a><a href="#partner">Partner</a></div>
+ <a class="btn p" href="#join">Grow with us</a>
+</div></nav>
+
+<header class="hero band" id="top">
+ <img src="img/action2.jpg" alt="Australia against Serbia at the FIBA 3x3 U23 World Cup in Wuhan">
+ <div class="wrap">
+  <div>
+   <p class="k">FIBA 3x3 Pro Circuit · Perth, Western Australia</p>
+   <h1 class="d">Meet Australia's newest <span>pro 3x3</span> team.</h1>
+   <p class="lede">Globally tested, ready to build.</p>
+   <div class="cta"><a class="btn p" href="#partner">Partner with us</a><a class="btn" href="#team">Meet the four</a></div>
+  </div>
+ </div>
+</header>
+
+
+<section class="band" id="story"><div class="wrap story">
+ <div class="pics">
+  <img src="img/action1.jpg" alt="Australia against Serbia with the scoreboard tied 20–20">
+  <img src="img/action2.jpg" alt="Will Mahoney and teammate defending against Serbia">
+ </div>
+ <div>
+  <p class="k">Who we are</p>
+  <h2 class="d">Tested against the world. Built in Perth.</h2>
+  <p class="lede">Perth 3x3 is a new professional team on the FIBA 3x3 Pro Circuit. We're built around four of Australia's best young 3x3 players: Griffin Biwer, Will Mahoney, Keegan Phillips and Devan Craig.</p>
+  <p>We've already been tested against the best in the world. Now we're based in Perth, training together for the first time, and building a team to compete globally.</p>
+  <p class="k" style="margin-top:28px">The opportunity</p>
+  <p>We're at the start, and that's the opportunity. A partner who joins now helps shape the team, the brand and the story from the very first season. In 2027 we play our first full Pro Circuit season, mostly in Asia, in front of FIBA's global audience.</p>
+ </div>
+</div></section>
+
+<section class="band roster" id="team"><div class="wrap">
+ <p class="k">The team</p>
+ <h2 class="d">Biwer. Mahoney. Phillips. Craig.</h2>
+ <p class="lede">Australia's top four ranked 3x3 men, together on one pro team.</p>
+ <div class="teamshot"><img src="img/team.jpg" alt="Will Mahoney, Griffin Biwer, Keegan Phillips and Devan Craig in Australian uniforms"></div>
+ <div class="cards" id="cards"></div>
+ <p class="note">Rankings as at 6 December 2026. Photos: FIBA, Wuhan.</p>
+</div></section>
+
+<section class="band" id="circuit"><div class="wrap circ">
+ <div>
+  <p class="k">Where we play</p>
+  <h2 class="d">Built for the Asian circuit.</h2>
+  <p class="lede">Asia is the centre of the men's Pro Circuit. In 2026 it hosted 16 of the 28 Challengers and 10 of the 18 World Tour stops. That is where our 2027 season is built.</p>
+  <div class="tiles">
+   <div class="tile"><b>~10</b><span>Challengers planned for 2027</span></div>
+   <div class="tile"><b>6–8</b><span>Quests that lead to World Tour stops</span></div>
+   <div class="tile"><b>7+</b><span>Pro events to lock in our status for 2028</span></div>
+  </div>
+  <p class="note">2027 plan, built on the 2026 calendar. FIBA has not published the 2027 dates yet.</p>
+ </div>
+ <ol class="route" id="route"></ol>
+</div></section>
+
+<section class="band why"><div class="wrap">
+ <p class="k">Why Perth</p>
+ <h2 class="d">A growing 3x3 city. A team to grow with.</h2>
+ <div class="g">
+  <div><span class="big">2027</span><h3>A growing 3x3 city</h3><p>Basketball Australia opens its 3x3 academy in Perth in 2027. We are an independent pro team, and the city's next wave of players will be training next door.</p></div>
+  <div><span class="big">4</span><h3>Players, one brand</h3><p>Four young players at the start of their careers. Partners who join now grow with the team, on court and online, from the first season.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="partner"><div class="wrap">
+ <p class="k">Partner with us</p>
+ <h2 class="d">What a partner gets.</h2>
+ <p class="lede">Your brand travels with us to every stop, on court, on the FIBA stream and on our channels. Every package is built around what you want to reach.</p>
+ <div class="assets">
+  <div class="asset lead">
+   <div>
+    <h3>On the uniform</h3>
+    <p>Your logo on our playing shorts, all season, in every game we play.</p>
+    <span class="tag">Season-long · one partner</span>
+   </div>
+   <div class="jersey" aria-hidden="true">
+    <svg viewBox="0 0 120 130"><path d="M30 6h16c2 10 26 10 28 0h16l8 30-14 4v84H36V40l-14-4z" fill="#0B1118" stroke="#1F7FB8" stroke-width="2"/><text x="60" y="78" fill="#F2EFE8" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="26" text-anchor="middle">PERTH</text><text x="60" y="104" fill="#1F7FB8" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" text-anchor="middle">3</text></svg>
+    <svg viewBox="0 0 120 130"><path d="M22 8h76l6 104H70l-10-50-10 50H16z" fill="#0B1118" stroke="#1F7FB8" stroke-width="2"/><rect x="26" y="70" width="24" height="16" rx="2" fill="#F2EFE8"/><text x="38" y="81" fill="#05070A" font-family="Inter,sans-serif" font-size="7" font-weight="700" text-anchor="middle">YOU</text></svg>
+   </div>
+  </div>
+  <div class="asset"><h3>Arm sleeves</h3><p>Your brand on our arm sleeves, event by event. It suits a partner who wants a single tournament or a region.</p><span class="tag">Per event</span></div>
+  <div class="asset"><h3>Team name</h3><p>Your name alongside ours in the official team name, on every scoreboard, draw and result page, subject to FIBA approval.</p><span class="tag">Naming partner</span></div>
+  <div class="asset"><h3>Content</h3><p>Content from every stop: video, player stories and tour diaries, made with and for your brand.</p><span class="tag">Every event</span></div>
+  <div class="asset"><h3>Back a trip</h3><p>Your name on a single tour or trip, with the content and logo rights that come with it.</p><span class="tag">One tour</span></div>
+  <div class="asset"><h3>In Perth</h3><p>Player appearances, clinics and junior sessions in the community, plus hospitality at home events.</p><span class="tag">Local</span></div>
+ </div>
+ <p class="no">FIBA does not allow logos on uniforms for sport equipment, athletic apparel, timekeeping, energy drinks, spirits over 20% or casinos.</p>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+ <h2 class="d">Grow with us.</h2>
+ <p class="lede">We're building Australia's pro 3x3 team from the ground up. Come in at the start.</p>
+ <div class="cta"><a class="btn p" style="background:#F2EFE8;border-color:#F2EFE8;color:#05070A" href="#partner">See partner options</a></div>
+ <p class="contact">Contact details coming soon.</p>
+</div></section>
+
+<footer><div class="wrap"><span>Perth 3x3 · Professional 3x3 basketball team, Perth, Western Australia</span><span>Independent of Basketball Australia and its academy.</span></div></footer>
+
+<script>
+{
+const players=[
+ {n:"Griffin Biwer",no:3,from:"Brisbane",aus:1,world:151,img:"biwer"},
+ {n:"Will Mahoney",no:7,from:"Brisbane",aus:2,world:173,img:"mahoney"},
+ {n:"Keegan Phillips",no:10,from:"Perth",aus:3,world:177,img:"phillips"},
+ {n:"Devan Craig",no:1,from:"Bunbury",aus:4,world:180,img:"craig"}];
+document.getElementById('cards').innerHTML=players.map(p=>`<article class="card"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy"><span class="num">#${p.no}</span><div class="b"><h3 class="d">${p.n}</h3><div class="meta">#${p.no} · ${p.from}</div><div class="rank"><span>Australia #${p.aus}</span><span>World #${p.world}</span></div></div></article>`).join('');
+const route=[
+ {w:"Feb",h:"Season opener",p:"An early Asian start to bank ranking points before the main season."},
+ {w:"Apr – May",h:"East Asia",p:"Challengers in China, Japan and the Philippines."},
+ {w:"Jun – Jul",h:"Singapore, Mongolia, Shanghai",p:"Challengers and World Tour qualifiers, back to back."},
+ {w:"Aug – Sep",h:"Home and South-East Asia",p:"Australian qualifiers plus Challengers in Japan, Singapore, China and Korea."},
+ {w:"Sep – Nov",h:"World Tour",p:"The autumn World Tour run through Asia and the Gulf, for every ticket we win."}];
+document.getElementById('route').innerHTML=route.map(r=>`<li><div class="w">${r.w}</div><h3>${r.h}</h3><p>${r.p}</p></li>`).join('');
+}
+</script>
+</body>
+</html>
