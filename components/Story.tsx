@@ -86,8 +86,11 @@ export function Jersey() {
 export function Malaysia() {
   return (
     <Film id="Ucup_EP5ZBM" poster="/video/Ucup_EP5ZBM.jpg" labelledBy="malaysia-title" anchor="malaysia">
-      <p className="eyebrow">First up · Malaysia</p>
-      <h2 className="display" id="malaysia-title">
+      <p className="first-up">
+        <span className="first-up-tag">First up</span>
+        <span className="first-up-where">Penang, Malaysia · Feb 2027</span>
+      </p>
+      <h2 className="display first-up-title" id="malaysia-title">
         A door onto the circuit.
       </h2>
       <p className="lede">
