@@ -7,7 +7,11 @@ export function PlayerView({ player, compact = false }: { player: Player; compac
   return (
     <article className={compact ? "profile profile-compact" : "profile"}>
       <figure className="profile-hero">
-        <img src={portrait} alt={`${player.name}. ${player.photoCredit}.`} />
+        <img
+          className={portrait.endsWith(".png") ? "is-headshot" : undefined}
+          src={portrait}
+          alt={`${player.name}. ${player.photoCredit}.`}
+        />
         {player.actionSet ? (
           <Photo
             className="profile-action"

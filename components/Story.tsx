@@ -94,7 +94,10 @@ export function Malaysia() {
         A door onto the circuit.
       </h2>
       <p className="lede">
-        {penang.name}. {penang.datesLabel}. Twelve teams. Up to 11 Challenger or World Tour places.
+        {penang.name}. {penang.datesLabel}. Twelve teams, and up to 11 FIBA Challenger or World Tour places, funded by FIBA.
+      </p>
+      <p className="lede">
+        Get us to Malaysia. Do well there and that week can put us on the World Tour, where the valuations and the sponsorships are far bigger down the track.
       </p>
       <Countdown iso={penang.countdownIso} />
       <div className="stat-grid">

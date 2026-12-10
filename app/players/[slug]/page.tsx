@@ -31,8 +31,10 @@ export default async function PlayerPage({ params }: Props) {
       <Header />
       <main className="section" id="top">
         <div className="wrap">
-          <p>
-            <a href="/roster/">Back to the four</a>
+          <p className="back-row">
+            <a className="btn btn-line back-btn" href="/roster/">
+              <span aria-hidden="true">←</span> Back to the four
+            </a>
           </p>
           <PlayerView player={player} />
         </div>
