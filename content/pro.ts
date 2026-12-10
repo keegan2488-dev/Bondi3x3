@@ -246,7 +246,16 @@ export const washUp = {
       ],
     },
     { handle: "@aus_gangurrus", who: "The Gangurrus, Australia's men's 3x3 team", total: "", followers: [] as { platform: string; count: string }[] },
-    { handle: "@basketballaus", who: "Basketball Australia", total: "", followers: [] as { platform: string; count: string }[] },
+    {
+      handle: "@basketballaus",
+      who: "Basketball Australia",
+      total: "160k+",
+      followers: [
+        { platform: "Instagram", count: "115k" },
+        { platform: "YouTube", count: "16.3k" },
+        { platform: "TikTok", count: "30.6k" },
+      ],
+    },
   ],
   source: "Views of our World Cup posts on Instagram Reels, YouTube and TikTok, December 2026. Other platforms not counted. Follower counts as of December 2026.",
 };
