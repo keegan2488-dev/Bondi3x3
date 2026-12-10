@@ -69,10 +69,6 @@ export function Plan() {
                 Perth, home
               </text>
             </svg>
-            <figcaption className="map-key">
-              <span><i className="key-dot on" /> Countries hosting events in 2026</span>
-              <span><i className="key-dot home" /> Perth, home base</span>
-            </figcaption>
           </figure>
           <ul className="plan-list">
             {plan.countries.map((c) => (
