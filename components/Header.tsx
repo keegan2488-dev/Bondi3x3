@@ -4,11 +4,9 @@ import { useState } from "react";
 import { Wordmark } from "./Logo";
 
 const links = [
-  ["/roster/", "Our story"],
-  ["/#jersey", "Jersey"],
-  ["/#plan", "The plan"],
-  ["/#malaysia", "Malaysia"],
-  ["/3x3/", "3x3"],
+  ["/", "Home"],
+  ["/roster/", "Roster"],
+  ["/3x3/", "3x3 explained"],
 ];
 
 export function Header() {

@@ -25,6 +25,9 @@ export function Hero() {
         <a className="btn btn-line" href="/roster/">
           Our story
         </a>
+        <a className="btn btn-line" href="/3x3/">
+          3x3 explained
+        </a>
       </div>
     </Film>
   );
