@@ -13,7 +13,7 @@ export function Hero() {
       backdrop="arena"
     >
       <Wordmark className="hero-lockup" />
-      <p className="eyebrow">{brand.lead}</p>
+      <p className="eyebrow eyebrow-plain">{brand.lead}</p>
       <h1 className="display" id="hero-title">
         Meet Australia&apos;s newest pro 3x3 team.
       </h1>
