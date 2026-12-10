@@ -19,7 +19,7 @@ export function PartnerForm() {
         setNote(`Email ${brand.enquiryEmail} and it comes straight to the crew.`);
       }}
     >
-      <input type="hidden" name="_subject" value="PERTH SWELL — partner enquiry" />
+      <input type="hidden" name="_subject" value="PERTH SWELL: partner enquiry" />
       <label>
         Name
         <input name="name" autoComplete="name" required />

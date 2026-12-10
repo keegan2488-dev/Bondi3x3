@@ -81,9 +81,11 @@ export function Dialog({ open, title, onClose, onKeyDown, className, children }:
         <h2 id={titleId} className="sr-only">
           {title}
         </h2>
-        <button type="button" className="dialog-close" onClick={onClose}>
-          Close
-        </button>
+        <div className="dialog-bar">
+          <button type="button" className="btn btn-line back-btn" onClick={onClose}>
+            <span aria-hidden="true">←</span> Back
+          </button>
+        </div>
         {children}
       </div>
     </div>

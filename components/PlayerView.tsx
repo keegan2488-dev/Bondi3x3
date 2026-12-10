@@ -1,5 +1,4 @@
 import { rankings, type Player } from "@/content/site";
-import { Photo, cardWidths } from "./Photo";
 
 export function PlayerView({ player, compact = false }: { player: Player; compact?: boolean }) {
   const portrait = player.photo;
@@ -7,16 +6,11 @@ export function PlayerView({ player, compact = false }: { player: Player; compac
   return (
     <article className={compact ? "profile profile-compact" : "profile"}>
       <figure className="profile-hero">
-        <img src={portrait} alt={`${player.name}. ${player.photoCredit}.`} />
-        {player.actionSet ? (
-          <Photo
-            className="profile-action"
-            name={player.actionSet}
-            alt={player.actionAlt ?? ""}
-            sizes="(min-width: 900px) 34vw, 100vw"
-            widths={cardWidths}
-          />
-        ) : null}
+        <img
+          className={portrait.endsWith(".png") ? "is-headshot" : undefined}
+          src={portrait}
+          alt={`${player.name}. ${player.photoCredit}.`}
+        />
       </figure>
       <div className="profile-copy">
         <p className="eyebrow">

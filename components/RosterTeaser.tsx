@@ -1,5 +1,4 @@
 import { moments, players } from "@/content/site";
-import { Photo, cardWidths } from "./Photo";
 
 /** Home page: the four at a glance, linking to the full story on /roster/. */
 export function RosterTeaser() {
@@ -13,31 +12,24 @@ export function RosterTeaser() {
         <p className="lede">
           Australia&apos;s four highest-ranked men, and bronze medallists at the 2026 FIBA 3x3 U23 World Cup in Wuhan.
         </p>
-        <figure className="team-shot">
+        <figure className="team-shot team-lineup">
           <img src={moments.team.src} alt={moments.team.alt} />
         </figure>
         <div className="card-grid teaser-cards">
-          {players.map((player) =>
-            player.actionSet ? (
-              <a key={player.slug} className="player-card" href="/roster/">
-                <div className="portrait has-photo teaser-photo">
-                  <Photo
-                    name={player.actionSet}
-                    alt={player.actionAlt ?? `${player.name}. Photos: FIBA.`}
-                    sizes="(min-width: 1100px) 22vw, 46vw"
-                    widths={cardWidths}
-                  />
-                </div>
-                <h3 className="card-name">{player.name}</h3>
-                <p className="mono card-meta">
-                  #{player.number} · {player.hometown}
-                </p>
-                <p className="mono card-meta">
-                  Aus #{player.rankings.australianMen} · world #{player.rankings.mensWorld}
-                </p>
-              </a>
-            ) : null,
-          )}
+          {players.map((player) => (
+            <a key={player.slug} className="player-card" href="/roster/">
+              <div className="portrait has-photo teaser-photo">
+                <img src={player.photo} alt={`${player.name}. ${player.photoCredit}.`} />
+              </div>
+              <h3 className="card-name">{player.name}</h3>
+              <p className="mono card-meta">
+                #{player.number} · {player.hometown}
+              </p>
+              <p className="mono card-meta">
+                Aus #{player.rankings.australianMen} · world #{player.rankings.mensWorld}
+              </p>
+            </a>
+          ))}
         </div>
         <a className="story-cta" href="/roster/">
           <span className="story-cta-kicker">Wuhan 2026 · 19th seed to bronze</span>
