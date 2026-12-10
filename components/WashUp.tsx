@@ -25,6 +25,17 @@ export function WashUp() {
                 <li key={a.handle} className="glass">
                   <span className="wash-handle">{a.handle}</span>
                   <span className="wash-who">{a.who}</span>
+                  {a.total ? (
+                    <span className="wash-followers">
+                      <span className="wash-total">{a.total}</span>
+                      <span className="wash-total-label">followers</span>
+                    </span>
+                  ) : null}
+                  {a.followers.length ? (
+                    <span className="wash-split mono">
+                      {a.followers.map((f) => `${f.platform} ${f.count}`).join(" · ")}
+                    </span>
+                  ) : null}
                 </li>
               ))}
             </ul>

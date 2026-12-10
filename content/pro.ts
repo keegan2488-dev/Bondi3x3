@@ -235,9 +235,18 @@ export const washUp = {
     { figure: "50k+", label: "Views on TikTok" },
   ],
   accounts: [
-    { handle: "@fiba3x3", who: "FIBA 3x3, the sport's global account" },
-    { handle: "@aus_gangurrus", who: "The Gangurrus, Australia's men's 3x3 team" },
-    { handle: "@basketballaus", who: "Basketball Australia" },
+    {
+      handle: "@fiba3x3",
+      who: "FIBA 3x3, the sport's global account",
+      total: "5.2M+",
+      followers: [
+        { platform: "Instagram", count: "745k" },
+        { platform: "YouTube", count: "1.14M" },
+        { platform: "TikTok", count: "3.3M" },
+      ],
+    },
+    { handle: "@aus_gangurrus", who: "The Gangurrus, Australia's men's 3x3 team", total: "", followers: [] as { platform: string; count: string }[] },
+    { handle: "@basketballaus", who: "Basketball Australia", total: "", followers: [] as { platform: string; count: string }[] },
   ],
-  source: "Views of our World Cup posts on Instagram Reels, YouTube and TikTok, December 2026. Other platforms not counted.",
+  source: "Views of our World Cup posts on Instagram Reels, YouTube and TikTok, December 2026. Other platforms not counted. Follower counts as of December 2026.",
 };
