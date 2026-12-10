@@ -31,9 +31,9 @@ export default function HomePage() {
         <Hero />
         <RosterTeaser />
         <WashUp />
+        <Jersey />
         <Plan />
         <Malaysia />
-        <Jersey />
         <Partner />
       </main>
       <Footer />
