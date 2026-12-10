@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { players } from "@/content/site";
 import { Dialog } from "./Dialog";
-import { Photo, cardWidths, wideWidths } from "./Photo";
+import { Photo, wideWidths } from "./Photo";
 import { PlayerView } from "./PlayerView";
 
 export function Team() {
@@ -45,16 +45,7 @@ export function Team() {
               }}
             >
               <div className="portrait has-photo">
-                <img className={player.photo.endsWith(".png") ? "mug mug-head" : "mug"} src={player.photo} alt="" />
-                {player.actionSet ? (
-                  <Photo
-                    className="action"
-                    name={player.actionSet}
-                    alt={player.actionAlt ?? `${player.name}. Photos: FIBA.`}
-                    sizes="(min-width: 1100px) 22vw, 46vw"
-                    widths={cardWidths}
-                  />
-                ) : null}
+                <img className="mug" src={player.photo} alt={`${player.name}. ${player.photoCredit}.`} />
               </div>
               <h3 className="card-name">{player.name}</h3>
               <p className="mono card-meta">
