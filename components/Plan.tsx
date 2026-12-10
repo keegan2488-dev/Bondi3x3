@@ -4,7 +4,7 @@ import { plan } from "@/content/pro";
 const dots = mapDots.split(" ").map((d) => d.split(",").map(Number));
 const project = (lon: number, lat: number) => [lon - mapGrid.lon0, mapGrid.lat1 - lat];
 const [hx, hy] = project(plan.home.lon, plan.home.lat);
-const dotClass = ["map-dot", "map-dot hosted", "map-dot on"];
+const dotClass = ["map-dot", "map-dot on", "map-dot on"];
 /** Nudge labels that would sit on a neighbour. */
 const nudge: Record<string, number> = { "Hong Kong": -1.6, Macau: 1.8, Singapore: 1.6, Malaysia: -0.6, "South Korea": -1.8, Bahrain: -1.8, UAE: 1.4, Indonesia: 1.2 };
 
@@ -43,7 +43,7 @@ export function Plan() {
                   <path
                     key={`arc-${c.country}`}
                     d={`M${hx} ${hy} Q${mx} ${my} ${x} ${y}`}
-                    className={c.route ? "map-arc" : "map-arc dim"}
+                    className="map-arc"
                   />
                 );
               })}
@@ -52,12 +52,12 @@ export function Plan() {
                 const l = c.side === "left";
                 return (
                   <g key={c.country}>
-                    <circle cx={x} cy={y} r={0.85} className={c.route ? "map-city" : "map-city dim"} />
+                    <circle cx={x} cy={y} r={0.85} className="map-city" />
                     <text
                       x={l ? x - 1.5 : x + 1.5}
                       y={y + 0.9 + (nudge[c.country] ?? 0)}
                       textAnchor={l ? "end" : "start"}
-                      className={c.route ? "map-label" : "map-label dim"}
+                      className="map-label"
                     >
                       {c.country}
                     </text>
@@ -69,14 +69,10 @@ export function Plan() {
                 Perth, home
               </text>
             </svg>
-            <figcaption className="map-key">
-              <span><i className="key-dot on" /> On our 2027 route</span>
-              <span><i className="key-dot hosted" /> Also hosted events in 2026</span>
-            </figcaption>
           </figure>
           <ul className="plan-list">
             {plan.countries.map((c) => (
-              <li key={c.country} className={c.route ? "" : "dim"}>
+              <li key={c.country}>
                 <strong>{c.country}</strong>
                 <span>{c.cities}</span>
               </li>

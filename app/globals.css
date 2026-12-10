@@ -2501,6 +2501,8 @@ body {
 .display.first-up-title {
   font-size: clamp(2.8rem, 6.4vw, 5.6rem);
 }
+.key-dot.home { background: var(--color-ocean); box-shadow: 0 0 0 2px var(--color-sand); width: 9px; height: 9px; margin-left: 2px; }
+.map-key { font-size: 0.95rem; color: var(--color-sand); }
 
 /* World Cup wash-up */
 .wash-grid {
