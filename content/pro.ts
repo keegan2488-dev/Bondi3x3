@@ -228,7 +228,7 @@ export const plan = {
 export const washUp = {
   eyebrow: "Wuhan 2026 · Social reach",
   title: "The World Cup wash-up.",
-  lede: "Our bronze medal run was shared on FIBA's and Australia's official channels.",
+  lede: "More than half a million views from three days of basketball. Our bronze medal run was shared on FIBA's and Australia's official channels.",
   figures: [
     { figure: "500k+", label: "Views on Instagram Reels" },
     { figure: "50k+", label: "Views on YouTube" },
