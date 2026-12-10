@@ -9,7 +9,7 @@ export function RosterTeaser() {
         <h2 className="display" id="teaser-title">
           Biwer. Mahoney. Phillips. Craig.
         </h2>
-        <p className="lede">
+        <p className="lede lede-one-line">
           Australia&apos;s four highest-ranked men, and bronze medallists at the 2026 FIBA 3x3 U23 World Cup in Wuhan.
         </p>
         <figure className="team-shot team-lineup">

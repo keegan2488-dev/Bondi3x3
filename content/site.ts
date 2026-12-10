@@ -271,9 +271,8 @@ export const players: Player[] = [
         source: "FIBA activity.",
       },
     ],
-    photo: "/media/players/griffin-biwer-standing.jpg",
-    photoCredit:
-      "FIBA 3x3 U23 World Cup 2026, Games 17 Sep, image szza4ke0jtciaurk6ipb. Jersey 3, standing, ball in frame. No front-facing studio portrait with the ball on his hip was found.",
+    photo: "/media/players/griffin-biwer.jpg",
+    photoCredit: "Photo: Perth Swell.",
     actionPhoto: "/media/u23/card-griffin-1200.jpg",
     actionSet: "card-griffin",
     actionAlt:
@@ -386,8 +385,8 @@ export const players: Player[] = [
         source: "FIBA activity.",
       },
     ],
-    photo: "/media/players/will-mahoney-u23.jpg",
-    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
+    photo: "/media/players/will-mahoney.jpg",
+    photoCredit: "Photo: Perth Swell.",
     actionPhoto: "/media/u23/card-will-1200.jpg",
     actionSet: "card-will",
     actionAlt:
@@ -515,8 +514,8 @@ export const players: Player[] = [
         source: "FIBA activity.",
       },
     ],
-    photo: "/media/players/keegan-phillips-u23.jpg",
-    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
+    photo: "/media/players/keegan-phillips.jpg",
+    photoCredit: "Photo: Perth Swell.",
     actionPhoto: "/media/u23/card-keegan-1200.jpg",
     actionSet: "card-keegan",
     actionAlt:
@@ -607,8 +606,8 @@ export const players: Player[] = [
         source: "FIBA games, 18 Apr 2026; Basketball Australia, 20 Apr 2026.",
       },
     ],
-    photo: "/media/players/devan-craig-u23.jpg",
-    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
+    photo: "/media/players/devan-craig.jpg",
+    photoCredit: "Photo: Perth Swell.",
     actionPhoto: "/media/u23/card-devan-1200.jpg",
     actionSet: "card-devan",
     actionAlt:
@@ -1151,9 +1150,9 @@ export const moments = {
     caption: "Wuhan. Bronze. The four, medals on.",
   },
   team: {
-    src: "/media/wuhan-fiba-team.jpg",
-    alt: "Official FIBA team photograph of the four at the U23 World Cup in Wuhan. Left to right: Will Mahoney 7, Griffin Biwer 3, Keegan Phillips 10, Devan Craig 1.",
-    caption: "FIBA, Wuhan. The crew. 7, 3, 10, 1.",
+    src: "/media/team-four.jpg",
+    alt: "Will Mahoney 7, Griffin Biwer 3, Keegan Phillips 10 and Devan Craig 1 in green Australia kits. Will and Devan each hold a ball.",
+    caption: "The four. 7, 3, 10, 1.",
   },
 } as const;
 
