@@ -2346,7 +2346,13 @@ body {
 @media (max-width: 959px) { .plan-map { order: 0; } }
 
 .teaser-cards { margin-top: 1.2rem; }
-.teaser-photo picture, .teaser-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.teaser-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
 
 /* Plan: map and country list side by side, same height, aligned rows */
 .plan .plan-grid {
