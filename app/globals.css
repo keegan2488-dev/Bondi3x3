@@ -2477,3 +2477,6 @@ body {
   color: rgb(242 239 232 / 0.75);
 }
 .wash-up .study-note { margin-top: 1.25rem; }
+.wash-figures { display: grid; gap: 0.75rem; }
+.wash-figures .wash-headline { padding: 1.4rem 2rem; }
+.wash-figures .wash-figure { font-size: clamp(3.6rem, 7.5vw, 6rem); }

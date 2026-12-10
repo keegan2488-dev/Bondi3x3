@@ -10,10 +10,14 @@ export function WashUp() {
         </h2>
         <p className="lede">{washUp.lede}</p>
         <div className="wash-grid">
-          <article className="glass wash-headline">
-            <p className="wash-figure">{washUp.headline.figure}</p>
-            <p className="wash-label">{washUp.headline.label}</p>
-          </article>
+          <div className="wash-figures">
+            {washUp.figures.map((f) => (
+              <article key={f.label} className="glass wash-headline">
+                <p className="wash-figure">{f.figure}</p>
+                <p className="wash-label">{f.label}</p>
+              </article>
+            ))}
+          </div>
           <div className="wash-accounts">
             <p className="mono wash-kicker">Posted by</p>
             <ul>
