@@ -15,7 +15,7 @@ export function Countdown({ iso }: { iso: string }) {
   const target = new Date(iso).getTime();
   const remaining = now == null ? null : Math.max(0, target - now);
   const parts = remaining == null
-    ? ["—", "—", "—", "—"]
+    ? ["-", "-", "-", "-"]
     : [
         Math.floor(remaining / 86400000),
         Math.floor((remaining / 3600000) % 24),

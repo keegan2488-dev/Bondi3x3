@@ -38,13 +38,13 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${brand.name} — Australia's four highest-ranked men`,
-    template: `%s — ${brand.name}`,
+    default: `${brand.name}: Australia's four highest-ranked men`,
+    template: `%s · ${brand.name}`,
   },
   description,
   alternates: { canonical: siteUrl },
   openGraph: {
-    title: `${brand.name} — Australia's four highest-ranked men`,
+    title: `${brand.name}: Australia's four highest-ranked men`,
     description,
     url: siteUrl,
     siteName: brand.name,

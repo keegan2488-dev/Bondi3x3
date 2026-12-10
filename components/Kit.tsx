@@ -4,7 +4,7 @@ import { kit } from "@/content/pro";
 export function Kit() {
   return (
     <figure className="kit" aria-labelledby="kit-cap">
-      <svg viewBox="0 0 540 340" role="img" aria-label="Perth Swell kit schematic: singlet front and shorts, with partner positions numbered">
+      <svg viewBox="0 0 560 340" role="img" aria-label="Perth Swell kit schematic: singlet front and shorts, with partner positions numbered">
         <defs>
           <linearGradient id="kit-cloth" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#0A3D62" />
@@ -13,7 +13,7 @@ export function Kit() {
         </defs>
 
         {/* Jersey front */}
-        <g transform="translate(20 20)">
+        <g transform="translate(36 16)">
           <path d="M64 0h22c6 28 50 28 56 0h22c2 34 12 56 32 68v198H32V68C52 56 62 34 64 0z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
           <path d="M86 0c6 28 50 28 56 0" fill="none" stroke="#F2EFE8" strokeWidth="5" />
           <path d="M64 0c-2 34-12 56-32 68M164 0c2 34 12 56 32 68" fill="none" stroke="#F2EFE8" strokeWidth="4" />
@@ -25,9 +25,8 @@ export function Kit() {
           <text x="114" y="300" textAnchor="middle" className="kit-label">Singlet front</text>
         </g>
 
-
         {/* Shorts */}
-        <g transform="translate(290 40)">
+        <g transform="translate(310 52)">
           <path d="M14 0h196l18 236h-98l-18-64-18 64H-4z" fill="url(#kit-cloth)" stroke="#F2EFE8" strokeOpacity="0.35" strokeWidth="2" />
           <rect x="14" y="0" width="196" height="16" fill="#F2EFE8" fillOpacity="0.85" />
           <rect x="30" y="96" width="46" height="24" rx="3" className="kit-slot" />
@@ -37,8 +36,8 @@ export function Kit() {
 
         {/* Numbered markers */}
         {[
-          [50, 106, 1],
-          [304, 148, 2],
+          [66, 102, 1],
+          [324, 160, 2],
         ].map(([x, y, n]) => (
           <g key={n} transform={`translate(${x} ${y})`}>
             <circle r="15" className="kit-pin" />
