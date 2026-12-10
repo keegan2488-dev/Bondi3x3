@@ -803,6 +803,13 @@ body {
   font-size: 0.75rem;
 }
 
+.team-lineup img {
+  aspect-ratio: 1600 / 1067;
+  object-fit: contain;
+  object-position: center center;
+  background: #fff;
+}
+
 .team-celebration img {
   aspect-ratio: 3 / 2;
   object-position: center 45%;

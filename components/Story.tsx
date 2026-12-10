@@ -9,7 +9,7 @@ import { PartnerForm } from "./PartnerForm";
 import { Photo, wideWidths } from "./Photo";
 
 const growthShown = growthStats.filter((stat) =>
-  ["Aged 13–34", "Video views, 2025", "Broadcast territories", "Views at Paris 2024"].includes(stat.label),
+  ["Aged 13-34", "Video views, 2025", "Broadcast territories", "Views at Paris 2024"].includes(stat.label),
 );
 
 export function Growth() {
