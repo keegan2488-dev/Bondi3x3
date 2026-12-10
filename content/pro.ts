@@ -66,8 +66,6 @@ export const jersey = {
 export const kit = [
   { where: "Singlet front, upper right.", note: "One colour, the same on every player.", confirmed: true },
   { where: "Shorts, right leg.", note: "One colour, all season.", confirmed: true },
-  { where: "Arm sleeves.", note: "The same on both arms and every player. Can change event to event.", confirmed: true },
-  { where: "Singlet back.", note: "To be confirmed with FIBA.", confirmed: false },
 ];
 
 export const restricted =

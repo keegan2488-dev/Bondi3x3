@@ -13,6 +13,11 @@ export function Team() {
   return (
     <section className="section" id="team" aria-labelledby="team-title">
       <div className="wrap">
+        <p className="back-row">
+          <a className="btn btn-line back-btn" href="/">
+            <span aria-hidden="true">←</span> Back
+          </a>
+        </p>
         <p className="eyebrow">The four</p>
         <h2 className="display" id="team-title">
           Biwer. Mahoney. Phillips. Craig.
@@ -40,7 +45,7 @@ export function Team() {
               }}
             >
               <div className="portrait has-photo">
-                <img className="mug" src={player.photo} alt="" />
+                <img className={player.photo.endsWith(".png") ? "mug mug-head" : "mug"} src={player.photo} alt="" />
                 {player.actionSet ? (
                   <Photo
                     className="action"
