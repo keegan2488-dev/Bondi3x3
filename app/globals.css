@@ -2480,3 +2480,22 @@ body {
 .wash-figures { display: grid; gap: 0.75rem; }
 .wash-figures .wash-headline { padding: 1.4rem 2rem; }
 .wash-figures .wash-figure { font-size: clamp(3.6rem, 7.5vw, 6rem); }
+
+/* Section eyebrows, more prominent */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  letter-spacing: 0.18em;
+  margin-bottom: 1rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  flex: none;
+}
