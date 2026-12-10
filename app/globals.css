@@ -2408,3 +2408,72 @@ body {
 .display.first-up-title {
   font-size: clamp(2.8rem, 6.4vw, 5.6rem);
 }
+
+/* World Cup wash-up */
+.wash-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+@media (min-width: 900px) {
+  .wash-grid { grid-template-columns: 1fr 1.2fr; align-items: stretch; }
+}
+.wash-headline {
+  padding: 2rem 2rem 1.75rem;
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.wash-figure {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  line-height: 0.9;
+  color: var(--color-ocean);
+  margin: 0;
+}
+.wash-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  color: var(--color-sand);
+  margin: 0.6rem 0 0;
+}
+.wash-kicker {
+  color: var(--color-ocean);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  margin: 0 0 0.75rem;
+}
+.wash-accounts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.wash-accounts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 1rem;
+}
+.wash-handle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  color: var(--color-sand);
+  line-height: 1.05;
+}
+.wash-who {
+  font-size: 0.95rem;
+  color: rgb(242 239 232 / 0.75);
+}
+.wash-up .study-note { margin-top: 1.25rem; }
