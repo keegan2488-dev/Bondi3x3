@@ -230,13 +230,14 @@ export const washUp = {
   title: "The World Cup wash-up.",
   lede: "Our bronze medal run was shared on FIBA's and Australia's official channels.",
   figures: [
-    { figure: "345k+", label: "Views on Instagram Reels" },
+    { figure: "500k+", label: "Views on Instagram Reels" },
     { figure: "50k+", label: "Views on YouTube" },
+    { figure: "50k+", label: "Views on TikTok" },
   ],
   accounts: [
     { handle: "@fiba3x3", who: "FIBA 3x3, the sport's global account" },
     { handle: "@aus_gangurrus", who: "The Gangurrus, Australia's men's 3x3 team" },
     { handle: "@basketballaus", who: "Basketball Australia" },
   ],
-  source: "Views of our World Cup posts on Instagram Reels and YouTube, December 2026. Other platforms not counted.",
+  source: "Views of our World Cup posts on Instagram Reels, YouTube and TikTok, December 2026. Other platforms not counted.",
 };
