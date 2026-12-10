@@ -2628,14 +2628,3 @@ body {
 }
 .on-navy .eyebrow:not(.eyebrow-plain) { color: var(--color-ink); }
 .eyebrow:not(.eyebrow-plain) { width: fit-content; align-self: flex-start; }
-
-/* 3x3 explained band under the hero */
-.explainer-band { padding: clamp(1.75rem, 4vw, 3rem) 0 0; }
-.explainer-cta {
-  margin-top: 0;
-  background: linear-gradient(120deg, #1F7FB8, #0A3D62 70%);
-  border-color: rgb(242 239 232 / 0.25);
-}
-.explainer-cta .story-cta-kicker { opacity: 0.95; }
-.explainer-cta .story-cta-arrow { background: #F2EFE8; color: #05070A; }
-.explainer-cta:hover, .explainer-cta:focus-visible { border-color: #F2EFE8; }

@@ -2,7 +2,6 @@ import { brand, players, siteUrl, worldCup } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { ExplainerCta } from "@/components/ExplainerCta";
 import { Plan } from "@/components/Plan";
 import { RosterTeaser } from "@/components/RosterTeaser";
 import { WashUp } from "@/components/WashUp";
@@ -30,7 +29,6 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <ExplainerCta />
         <RosterTeaser />
         <WashUp />
         <Jersey />
