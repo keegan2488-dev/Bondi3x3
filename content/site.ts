@@ -13,7 +13,7 @@ export const siteUrl =
 
 export const formEndpoint =
   process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ||
-  "https://formspree.io/f/YOUR_FORM_ID";
+  "https://formspree.io/f/xljngpqa";
 
 export const brand = {
   name: "PERTH SWELL",
@@ -1189,7 +1189,7 @@ export const photos: Photo[] = [
 
 export const dataNeeded: string[] = [
   "Confirm the enquiry inbox (hello@perth3x3.com.au is a placeholder on the domain).",
-  "Formspree form endpoint (replace YOUR_FORM_ID).",
+  "Formspree form endpoint is live.",
   "Sponsorship deck PDF.",
   "Team Instagram, TikTok and LinkedIn handles.",
   "Sponsor tier prices. The page shows [PRICE TBC].",
