@@ -2517,3 +2517,6 @@ body {
   text-transform: uppercase; font-size: 1.05rem; color: var(--color-sand);
 }
 .wash-split { font-size: 0.8rem; color: rgb(242 239 232 / 0.75); letter-spacing: 0.04em; margin-top: 0.3rem; }
+@media (min-width: 900px) {
+  .wash-accounts ul { grid-template-columns: repeat(2, 1fr); }
+}

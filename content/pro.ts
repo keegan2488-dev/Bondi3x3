@@ -245,7 +245,6 @@ export const washUp = {
         { platform: "TikTok", count: "3.3M" },
       ],
     },
-    { handle: "@aus_gangurrus", who: "The Gangurrus, Australia's men's 3x3 team", total: "", followers: [] as { platform: string; count: string }[] },
     {
       handle: "@basketballaus",
       who: "Basketball Australia",
