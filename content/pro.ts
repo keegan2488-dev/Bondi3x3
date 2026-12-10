@@ -221,3 +221,38 @@ export const plan = {
     { country: "Bahrain", lon: 50.55, lat: 26.05, route: false, cities: "Manama", side: "right" },
   ],
 };
+
+/** World Cup wash-up: social reach from Wuhan 2026. Figures supplied by the team (Instagram Reels views). */
+export const washUp = {
+  eyebrow: "Wuhan 2026 · Social reach",
+  title: "The World Cup wash-up.",
+  lede: "More than half a million views from three days of basketball. Our bronze medal run was shared on FIBA's and Australia's official channels.",
+  figures: [
+    { figure: "500k+", label: "Views on Instagram Reels" },
+    { figure: "50k+", label: "Views on YouTube" },
+    { figure: "50k+", label: "Views on TikTok" },
+  ],
+  accounts: [
+    {
+      handle: "@fiba3x3",
+      who: "FIBA 3x3, the sport's global account",
+      total: "5.2M+",
+      followers: [
+        { platform: "Instagram", count: "745k" },
+        { platform: "YouTube", count: "1.14M" },
+        { platform: "TikTok", count: "3.3M" },
+      ],
+    },
+    {
+      handle: "@basketballaus",
+      who: "Basketball Australia",
+      total: "160k+",
+      followers: [
+        { platform: "Instagram", count: "115k" },
+        { platform: "YouTube", count: "16.3k" },
+        { platform: "TikTok", count: "30.6k" },
+      ],
+    },
+  ],
+  source: "Views of our World Cup posts on Instagram Reels, YouTube and TikTok, December 2026. Other platforms not counted. Follower counts as of December 2026.",
+};

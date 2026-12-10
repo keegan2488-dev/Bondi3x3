@@ -2501,3 +2501,130 @@ body {
 .display.first-up-title {
   font-size: clamp(2.8rem, 6.4vw, 5.6rem);
 }
+
+/* World Cup wash-up */
+.wash-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+@media (min-width: 900px) {
+  .wash-grid { grid-template-columns: 1fr 1.2fr; align-items: stretch; }
+}
+.wash-headline {
+  padding: 2rem 2rem 1.75rem;
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.wash-figure {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  line-height: 0.9;
+  color: var(--color-ocean);
+  margin: 0;
+}
+.wash-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  color: var(--color-sand);
+  margin: 0.6rem 0 0;
+}
+.wash-kicker {
+  color: var(--color-ocean);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  margin: 0 0 0.75rem;
+}
+.wash-accounts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.wash-accounts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 1rem;
+}
+.wash-handle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  color: var(--color-sand);
+  line-height: 1.05;
+}
+.wash-who {
+  font-size: 0.95rem;
+  color: rgb(242 239 232 / 0.75);
+}
+.wash-up .study-note { margin-top: 1.25rem; }
+.wash-figures { display: grid; gap: 0.75rem; }
+.wash-figures .wash-headline { padding: 1.4rem 2rem; }
+.wash-figures .wash-figure { font-size: clamp(3.6rem, 7.5vw, 6rem); }
+
+/* Section eyebrows, more prominent */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  letter-spacing: 0.18em;
+  margin-bottom: 1rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  flex: none;
+}
+.wash-figures .wash-headline { padding: 1.1rem 1.75rem; }
+.wash-figures .wash-figure { font-size: clamp(3.2rem, 6vw, 4.8rem); }
+.wash-figures .wash-label { margin-top: 0.35rem; font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
+@media (min-width: 900px) {
+  .wash-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .wash-figures { grid-template-columns: 1.4fr 1fr 1fr; }
+  .wash-accounts ul { grid-template-columns: repeat(3, 1fr); }
+}
+.wash-followers { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.7rem; }
+.wash-total {
+  font-family: var(--font-display); font-weight: 800; font-style: italic;
+  font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1; color: var(--color-ocean);
+}
+.wash-total-label {
+  font-family: var(--font-display); font-weight: 800; font-style: italic;
+  text-transform: uppercase; font-size: 1.05rem; color: var(--color-sand);
+}
+.wash-split { font-size: 0.8rem; color: rgb(242 239 232 / 0.75); letter-spacing: 0.04em; margin-top: 0.3rem; }
+@media (min-width: 900px) {
+  .wash-accounts ul { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Section titles on a white tag (all but the hero's "Ride the swell.") */
+.eyebrow:not(.eyebrow-plain) {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  padding: 0.45rem 0.85rem 0.4rem;
+  border-radius: 0.35rem;
+  gap: 0.55rem;
+}
+.eyebrow:not(.eyebrow-plain)::before {
+  width: 1.1rem;
+  background: var(--color-ocean);
+}
+.on-navy .eyebrow:not(.eyebrow-plain) { color: var(--color-ink); }
+.eyebrow:not(.eyebrow-plain) { width: fit-content; align-self: flex-start; }
