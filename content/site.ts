@@ -279,8 +279,9 @@ export const players: Player[] = [
         source: "australiabasket.com; Spartans Instagram announcement.",
       },
     ],
-    photo: "/media/players/griffin-biwer.png",
-    photoCredit: "Photo: FIBA",
+    photo: "/media/players/griffin-biwer-standing.jpg",
+    photoCredit:
+      "FIBA 3x3 U23 World Cup 2026, Games 17 Sep, image szza4ke0jtciaurk6ipb. Jersey 3, standing, ball in frame. No front-facing studio portrait with the ball on his hip was found.",
     actionPhoto: "/media/u23/card-griffin-1200.jpg",
     actionSet: "card-griffin",
     actionAlt:
@@ -403,8 +404,8 @@ export const players: Player[] = [
         source: "Ipswich Basketball; Ipswich West Moreton Today, 29 Aug 2026; localipswichnews.com.au, Feb 2026.",
       },
     ],
-    photo: "/media/players/will-mahoney.png",
-    photoCredit: "Photo: FIBA",
+    photo: "/media/players/will-mahoney-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
     actionPhoto: "/media/u23/card-will-1200.jpg",
     actionSet: "card-will",
     actionAlt:
@@ -542,8 +543,8 @@ export const players: Player[] = [
           "Personal history sheet, 5 May 2026, corroborated for the 2025 Hawks stint by basketball.com.au, 4 Apr 2025. Cockburn years are first-party plus 2026 transfer paperwork. Warwick: australiabasket.com.",
       },
     ],
-    photo: "/media/players/keegan-phillips.png",
-    photoCredit: "Photo: FIBA",
+    photo: "/media/players/keegan-phillips-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
     actionPhoto: "/media/u23/card-keegan-1200.jpg",
     actionSet: "card-keegan",
     actionAlt:
@@ -642,8 +643,8 @@ export const players: Player[] = [
         source: "eurobasket.com; Herald Sun at Ballarat.",
       },
     ],
-    photo: "/media/players/devan-craig.png",
-    photoCredit: "Photo: FIBA",
+    photo: "/media/players/devan-craig-u23.jpg",
+    photoCredit: "Photo: FIBA. U23 World Cup, Wuhan 2026.",
     actionPhoto: "/media/u23/card-devan-1200.jpg",
     actionSet: "card-devan",
     actionAlt:
