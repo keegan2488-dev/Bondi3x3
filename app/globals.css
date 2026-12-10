@@ -130,7 +130,7 @@ body {
 .lede {
   font-size: 1.125rem;
   line-height: 1.45;
-  max-width: 36rem;
+  max-width: min(90ch, 100%);
   margin: 1rem 0 0;
 }
 
@@ -586,6 +586,32 @@ body {
 .stat-grid {
   display: grid;
   gap: 0.9rem;
+}
+
+/* Seven eyeball figures, one card. Four across, then three centred. */
+.eyeball-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.85rem;
+}
+
+.eyeball-grid .stat {
+  flex: 0 0 calc((100% - 2.7rem) / 4);
+  max-width: calc((100% - 2.7rem) / 4);
+}
+
+.eyeball-grid .stat .figure {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  color: #F2EFE8;
+}
+
+@media (max-width: 800px) {
+  .eyeball-grid .stat {
+    flex-basis: calc((100% - 0.9rem) / 2);
+    max-width: calc((100% - 0.9rem) / 2);
+  }
 }
 
 @media (min-width: 720px) {
@@ -1496,7 +1522,7 @@ body {
 }
 
 .circuit-note {
-  max-width: 38rem;
+  max-width: min(90ch, 100%);
   margin: 1.4rem 0 0;
   color: #F2EFE8;
 }
@@ -2288,7 +2314,7 @@ body {
 
 .value-block .lede {
   margin-top: 0.6rem;
-  max-width: 44rem;
+  max-width: min(90ch, 100%);
 }
 
 @media (min-width: 960px) {
@@ -2304,7 +2330,9 @@ body {
   }
 
   .kit-panel .kit-caption {
-    grid-column: 2;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: min(90ch, 100%);
   }
 }
 

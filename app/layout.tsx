@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
-import { brand, siteUrl } from "@/content/site";
+import { siteUrl } from "@/content/site";
 import "./globals.css";
 
 const barlow = Barlow_Condensed({
@@ -37,17 +37,18 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "Perth 3x3",
   title: {
-    default: `${brand.name}: Australia's four highest-ranked men`,
-    template: `%s · ${brand.name}`,
+    default: "Perth Swell: Australia's four highest-ranked men",
+    template: "%s · Perth Swell",
   },
   description,
   alternates: { canonical: siteUrl },
   openGraph: {
-    title: `${brand.name}: Australia's four highest-ranked men`,
+    title: "Perth Swell: Australia's four highest-ranked men",
     description,
     url: siteUrl,
-    siteName: brand.name,
+    siteName: "Perth Swell",
     locale: "en_AU",
     type: "website",
     images: [
@@ -61,11 +62,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: brand.name,
+    title: "Perth Swell",
     description,
     images: ["/og.jpg"],
   },
-  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+  },
   robots: { index: true, follow: true },
 };
 

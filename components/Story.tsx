@@ -13,31 +13,31 @@ const growthShown = growthStats.filter((stat) =>
 );
 
 export function Growth() {
+  const cards = [
+    ...growthShown.map((stat) => ({
+      label: stat.label,
+      figure: <Count value={stat.value} suffix={stat.suffix} decimals={stat.decimals ?? 0} />,
+    })),
+    ...viewership.map((item) => ({ label: item.label, figure: item.figure })),
+  ];
+
   return (
-    <Film id="uIjRsOMMUAA" poster="/video/uIjRsOMMUAA.jpg" labelledBy="growth-title" anchor="growth">
-      <p className="eyebrow">The eyeballs</p>
-      <h2 className="display" id="growth-title">
-        A rapidly growing sport, already loud.
-      </h2>
-      <div className="stat-grid">
-        {growthShown.map((stat) => (
-          <article key={stat.label} className="stat glass">
-            <p className="figure">
-              <Count value={stat.value} suffix={stat.suffix} decimals={stat.decimals ?? 0} />
-            </p>
-            <h3>{stat.label}</h3>
-          </article>
-        ))}
+    <section className="section" id="growth" aria-labelledby="growth-title">
+      <div className="wrap">
+        <p className="eyebrow">The eyeballs</p>
+        <h2 className="display" id="growth-title">
+          A rapidly growing sport, already loud.
+        </h2>
+        <div className="eyeball-grid">
+          {cards.map((card) => (
+            <article key={card.label} className="stat glass">
+              <p className="figure">{card.figure}</p>
+              <h3>{card.label}</h3>
+            </article>
+          ))}
+        </div>
       </div>
-      <div className="stat-grid">
-        {viewership.map((item) => (
-          <article key={item.label} className="glass money-chip">
-            <p className="figure">{item.figure}</p>
-            <p>{item.label}</p>
-          </article>
-        ))}
-      </div>
-    </Film>
+    </section>
   );
 }
 
