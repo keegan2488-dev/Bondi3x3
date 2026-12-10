@@ -12,7 +12,7 @@ export function RosterTeaser() {
         <p className="lede">
           Australia&apos;s four highest-ranked men, and bronze medallists at the 2026 FIBA 3x3 U23 World Cup in Wuhan.
         </p>
-        <figure className="team-shot">
+        <figure className="team-shot team-lineup">
           <img src={moments.team.src} alt={moments.team.alt} />
         </figure>
         <div className="card-grid teaser-cards">
